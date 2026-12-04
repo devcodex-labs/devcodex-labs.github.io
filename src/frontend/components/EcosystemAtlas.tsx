@@ -37,7 +37,7 @@ export default function EcosystemAtlas({ categories, projects, relations, zh }: 
           {categories.map((category,index)=><li key={category.id}><button type="button" aria-pressed={index===selected}
             onClick={()=>{setSelected(index);document.getElementById('track-'+category.id)?.focus()}}>
             <strong>{category.title[lang]}</strong>
-            <small>{entries(category.id).length} {zh?'个项目':'projects'}</small>
+            <small>{entries(category.id).length} {zh?'个项目':entries(category.id).length===1?'project':'projects'}</small>
           </button></li>)}
         </ul>
       </div>

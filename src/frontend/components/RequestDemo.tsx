@@ -8,6 +8,8 @@ export default function RequestDemo({ zh }: { zh: boolean }) {
   const [activeTab, setActiveTab] = useState(true)
   const [step, setStep] = useState(-1)
   const box = useRef<HTMLElement>(null)
+  const controls = useRef<HTMLDivElement>(null)
+  const replay = useRef<HTMLButtonElement>(null)
   const t = (en: string, cn: string) => zh ? cn : en
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
@@ -26,6 +28,9 @@ export default function RequestDemo({ zh }: { zh: boolean }) {
     const timeout = window.setTimeout(() => setStep(step + 1), 700)
     return () => window.clearTimeout(timeout)
   }, [running, visible, activeTab, reduced, step])
+  useEffect(() => {
+    if (step === 3 && controls.current?.contains(document.activeElement)) replay.current?.focus()
+  }, [step])
   const source = mode === 'ssr' ? [
     'app.get("/", {}, async (_req, res) => {',
     '  const greeting = await app.services.example.greeting("Vext");',
@@ -60,12 +65,12 @@ export default function RequestDemo({ zh }: { zh: boolean }) {
         {(['ssr','json'] as const).map(value => <button key={value} type="button" value={value} aria-pressed={mode === value}
           onClick={() => { setMode(value); setStep(-1); setRunning(false) }}>{value.toUpperCase()}</button>)}
       </div>
-      <div className="demo-controls">
-        {!reduced && step < 3 && <button type="button" onClick={() => setRunning(!running)}>
-          {running ? t('Pause','暂停') : step < 0 ? t('Run request','运行请求') : t('Resume','继续')}
+      <div className="demo-controls" ref={controls}>
+        {!reduced && <button type="button" aria-disabled={step >= 3} onClick={() => { if (step < 3) setRunning(!running) }}>
+          {step >= 3 || (!running && step < 0) ? t('Run request','运行请求') : running ? t('Pause','暂停') : t('Resume','继续')}
         </button>}
         <button type="button" aria-disabled={step >= 3} onClick={() => { if (step < 3) { setRunning(false); setStep(step + 1) } }}>{t('Step','单步')}</button>
-        <button type="button" disabled={step < 0} onClick={() => { setStep(reduced ? 0 : -1); setRunning(!reduced) }}>{t('Replay','重播')}</button>
+        <button type="button" ref={replay} aria-disabled={step < 0} onClick={() => { if (step >= 0) { setStep(reduced ? 0 : -1); setRunning(!reduced) } }}>{t('Replay','重播')}</button>
       </div>
     </div>
     <small className="demo-status">{t('Illustrative response','演示响应')} · {step >= 3 ? t('Complete','完成') : step < 0 ? t('Ready','就绪') : t('Step','步骤') + ' ' + (step+1)}</small>

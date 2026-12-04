@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react'
 import EcosystemAtlas, { ProjectRelations } from '../components/EcosystemAtlas.js'
 import { factLabel } from '../features/labels.js'
+import { searchContent } from '../features/search.js'
 import ThemeControl from '../components/ThemeControl.js'
 import ArticleBody from '../components/ArticleBody.js'
 import Catalog, { ItemCard } from '../components/Catalog.js'
@@ -30,8 +31,9 @@ export default function SitePageView({ locale, title, description, summary, path
   const source = 'https://github.com/devcodex-labs'
   const navLinks = [...nav.map(([label,url])=>[label,route(url)] as const),['GitHub ↗',source] as const]
   const category = (entry: CatalogItem) => view?.taxonomies.categories.find(taxon=>taxon.id===entry.category)?.title[lang] ?? entry.category
-  const projects = view?.catalog.filter(item=>item.kind==='project') ?? []
-  const posts = view?.catalog.filter(item=>item.kind==='post') ?? []
+  const entries = searchContent(view?.catalog ?? [])
+  const projects = entries.filter(item=>item.kind==='project')
+  const posts = entries.filter(item=>item.kind==='post')
   const founder = view?.founder
   const facts = view?.project
   const post = view?.post
