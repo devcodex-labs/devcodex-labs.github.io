@@ -108,6 +108,36 @@ test('private draft is explicit and public repository URLs must agree', async t 
   await assert.rejects(build({ review:true }),/metadata timestamp/)
 })
 
+test('content rejects gallery URL values that would fail or expose credentials in SSR', async t => {
+  const { put,build } = await fixture(t)
+  const founder = { id:'fixture-author',name:'Fixture',github:'fixture',summary:{ en:'Fixture','zh-CN':'测试' } }
+  for (const link of ['https://example.org:bad','https://user:pass@example.org/']) {
+    await put('founder.json',{ ...founder,links:[link] })
+    await assert.rejects(build(),/founder\.json: invalid HTTPS URL in links\[0\]/)
+  }
+  await put('founder.json',{ ...founder,links:['https://example.org/fixture'] })
+  assert.equal((await build()).founder.links[0],'https://example.org/fixture')
+})
+
+test('public article summary and localized search labels are independent of SEO metadata', async t => {
+  const { post,put,build } = await fixture(t)
+  await put('taxonomies.json',{
+    categories:[{id:'engineering',title:{en:'Engineering infrastructure','zh-CN':'工程基础设施'}}],
+    tags:[{id:'runtime',title:{en:'Execution boundary','zh-CN':'执行边界'}}],
+    series:[],
+  })
+  await post('labels',{ lang:'zh-CN',category:'engineering',tags:['runtime'],summary:'本地执行摘要',
+    seo:{title:'搜索引擎标题',description:'仅用于搜索引擎元信息'} },'本地正文。')
+  const manifest = await build()
+  const page = manifest.pages.find(page=>page.path==='/zh/blog/labels/')
+  assert.equal(page.summary,'本地执行摘要')
+  assert.equal(page.description,'仅用于搜索引擎元信息')
+  for (const query of ['工程基础设施','执行边界','本地执行摘要']) {
+    assert.equal(searchContent(manifest.search['zh-CN'],{query})[0].path,page.path)
+  }
+  assert.equal(searchContent(manifest.search['zh-CN'],{query:'仅用于搜索引擎元信息'}).length,0)
+})
+
 test('Markdown uses GFM, sanitized links, distinct heading anchors, and trusted math output', async () => {
   const tick = String.fromCharCode(96)
   const result = await markdown('## 标题\n\n## 标题\n\n| A | B |\n|---|---|\n|x|y|\n\n'+tick.repeat(3)+'ts\nconst x = 1\n'+tick.repeat(3)+'\n\n$x^2$', 'sample')
@@ -115,7 +145,7 @@ test('Markdown uses GFM, sanitized links, distinct heading anchors, and trusted 
   assert.match(result.html,/<table>/)
   assert.match(result.html,/language-ts/)
   assert.match(result.html,/hljs-keyword/)
-  assert.match(result.html,/class="katex"/)
+  assert.match(result.html,/<math\b/)
   const footnote = (await markdown('Aside[^x].\n\n[^x]: A note.', 'footnote')).html
   for (const match of footnote.matchAll(/href="#([^"]+)"/g)) assert(footnote.includes('id="' + match[1] + '"'))
   for (const source of ['<script>alert(1)</script>','[bad](javascript:alert(1))','[bad](/%2e%2e/private)',

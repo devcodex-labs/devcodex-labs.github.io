@@ -1,12 +1,29 @@
 import { useEffect, useId, useRef } from 'react'
 import type { SitePage } from '../../types/site.js'
 
-export default function ArticleBody({ document }: { document: NonNullable<SitePage['document']> }) {
+export default function ArticleBody({ document, zh }: { document: NonNullable<SitePage['document']>; zh: boolean }) {
   const body = useRef<HTMLElement>(null)
   const id = useId().replace(/[^a-z0-9]/gi, '')
   useEffect(() => {
+    const blocks = [...(body.current?.querySelectorAll<HTMLElement>('pre > code') ?? [])]
+    const controls = blocks.map(code => {
+      const button = window.document.createElement('button')
+      button.type = 'button'
+      button.className = 'copy-code'
+      button.textContent = zh ? '复制代码' : 'Copy code'
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? '')
+          button.textContent = zh ? '已复制' : 'Copied'
+        } catch {
+          button.textContent = zh ? '无法复制' : 'Copy unavailable'
+        }
+      }
+      code.parentElement?.before(button)
+      return button
+    })
     const diagrams = [...(body.current?.querySelectorAll<HTMLElement>('pre > code.language-mermaid') ?? [])]
-    if (!diagrams.length) return
+    if (!diagrams.length) return () => controls.forEach(button => button.remove())
     let cancelled = false
     async function draw() {
       const { default: mermaid } = await import('mermaid')
@@ -26,7 +43,12 @@ export default function ArticleBody({ document }: { document: NonNullable<SitePa
       }
     }
     void draw().catch(() => {})
-    return () => { cancelled = true; body.current?.querySelectorAll('.article-diagram').forEach(element => element.remove()) }
-  }, [document.html, id])
+    const element = body.current
+    return () => {
+      cancelled = true
+      controls.forEach(button => button.remove())
+      element?.querySelectorAll('.article-diagram').forEach(figure => figure.remove())
+    }
+  }, [document.html, id, zh])
   return <article ref={body} dangerouslySetInnerHTML={{ __html: document.html }} />
 }

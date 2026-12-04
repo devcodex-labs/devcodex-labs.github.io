@@ -19,7 +19,7 @@ test('candidate contains only inventoried pages, content files and browser resou
   const files = (await readdir(root,{ recursive: true, withFileTypes: true })).filter(entry => entry.isFile())
     .map(entry => relative(root,join(entry.parentPath,entry.name)).replaceAll('\\','/'))
   validateOutputPaths(files)
-  const bundle = /^assets\/[a-z0-9-]+-[a-z0-9]{8}\.(js|css)$/i
+  const bundle = /^assets\/[a-z0-9][a-z0-9.-]*-[a-z0-9]{8}\.(js|css)$/i
   const expected = ['.nojekyll','404.html','site-data/search-en.json','site-data/search-zh.json',
     ...manifest.pages.map(page => fileFor(page.path)), ...manifest.assets, ...manifest.redirects.map(move => fileFor(move.from))]
   assert.deepEqual(files.filter(file => !bundle.test(file)).sort(),expected.sort())

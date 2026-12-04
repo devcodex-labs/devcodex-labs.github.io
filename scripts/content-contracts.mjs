@@ -56,6 +56,18 @@ export const contracts = {
 export function checked(kind, value, file) {
   const result = validate(contracts[kind], value)
   if (!result.valid) throw new Error(file + ': ' + JSON.stringify(result.errors))
+  const checkUrls = (urls, field) => urls.forEach((link,index) => {
+    const parsed = URL.parse(link)
+    if (!parsed || parsed.protocol !== 'https:' || parsed.username || parsed.password || link.includes('\\')) {
+      throw new Error(file + ': invalid HTTPS URL in ' + field + '[' + index + ']')
+    }
+  })
+  if (kind === 'founder') checkUrls(value.links ?? [], 'links')
+  if (kind === 'project') {
+    checkUrls(Object.values(value.links), 'links')
+    checkUrls(value.sources, 'sources')
+  }
+  if (kind === 'relations') value.forEach((row,index)=>checkUrls(row.sources, 'relations[' + index + '].sources'))
   return value
 }
 

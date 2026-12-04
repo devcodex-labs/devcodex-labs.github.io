@@ -4,6 +4,7 @@ export interface SearchEntry {
   summary: string
   text: string
   category: string
+  taxonomyNames?: string[]
   tags: string[]
   series?: string
   maturity?: string
@@ -33,7 +34,7 @@ export function searchContent<T extends SearchEntry>(entries: readonly T[], filt
         (filters.series && entry.series !== filters.series) ||
         (filters.maturity && entry.maturity !== filters.maturity) ||
         (filters.license && entry.license !== filters.license)) return []
-    const fields = [entry.title, entry.tags.join(' ') + ' ' + entry.category, entry.summary, entry.text].map(normalize)
+    const fields = [entry.title, [entry.category, ...entry.tags, ...(entry.taxonomyNames ?? [])].join(' '), entry.summary, entry.text].map(normalize)
     const ranks = terms.map(term => fields.findIndex(field => field.includes(term)))
     if (ranks.includes(-1)) return []
     return [{ entry, score: ranks.reduce((sum, rank) => sum + [16,8,4,1][rank]!, 0) }]

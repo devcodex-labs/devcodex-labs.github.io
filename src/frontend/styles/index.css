@@ -82,7 +82,7 @@ button[aria-pressed="true"] { border-color: var(--accent); }
   position: fixed;
   top: var(--space-8);
   left: var(--space-8);
-  z-index: 1;
+  z-index: 8;
   padding: var(--space-8) var(--space-12);
   border-radius: var(--radius-8);
   background: var(--surface);
@@ -125,7 +125,7 @@ main p { color: var(--muted); font-size: var(--text-17); }
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(ellipse at top right, var(--accent), transparent 65%);
+  background: radial-gradient(ellipse at var(--glow-x, 75%) var(--glow-y, 20%), var(--accent), transparent 65%);
   content: "";
   opacity: 0;
   pointer-events: none;

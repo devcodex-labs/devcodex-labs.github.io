@@ -153,9 +153,9 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
       pages.push({ kind, path: pagePath(lang,path), locale: localized(lang,'en-US','zh-CN'),
         title, description, ...data, ...(counterpart ? { alternate: pagePath(alt,counterpart) } : {}) })
     }
-    add('home','/',site.name,site.summary[lang])
+    add('home','/',localized(lang,'Engineering infrastructure for the AI era.','为 AI 时代构建工程基础设施。'),site.summary[lang],{ seoTitle: site.name })
     for (const [kind,url,en,zh] of [
-      ['projects','/projects/','Projects','项目'], ['blog','/blog/','Blog','博客'],
+      ['projects','/projects/','Explore the projects','探索技术产品'], ['blog','/blog/','Engineering notes','工程笔记'],
       ['ecosystem','/ecosystem/','Ecosystem','生态'], ['about','/about/','About','关于'],
       ['docs','/docs/','Documentation','文档'],
     ]) {
@@ -170,7 +170,7 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
     for (const post of posts.filter(row => row.lang === lang)) {
       const other = posts.find(row => row.id === post.id && row.lang === alt)
       add('post','/blog/' + post.slug + '/',post.title,post.seo?.description ?? post.summary,
-        { id: post.id, document: post.document, seoTitle: post.seo?.title },
+        { id: post.id, document: post.document, summary: post.summary, seoTitle: post.seo?.title },
         other ? '/blog/' + other.slug + '/' : null)
     }
     for (const [type,items] of [['category',taxonomies.categories],['tag',taxonomies.tags],['series',taxonomies.series]]) {
@@ -218,9 +218,11 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
   const search = Object.fromEntries(languages.map(lang => [
     lang, pages.filter(page => page.locale === localized(lang,'en-US','zh-CN') && ['project','post'].includes(page.kind)).map(page => {
       const row = page.kind === 'project' ? projects.find(row => row.id === page.id) : posts.find(row => row.id === page.id && row.lang === lang)
-      return { path: page.path, kind: page.kind, title: page.title, summary: page.description, text: page.document.text,
+      return { id: row.id, path: page.path, kind: page.kind, title: page.title, summary: page.summary ?? page.description, text: page.document.text,
+        taxonomyNames: [taxonomies.categories.find(taxon=>taxon.id===row.category)?.title[lang],
+          ...row.tags.map(tag=>taxonomies.tags.find(taxon=>taxon.id===tag)?.title[lang])].filter(Boolean),
         category: row.category, tags: row.tags, series: row.series, maturity: row.maturity, license: row.license?.kind,
-        date: row.publishedAt, order: row.order, featured: row.featured }
+        date: row.publishedAt, order: row.order, seriesOrder: row.seriesOrder, featured: row.featured }
     }),
   ]))
   return { schemaVersion: 1, review, site, founder, taxonomies, projects, posts, relations, redirects, github,

@@ -1,18 +1,59 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import type { SitePage } from '../types/site.js'
+import type { CatalogItem, Founder, PostFacts, ProjectFacts, Relation, SitePage, SiteView } from '../types/site.js'
+
+interface Manifest {
+  schemaVersion: number
+  review: boolean
+  pages: (SitePage & { path: string })[]
+  search: Record<string,CatalogItem[]>
+  site: { name: string }
+  taxonomies: SiteView['taxonomies']
+  projects: ProjectFacts[]
+  posts: PostFacts[]
+  relations: Relation[]
+  founder?: Founder
+}
 
 export default class ContentService {
+  #manifest: Manifest
   #pages: ReadonlyMap<string, SitePage>
 
   constructor() {
     const path = resolve(process.env.DEVCODEX_MANIFEST ?? '.site-content/manifest.json')
-    const manifest = JSON.parse(readFileSync(path, 'utf8')) as { schemaVersion: number; pages: (SitePage & { path: string })[] }
+    const manifest = JSON.parse(readFileSync(path, 'utf8')) as Manifest
     if (manifest.schemaVersion !== 1) throw new Error('Unsupported content manifest')
+    this.#manifest = manifest
     this.#pages = new Map(manifest.pages.map(page => [page.path, page]))
   }
 
   page(path: string): SitePage | undefined {
-    return this.#pages.get(path)
+    const page = this.#pages.get(path)
+    if (!page) return undefined
+    const { site, search, taxonomies, founder, projects, posts, relations, review } = this.#manifest
+    const lang = page.locale === 'en-US' ? 'en' : 'zh-CN'
+    const kind = page.kind
+    const catalog = (search[lang] ?? []).filter(item => {
+      if (kind === 'projects') return item.kind === 'project'
+      if (kind === 'blog') return item.kind === 'post'
+      if (kind === 'category') return item.kind === 'post' && item.category === page.id
+      if (kind === 'tag') return item.kind === 'post' && item.tags.includes(page.id ?? '')
+      if (kind === 'series') return item.kind === 'post' && item.series === page.id
+      return true
+    }).map(item => ({ ...item, text: '' }))
+    const project = kind === 'project' ? projects.find(item => item.id === page.id) : undefined
+    const post = kind === 'post' ? posts.find(item => item.id === page.id && item.lang === lang) : undefined
+    return { ...page, view: {
+      name: site.name, catalog, taxonomies, review, founder,
+      ...(project && { project: { id: project.id, name: project.name, repository: project.repository, links: project.links,
+        sources: project.sources, maturity: project.maturity, license: project.license, distribution: project.distribution } }),
+      ...(post && { post: { id: post.id, lang: post.lang, author: post.author, publishedAt: post.publishedAt,
+        updatedAt: post.updatedAt, status: post.status, projects: post.projects, series: post.series, seriesOrder: post.seriesOrder } }),
+      ...((kind === 'ecosystem' || kind === 'project') && { relations: relations.filter(edge => !project || edge.from === project.id || edge.to === project.id) }),
+      ...(kind === 'docs' && { documents: projects.map(item => ({
+        id: item.id,name: item.name,repository: item.repository,links:item.links,sources: item.sources,
+        maturity: item.maturity, license: item.license, distribution: item.distribution,
+      })) }),
+    } }
   }
 }

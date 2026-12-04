@@ -79,7 +79,7 @@ export async function markdown(source, file) {
       })
     })
     .use(rehypeSanitize, sanitizeSchema)
-    .use(rehypeKatex, { trust: false, strict: 'error', maxExpand: 100, maxSize: 10 })
+    .use(rehypeKatex, { output: 'mathml', trust: false, strict: 'error', maxExpand: 100, maxSize: 10 })
     .use(rehypeHighlight, { plainText: ['mermaid','math','plaintext'], detect: false })
     .use(rehypeStringify)
   const result = await processor.process(source)

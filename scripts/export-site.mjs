@@ -93,7 +93,8 @@ async function verifyDocument(origin, page, buildId, assets) {
   assert.match(response.headers.get('content-type') ?? '', /^text\/html\b/i)
   const body = Buffer.from(await response.arrayBuffer())
   const html = body.toString('utf8').replaceAll('&#x27;','&#39;')
-  assert(html.includes('<h1>' + escapeHtml(page.title) + '</h1>'), page.path)
+  const heading = html.match(/<h1(?:\s[^>]*)?>(.*?)<\/h1>/s)?.[1]?.replace(/<[^>]+>/g,'')
+  assert.equal(heading, escapeHtml(page.title), page.path)
   assert(html.includes('<title>' + escapeHtml(page.seoTitle ?? page.title) + '</title>'), page.path)
   assert(html.includes('<html lang="' + page.locale + '"'), page.path)
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
@@ -170,7 +171,7 @@ try {
   assert.match(manifest.buildId, /^vext-[a-f0-9]+$/)
   validateOutputPaths(manifest.files)
   // Vext's public manifest can also include framework shell HTML. Export only fingerprinted browser JS/CSS.
-  const assets = manifest.files.filter(file => /^assets\/[a-z0-9-]+-[A-Z0-9]{8}\.(?:js|css)$/i.test(file))
+  const assets = manifest.files.filter(file => /^assets\/[a-z0-9][a-z0-9.-]*-[A-Z0-9]{8}\.(?:js|css)$/i.test(file))
   assert(assets.some(file => file.endsWith('.js')) && assets.some(file => file.endsWith('.css')))
   validateOutputPaths([...pages.map(page => page.file), '.nojekyll', ...assets, ...content.assets, ...searchFiles,
     ...content.redirects.map(redirect => outputFile(redirect.from))])
