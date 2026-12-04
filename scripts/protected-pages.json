@@ -1,0 +1,51 @@
+{
+  "checkedOn": "2026-12-04",
+  "inventory": "https://api.github.com/orgs/devcodex-labs/repos?type=public&per_page=100",
+  "origin": "https://devcodex-labs.github.io",
+  "projects": {
+    "capability-graph": {
+      "hasPages": true,
+      "status": 200
+    },
+    "commflow": {
+      "hasPages": true,
+      "status": 200
+    },
+    "devcodex": {
+      "hasPages": true,
+      "status": 200
+    },
+    "flex-rate-limit": {
+      "hasPages": true,
+      "status": 200
+    },
+    "flowkit": {
+      "hasPages": true,
+      "status": 404
+    },
+    "intent-runtime": {
+      "hasPages": true,
+      "status": 200
+    },
+    "lorebit": {
+      "hasPages": true,
+      "status": 200
+    },
+    "monSQLize": {
+      "hasPages": true,
+      "status": 200
+    },
+    "permission-core": {
+      "hasPages": true,
+      "status": 200
+    },
+    "schema-dsl": {
+      "hasPages": true,
+      "status": 200
+    },
+    "vextjs": {
+      "hasPages": true,
+      "status": 200
+    }
+  }
+}

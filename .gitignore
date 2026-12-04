@@ -1,0 +1,14 @@
+/node_modules/
+/dist/
+/out/
+/.export-work/
+/.vext/
+/.npm-cache/
+/coverage/
+/src/types/generated/
+/src/config/local.ts
+/src/config/local.js
+*.tsbuildinfo
+.env
+.env.*
+*.log

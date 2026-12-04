@@ -1,0 +1,51 @@
+import { createServer } from 'node:http'
+import { once } from 'node:events'
+import { readFile, readdir } from 'node:fs/promises'
+import { extname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+export async function previewSite() {
+  const root = fileURLToPath(new URL('../out/', import.meta.url))
+  const files = new Set((await readdir(root, { recursive: true, withFileTypes: true }))
+    .filter(entry => entry.isFile())
+    .map(entry => join(entry.parentPath, entry.name).slice(root.length).replaceAll('\\', '/')))
+  const missing = await readFile(join(root, '404.html'))
+  const mimes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' }
+
+  const server = createServer(async (req, res) => {
+    const pathname = req.url?.split('?')[0]
+    if (!pathname || !['GET', 'HEAD'].includes(req.method)) {
+      res.writeHead(405, { allow: 'GET, HEAD' }).end()
+      return
+    }
+    if (!pathname.endsWith('/') && files.has(pathname.slice(1) + '/index.html')) {
+      res.writeHead(301, { location: pathname + '/' }).end()
+      return
+    }
+    const file = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '')
+    if (!files.has(file) || !mimes[extname(file)]) {
+      res.writeHead(404, { 'content-type': mimes['.html'] }).end(req.method === 'HEAD' ? undefined : missing)
+      return
+    }
+    try {
+      const body = await readFile(join(root, file))
+      res.writeHead(200, { 'content-type': mimes[extname(file)] }).end(req.method === 'HEAD' ? undefined : body)
+    } catch {
+      res.writeHead(500).end()
+    }
+  })
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  return { server, origin: 'http://127.0.0.1:' + server.address().port }
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const { server, origin } = await previewSite()
+  console.log(origin)
+  process.on('SIGTERM', () => server.close())
+  if (process.connected) {
+    process.on('message', message => {
+      if (message === 'shutdown') server.close(() => process.disconnect())
+    })
+  }
+}

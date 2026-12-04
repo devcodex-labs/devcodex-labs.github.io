@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "declaration": true,
+    "sourceMap": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@frontend/*": [
+        "src/frontend/*",
+        "src/frontend/*.js",
+        "src/frontend/*/index.js"
+      ],
+      "@pages/*": [
+        "src/frontend/pages/*",
+        "src/frontend/pages/*.js",
+        "src/frontend/pages/*/index.js"
+      ],
+      "@components/*": [
+        "src/frontend/components/*",
+        "src/frontend/components/*.js",
+        "src/frontend/components/*/index.js"
+      ],
+      "@styles/*": [
+        "src/frontend/styles/*",
+        "src/frontend/styles/*.js",
+        "src/frontend/styles/*/index.js"
+      ],
+      "@assets/*": [
+        "src/frontend/assets/*",
+        "src/frontend/assets/*.js",
+        "src/frontend/assets/*/index.js"
+      ]
+    },
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

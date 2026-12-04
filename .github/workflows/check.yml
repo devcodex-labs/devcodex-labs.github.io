@@ -1,0 +1,24 @@
+name: Check site candidate
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Select and verify the npm version
+        run: |
+          npm install --global npm@11.19.1 --ignore-scripts --engine-strict=false
+          test "$(node --version)" = "v$(cat .node-version)"
+          test "$(npm --version)" = "11.19.1"
+      - run: npm ci --ignore-scripts
+      - run: npm run verify
