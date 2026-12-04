@@ -13,7 +13,7 @@
 
 - T00 的真实生产 SSR、三份内容页、一份 404 和静态浏览器交互样本通过。原报告统计 47 条检查，含重复及清理记录。原件 `D:/CodexBridge/temp-artifacts/thread-025a0f340bab3e934fece666/t00/T00.md`，文件 SHA-256 `b04aea6a644f5b1f06495aabf7a694abb25ae692d91ffe67319e041176a0aaf1`。同目录 `evidence/`、`app/`、`published/package/` 可复查。
 - R01 独立复算 42 份带哈希响应正文及四份快照，确认本地样本和普通导航。发现首轮 locale 错误，最终项目 canonical 仍为无斜杠版。原件 `D:/CodexBridge/temp-artifacts/thread-868a16e62f9bf94d559db65b/review/T00-R01.md`，SHA-256 `dc521ebf942e0d30bf950294c8d86bac5bcdd42b793fd6e2e277ad6415c2ab30`。
-- R02 原生构建实测 10 个内容页及静态交互。五个中文页的文档 lang 和运行时 locale 错误，四个第二 slug 复用首 slug 元信息，九个非根 canonical 指向无斜杠 URL。因此原生预渲染未达到本站门禁。原件 `D:/CodexBridge/temp-artifacts/thread-0e1b0d31eeaa8c44634b5fb2/r02/R02.md`，SHA-256 `dc442af8601bcb43e5333cddefa37ec47374cebf1ab0b2f59260d89945b022952`。
+- R02 原生构建实测 10 个内容页及静态交互。五个中文页的文档 lang 和运行时 locale 错误，四个第二 slug 复用首 slug 元信息，九个非根 canonical 指向无斜杠 URL。因此原生预渲染未达到本站门禁。原件 `D:/CodexBridge/temp-artifacts/thread-0e1b0d31eeaa8c44634b5fb2/r02/R02.md`，SHA-256 `dc442af8601bcb43e5333cddefa37ec47374ceb1ab0b2f59260d89945b022952`。
 
 历史报告与原件作为只读依据。需求 V1.1 和 D3.3 原型由宿主保管。
 

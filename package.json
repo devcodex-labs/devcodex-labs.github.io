@@ -7,12 +7,12 @@
   "packageManager": "npm@11.19.1",
   "scripts": {
     "dev": "vext dev",
-    "build": "vext build --config production --typecheck",
+    "build": "node scripts/candidate-state.mjs && vext build --config production --typecheck",
     "typecheck": "tsc --noEmit",
     "start": "vext start",
     "test": "node --test tests/output-paths.test.mjs",
     "export": "node scripts/export-site.mjs",
-    "verify": "npm run build && npm run typecheck && npm run test && npm run export && node --test tests/candidate.test.mjs"
+    "verify": "npm run build && npm run test && npm run export"
   },
   "dependencies": {
     "react": "19.2.7",

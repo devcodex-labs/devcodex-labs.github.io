@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
-import { copyFile, lstat, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { execFileSync } from 'node:child_process'
+import { createHash, randomUUID } from 'node:crypto'
+import { copyFile, lstat, mkdir, readFile, rename, rm, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { invalidateCandidate, readyMarker } from './candidate-state.mjs'
 import { validateOutputPaths } from './output-paths.mjs'
 import { withSsr } from './ssr-process.mjs'
 
@@ -25,6 +27,46 @@ const probes = [
 
 async function requireFile(path) {
   assert((await lstat(path)).isFile(), 'Expected regular file: ' + path)
+}
+
+async function completionReceipt() {
+  const info = await lstat(work, { bigint: true }).catch(error => {
+    if (error.code !== 'ENOENT') throw error
+  })
+  if (info?.isDirectory()) {
+    return work + '.completed-' + [info.dev, info.ino, info.birthtimeNs].join('-')
+  }
+}
+
+async function discardCompletedWork(receipt) {
+  try {
+    await rm(work, { recursive: true, force: true })
+  } catch (error) {
+    try {
+      if (receipt === await completionReceipt()) await writeFile(receipt, '', { flag: 'wx' })
+    } catch (receiptError) {
+      console.warn('Could not record completed export workspace:', receiptError)
+    }
+    throw error
+  }
+}
+
+async function acquireWork() {
+  try {
+    await mkdir(work)
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error
+    const receipt = await completionReceipt()
+    if (!receipt || !(await lstat(receipt).catch(error => {
+      if (error.code !== 'ENOENT') throw error
+    }))?.isFile()) throw error
+
+    // Only one caller can consume the receipt for this exact directory.
+    await unlink(receipt)
+    await discardCompletedWork(receipt)
+    await mkdir(work)
+  }
+  return completionReceipt()
 }
 
 async function verifyDocument(origin, page, buildId, assets) {
@@ -73,21 +115,29 @@ async function installCandidate() {
     if (error.code !== 'ENOENT') throw error
   })
   const backup = join(work, 'previous')
+  const pendingMarker = join(work, 'ready')
+  await writeFile(pendingMarker, randomUUID(), { flag: 'wx' })
   if (existing) {
     assert(existing.isDirectory() && !existing.isSymbolicLink(), 'out must be a local directory')
     await rename(output, backup)
   }
+  let installed = false
   try {
     await rename(candidate, output)
+    installed = true
+    await rename(pendingMarker, readyMarker)
   } catch (error) {
+    if (installed) await rename(output, candidate)
     if (existing) await rename(backup, output)
     throw error
   }
 }
 
-await mkdir(work)
+const receipt = await acquireWork()
 let retainWork = false
+let committed = false
 try {
+  await invalidateCandidate()
   for (const dir of [join(root, 'dist'), client, join(client, 'assets')]) {
     const info = await lstat(dir)
     assert(info.isDirectory() && !info.isSymbolicLink(), 'Expected local build directory: ' + dir)
@@ -136,13 +186,26 @@ try {
     }
   })
   await writeFile(join(candidate, '.nojekyll'), '')
+  execFileSync(process.execPath, ['--test', join(root, 'tests', 'candidate.test.mjs')], {
+    stdio: 'inherit',
+    env: { ...process.env, DEVCODEX_CANDIDATE_DIR: candidate },
+  })
   try {
     await installCandidate()
   } catch (error) {
-    retainWork = Boolean(await lstat(join(work, 'previous')).catch(() => undefined))
+    retainWork = await lstat(join(work, 'previous')).then(() => true, error => error.code !== 'ENOENT')
     throw error
   }
+  committed = true
   console.log('Local candidate', manifest.buildId, pages.length, 'HTML files,', assets.length, 'browser assets and .nojekyll')
 } finally {
-  if (!retainWork) await rm(work, { recursive: true, force: true })
+  if (committed) {
+    try {
+      await discardCompletedWork(receipt)
+    } catch (error) {
+      console.warn('Candidate installed and ready; export workspace cleanup failed:', error)
+    }
+  } else if (!retainWork) {
+    await rm(work, { recursive: true, force: true })
+  }
 }

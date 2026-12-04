@@ -1,20 +1,21 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { after, test } from 'node:test'
 import { validateOutputPaths } from '../scripts/output-paths.mjs'
-import { previewSite } from '../scripts/preview-site.mjs'
+import { previewSite, serveCandidate } from '../scripts/preview-site.mjs'
 
-const root = fileURLToPath(new URL('../out/', import.meta.url))
-const { server, origin } = await previewSite()
+const staged = process.env.DEVCODEX_CANDIDATE_DIR
+const root = staged ?? fileURLToPath(new URL('../out/', import.meta.url))
+const { server, origin } = staged ? await serveCandidate(staged) : await previewSite()
 after(() => new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve())))
 const get = path => fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(5000) })
 
 test('the candidate contains only HTML, .nojekyll, and fingerprinted browser assets', async () => {
   const tree = (await readdir(root, { recursive: true, withFileTypes: true }))
     .map(entry => ({
-      path: join(entry.parentPath, entry.name).slice(root.length).replaceAll('\\', '/'),
+      path: relative(root, join(entry.parentPath, entry.name)).replaceAll('\\', '/'),
       file: entry.isFile(),
     }))
   const files = tree.filter(entry => entry.file).map(entry => entry.path)
