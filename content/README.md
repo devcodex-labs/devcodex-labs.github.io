@@ -1,16 +1,17 @@
-# Public content
+# Site content
 
-T02 will establish the validated manifest. Keep authoring inputs in these paths once their facts and publication scope have been confirmed.
+The repository content root is the public allowlist. Keep draft, review and personal files outside the checkout. Generated manifests go under the ignored .site-content directory. The public export accepts only the manifest generated for the normal checkout.
 
-| Path | Purpose |
-| --- | --- |
-| `site.json` | Brand, official origin, navigation, supported languages and SEO defaults |
-| `founder.json` | Approved public profile and source references |
-| `taxonomies.json` | Stable category, tag and series identifiers with localized labels |
-| `projects/<slug>/project.json`, `en.md`, `zh-CN.md` | Verified project facts and localized detail |
-| `posts/<id>/en.md`, `zh-CN.md` | Approved articles with validated front matter |
-| `relations.json` | Evidence-backed project links and clearly identified conceptual relations |
-| `redirects.json` | Explicit old-to-new URL mappings |
-| `snapshots/github-public.json` | Reviewed public metadata with provenance and snapshot time |
+- site.json has the canonical origin, public site name and translations.
+- founder.json can supply an approved public author, introduction, avatar and links.
+- taxonomies.json collects categories, tags and series as separate lists of stable IDs and translated titles.
+- projects/<slug>/project.json contains approved project facts. Include en.md and zh-CN.md only for the locales declared in the record. The slug equals the enclosing folder.
+- posts/<id>/<en|zh-CN>.md uses YAML Front Matter. Published dates are YYYY-MM-DD. A translation can reference the same stable ID in the other language. Localized slugs can differ. New public entries require prior approval.
+- relations.json records evidence-backed edges. redirects.json maps legacy paths to existing routes without claiming a project-site prefix.
+- snapshots/github-public.json optionally stores the latest accepted metadata snapshot. It never confers publication approval.
 
-Stable IDs and canonical slugs are distinct. Check references, language pairs, duplicates, dates, visibility and licensing at build time. Keep drafts and private material outside this public repository. See the [technical design](../docs/devcodex-labs-site-technical-design-v1.1.md) for the complete content contract.
+Run npm run content to validate and compile. Run npm run verify to build and verify the local static candidate. Markdown allows GFM and math, and validates content links and approved local raster images under /assets/content/. Fenced diagrams retain readable source.
+
+After building, run node scripts/review-content.mjs <private-review-directory> with a separate content/ and optional assets/content/ inside a directory outside the checkout. That candidate allows review-status records and generates a separate noindex out directory. No review records enter the public candidate.
+
+After compiling approved public content, run node scripts/sync-github-content.mjs <external-candidate-file> for anonymous read-only metadata. A failed or limited response leaves the prior candidate intact. Review the diff before accepting a candidate as snapshots/github-public.json.

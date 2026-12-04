@@ -1,29 +1,42 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
-import { copyFile, lstat, mkdir, readFile, rename, rm, unlink, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { copyFile, lstat, mkdir, readFile, realpath, rename, rm, unlink, writeFile } from 'node:fs/promises'
+import { isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { invalidateCandidate, readyMarker } from './candidate-state.mjs'
+import { manifestFile } from './compile-content.mjs'
 import { validateOutputPaths } from './output-paths.mjs'
 import { withSsr } from './ssr-process.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
+const reviewDir = process.env.DEVCODEX_REVIEW_DIR ? await realpath(process.env.DEVCODEX_REVIEW_DIR) : undefined
+if (reviewDir) {
+  const rel = relative(await realpath(root),reviewDir)
+  assert(isAbsolute(rel) || rel.startsWith('..' + sep),'Use a dedicated review directory outside the checkout')
+  assert.equal(manifestFile,join(reviewDir,'manifest.json'),'Review manifest must belong to its review directory')
+} else {
+  assert(!process.env.DEVCODEX_MANIFEST,'Public export requires the repository manifest')
+}
 const client = join(root, 'dist', 'client')
-const output = join(root, 'out')
-const work = join(root, '.export-work')
+const output = join(reviewDir ?? root, 'out')
+const work = join(reviewDir ?? root, '.export-work')
+const marker = reviewDir ? join(reviewDir,'.candidate-ready') : readyMarker
 const candidate = join(work, 'candidate')
 const publicOrigin = 'https://devcodex-labs.github.io'
-const pages = [
-  { path: '/', file: 'index.html', title: 'DevCodex Labs', description: 'Open source projects from DevCodex Labs.', locale: 'en-US' },
-  { path: '/zh/', file: 'zh/index.html', title: 'DevCodex Labs', description: 'DevCodex Labs 的开源项目。', locale: 'zh-CN' },
-  { path: '/404', file: '404.html', title: 'Page not found', description: 'The requested page could not be found.', locale: 'en-US', status: 404 },
-]
-const probes = [
-  { path: '/preview/alpha/', title: 'T01 smoke fixture: alpha', description: 'For loopback checks only.', locale: 'en-US' },
-  { path: '/preview/beta/', title: 'T01 smoke fixture: beta', description: '仅用于回环验证。', locale: 'zh-CN' },
-  { ...pages[2], path: '/preview/missing/', file: undefined },
-]
+const outputFile = path => path.slice(1) + 'index.html'
+const missing = { path: '/404', file: '404.html', title: 'Page not found', description: 'The requested page could not be found.', locale: 'en-US', status: 404 }
+const searchFiles = ['site-data/search-en.json', 'site-data/search-zh.json']
+
+async function writeOutput(file, bytes) {
+  const destination = join(candidate,file)
+  await mkdir(join(destination,'..'), { recursive: true })
+  await writeFile(destination,bytes,{ flag: 'wx' })
+}
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char])
+}
 
 async function requireFile(path) {
   assert((await lstat(path)).isFile(), 'Expected regular file: ' + path)
@@ -79,12 +92,12 @@ async function verifyDocument(origin, page, buildId, assets) {
   assert.equal(response.status, status, page.path)
   assert.match(response.headers.get('content-type') ?? '', /^text\/html\b/i)
   const body = Buffer.from(await response.arrayBuffer())
-  const html = body.toString('utf8')
-  assert(html.includes('<h1>' + page.title + '</h1>'), page.path)
-  assert(html.includes('<title>' + page.title + '</title>'), page.path)
+  const html = body.toString('utf8').replaceAll('&#x27;','&#39;')
+  assert(html.includes('<h1>' + escapeHtml(page.title) + '</h1>'), page.path)
+  assert(html.includes('<title>' + escapeHtml(page.seoTitle ?? page.title) + '</title>'), page.path)
   assert(html.includes('<html lang="' + page.locale + '"'), page.path)
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
-  assert(html.includes('name="description" content="' + page.description + '"'), page.path)
+  assert(html.includes('name="description" content="' + escapeHtml(page.description) + '"'), page.path)
   const data = JSON.parse(html.match(/<script[^>]*id="__VEXT_DATA__"[^>]*>(.*?)<\/script>/s)?.[1] ?? 'null')
   assert.equal(data?.buildId, buildId, page.path)
   assert.equal(data.options.locale, page.locale, page.path)
@@ -93,11 +106,14 @@ async function verifyDocument(origin, page, buildId, assets) {
     const canonical = links.filter(link => link.includes('rel="canonical"'))
     assert.equal(canonical.length, 1, page.path)
     assert(canonical[0].includes('href="' + publicOrigin + page.path + '"'), page.path)
-    const alternates = page.path.startsWith('/preview/') ? ['/preview/alpha/', '/preview/beta/'] : ['/', '/zh/']
-    for (const [index, locale] of ['en', 'zh-CN'].entries()) {
-      const matches = links.filter(link => link.includes('rel="alternate"') && link.includes('hreflang="' + locale + '"'))
-      assert.equal(matches.length, 1, page.path)
-      assert(matches[0].includes('href="' + publicOrigin + alternates[index] + '"'), page.path)
+    const alternates = links.filter(link => link.includes('rel="alternate"') && link.includes('hreflang='))
+    assert.equal(alternates.length,page.alternate ? 2 : 0,page.path)
+    if (page.alternate) {
+      const paths = page.locale === 'en-US' ? [page.path,page.alternate] : [page.alternate,page.path]
+      for (const [index, locale] of ['en', 'zh-CN'].entries()) {
+        assert(alternates.some(link => link.includes('hreflang="' + locale + '"') &&
+          link.includes('href="' + publicOrigin + paths[index] + '"')),page.path)
+      }
     }
   } else {
     assert(!html.includes('rel="canonical"'), page.path)
@@ -125,7 +141,7 @@ async function installCandidate() {
   try {
     await rename(candidate, output)
     installed = true
-    await rename(pendingMarker, readyMarker)
+    await rename(pendingMarker, marker)
   } catch (error) {
     if (installed) await rename(output, candidate)
     if (existing) await rename(backup, output)
@@ -137,7 +153,7 @@ const receipt = await acquireWork()
 let retainWork = false
 let committed = false
 try {
-  await invalidateCandidate()
+  await invalidateCandidate(marker)
   for (const dir of [join(root, 'dist'), client, join(client, 'assets')]) {
     const info = await lstat(dir)
     assert(info.isDirectory() && !info.isSymbolicLink(), 'Expected local build directory: ' + dir)
@@ -145,6 +161,10 @@ try {
   const manifestPath = join(client, 'public-manifest.json')
   await requireFile(manifestPath)
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
+  const content = JSON.parse(await readFile(manifestFile,'utf8'))
+  assert.equal(content.schemaVersion,1)
+  assert.equal(content.review,Boolean(reviewDir),'Manifest does not match export visibility')
+  const pages = [...content.pages.map(page => ({ ...page, file: outputFile(page.path) })),missing]
   assert.equal(manifest.kind, 'frontend-public-manifest')
   assert.equal(manifest.schemaVersion, 1)
   assert.match(manifest.buildId, /^vext-[a-f0-9]+$/)
@@ -152,20 +172,17 @@ try {
   // Vext's public manifest can also include framework shell HTML. Export only fingerprinted browser JS/CSS.
   const assets = manifest.files.filter(file => /^assets\/[a-z0-9-]+-[A-Z0-9]{8}\.(?:js|css)$/i.test(file))
   assert(assets.some(file => file.endsWith('.js')) && assets.some(file => file.endsWith('.css')))
-  validateOutputPaths([...pages.map(page => page.file), '.nojekyll', ...assets])
+  validateOutputPaths([...pages.map(page => page.file), '.nojekyll', ...assets, ...content.assets, ...searchFiles,
+    ...content.redirects.map(redirect => outputFile(redirect.from))])
 
   await mkdir(candidate)
   await mkdir(join(candidate, 'assets'))
   await withSsr(async origin => {
-    for (const page of [...pages, ...probes]) {
-      const body = await verifyDocument(origin, page, manifest.buildId, assets)
-      if (!page.file) continue
-      assert(!/T01 smoke fixture|\/preview\//.test(body.toString('utf8')))
-      const destination = join(candidate, page.file)
-      await mkdir(join(destination, '..'), { recursive: true })
-      await writeFile(destination, body, { flag: 'wx' })
+    for (const page of pages) {
+      const body = await verifyDocument(origin, page, manifest.buildId, [...assets,...content.assets])
+      await writeOutput(page.file,body)
     }
-    for (const [url, mime] of [['/docs', null], ['/unknown-t01/', null], ...assets.map(file => [
+    for (const [url, mime] of [['/unknown-site-route/', null], ['/projects/unknown-site-project/', null], ...assets.map(file => [
       '/' + file, file.endsWith('.css') ? /^text\/css\b/ : /^(?:text|application)\/javascript\b/,
     ])]) {
       const res = await fetch(origin + url, { headers: { accept: mime ? '*/*' : 'text/html' }, redirect: 'manual', signal: AbortSignal.timeout(5000) })
@@ -185,6 +202,25 @@ try {
       }
     }
   })
+  for (const file of content.assets) {
+    let parent = reviewDir ?? root
+    for (const segment of file.split('/').slice(0,-1)) {
+      parent = join(parent,segment)
+      assert((await lstat(parent)).isDirectory(),'Unsafe content asset directory: ' + parent)
+    }
+    const source = join(reviewDir ?? root,file)
+    await requireFile(source)
+    await writeOutput(file,await readFile(source))
+  }
+  for (const [index, lang] of ['en','zh-CN'].entries()) {
+    await writeOutput(searchFiles[index],JSON.stringify(content.search[lang]) + '\n')
+  }
+  for (const redirect of content.redirects) {
+    const target = escapeHtml(redirect.to)
+    await writeOutput(outputFile(redirect.from),'<!doctype html><html lang="en"><meta charset="utf-8">' +
+      '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=' + target +
+      '"><link rel="canonical" href="' + publicOrigin + target + '"><title>Page moved</title><a href="' + target + '">Continue</a></html>')
+  }
   await writeFile(join(candidate, '.nojekyll'), '')
   execFileSync(process.execPath, ['--test', join(root, 'tests', 'candidate.test.mjs')], {
     stdio: 'inherit',

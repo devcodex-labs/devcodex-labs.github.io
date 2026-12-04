@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import test from 'node:test'
+import { compileContent, writeManifest } from '../scripts/compile-content.mjs'
+import { frontMatter, markdown } from '../scripts/content-markdown.mjs'
+import { fetchPublicMetadata } from '../scripts/sync-github-content.mjs'
+import { searchContent } from '../src/frontend/features/search.ts'
+
+async function fixture(t) {
+  const content = await mkdtemp(join(tmpdir(),'devcodex-content-'))
+  t.after(() => rm(content,{ recursive: true, force: true }))
+  const put = async (path,data) => {
+    const destination = join(content,path)
+    await mkdir(dirname(destination),{ recursive: true })
+    await writeFile(destination,typeof data === 'string' ? data : JSON.stringify(data))
+  }
+  const summary = { en: 'Synthetic engineering fixture', 'zh-CN': '合成数据' }
+  await put('site.json',{ name: 'Fixture', origin: 'https://devcodex-labs.github.io', defaultLocale: 'en', summary })
+  await put('founder.json',{ id: 'fixture-author', name: 'Fixture Author', github: 'fixture', summary })
+  await put('taxonomies.json',{ categories: [{ id:'engineering', title:summary }], tags:[{ id:'runtime',title:summary }],series:[] })
+  await put('projects/fixture/project.json',{
+    id:'fixture', slug:'fixture', name:'Fixture', visibility:'public', maturity:'preview',
+    category:'engineering', tags:['runtime'], license:{ kind:'unknown' }, distribution:'source',
+    repository:'example-org/fixture', links:{ repository:'https://github.com/example-org/fixture' },
+    locales:['en'], order:1, featured:false, sources:['https://github.com/example-org/fixture'],
+  })
+  await put('projects/fixture/en.md','## Infrastructure\n\nSynthetic repository description.')
+  function post(id, fields = {}, body = '## 请求生命周期\n\n无空格中文检索。') {
+    const lang = fields.lang ?? 'zh-CN'
+    const data = { id, slug:id, lang, title:'合成文章', summary:'预览示例', status:'published', publishedAt:'2026-01-10',
+      author:'fixture-author', category:'engineering', tags:['runtime'], projects:['fixture'], featured:false, ...fields }
+    return put('posts/'+id+'/'+lang+'.md','---\n'+Object.entries(data).map(([key,value])=>key+': '+JSON.stringify(value)).join('\n')+'\n---\n'+body)
+  }
+  return { content,put,post,build: (options={}) => compileContent({ content,...options }) }
+}
+
+test('publish, translate, edit, remove and restore from source update the same inventory', async t => {
+  const { content, post,build } = await fixture(t)
+  assert.equal((await build()).posts.length,0)
+  await post('fixture-article')
+  let manifest = await build()
+  assert.equal(manifest.posts.length,1)
+  assert.equal(manifest.pages.find(page=>page.path==='/zh/blog/fixture-article/').alternate,undefined)
+  assert.equal(searchContent(manifest.search['zh-CN'],{ query:'中文检索' })[0].path,'/zh/blog/fixture-article/')
+  await post('fixture-article',{ lang:'en',slug:'translated-article',translationOf:{ id:'fixture-article',lang:'zh-CN' } },'## Runtime\n\nOffline search text.')
+  manifest = await build()
+  assert.equal(manifest.pages.find(page=>page.path==='/blog/translated-article/').alternate,'/zh/blog/fixture-article/')
+  assert.equal(searchContent(manifest.search.en,{ query:'OFFLINE',tag:'runtime' })[0].path,'/blog/translated-article/')
+  const path = join(content,'posts','fixture-article','zh-CN.md')
+  const old = await readFile(path,'utf8')
+  await post('fixture-article',{},'## 更新\n\n替换后的正文。')
+  assert.equal(searchContent((await build()).search['zh-CN'],{ query:'中文检索' }).length,0)
+  await rm(join(content,'posts','fixture-article'),{ recursive:true })
+  assert.equal((await build()).posts.length,0)
+  const target = join(content,'snapshot.json')
+  await writeManifest(target,await build())
+  assert.equal(JSON.parse(await readFile(target,'utf8')).search['zh-CN'].length,0)
+  await rm(target)
+  await mkdir(dirname(path),{recursive:true})
+  await writeFile(path,old)
+  assert.equal((await build()).posts.length,1)
+})
+for (const [label, fields, pattern] of [
+  ['unknown taxonomy',{ category:'unknown' },/Unknown category/],
+  ['dangling translation',{ translationOf:{ id:'other',lang:'en' } },/Unknown translation/],
+  ['invalid calendar date',{ publishedAt:'2026-02-30' },/Invalid date/],
+  ['draft',{ status:'draft' },/publication status/],
+  ['private fallback in public build',{ status:'review',publishedAt:null },/publication status/],
+  ['encoded slug',{ slug:'%2e%2e' },/slug/],
+]) {
+  test('rejects ' + label, async t => {
+    const { post,build } = await fixture(t)
+    await post('bad',fields)
+    await assert.rejects(build(),pattern)
+  })
+}
+test('rejects duplicate locale slug, protected project redirects and broken links', async t => {
+  const { post,put,build } = await fixture(t)
+  await post('one',{ slug:'collision' })
+  await post('two',{ slug:'collision' })
+  await assert.rejects(build(),/Duplicate post slug/)
+  await post('two',{ slug:'different' },'[missing](/missing/)')
+  await assert.rejects(build(),/Broken content link/)
+  await post('two',{ slug:'different' },'[missing](https://devcodex-labs.github.io/missing/)')
+  await assert.rejects(build(),/Broken content link/)
+  await post('two',{ slug:'different' },'[project docs](https://devcodex-labs.github.io/vextjs/)')
+  assert.equal((await build()).posts.length,2)
+  await post('two',{ slug:'different' })
+  await put('redirects.json',[{ from:'/flowkit/',to:'/' }])
+  await assert.rejects(build(),/Protected project path/)
+})
+
+test('private draft is explicit and public repository URLs must agree', async t => {
+  const { post,put,build } = await fixture(t)
+  await post('draft',{ status:'draft',publishedAt:null })
+  assert.equal((await build({ review:true })).posts[0].status,'draft')
+  const project = (await build({ review:true })).projects[0]
+  delete project.translations
+  await put('projects/fixture/project.json',{ ...project,links:{ repository:'https://github.com/example-org/elsewhere' } })
+  await assert.rejects(build({ review:true }),/Repository URL/)
+  await put('projects/fixture/project.json',project)
+  await put('snapshots/github-public.json',{ syncedAt:'2026-01-01T00:00:00Z',repositories:[{
+    id:'fixture',repository:project.repository,url:project.links.repository,archived:false,stars:0,license:null,
+    updatedAt:'nonsense',release:null,
+  }] })
+  await assert.rejects(build({ review:true }),/metadata timestamp/)
+})
+
+test('Markdown uses GFM, sanitized links, distinct heading anchors, and trusted math output', async () => {
+  const tick = String.fromCharCode(96)
+  const result = await markdown('## 标题\n\n## 标题\n\n| A | B |\n|---|---|\n|x|y|\n\n'+tick.repeat(3)+'ts\nconst x = 1\n'+tick.repeat(3)+'\n\n$x^2$', 'sample')
+  assert.deepEqual(result.headings.map(row=>row.id),['user-content-section-标题','user-content-section-标题-2'])
+  assert.match(result.html,/<table>/)
+  assert.match(result.html,/language-ts/)
+  assert.match(result.html,/hljs-keyword/)
+  assert.match(result.html,/class="katex"/)
+  const footnote = (await markdown('Aside[^x].\n\n[^x]: A note.', 'footnote')).html
+  for (const match of footnote.matchAll(/href="#([^"]+)"/g)) assert(footnote.includes('id="' + match[1] + '"'))
+  for (const source of ['<script>alert(1)</script>','[bad](javascript:alert(1))','[bad](/%2e%2e/private)',
+    '![bad](https://example.org/profile.png)','![bad][img]\n\n[img]: https://example.org/profile.png',
+    tick.repeat(3)+'mermaid\nflowchart TD\nclick a "https://example.org"\n'+tick.repeat(3)]) {
+    await assert.rejects(markdown(source,'negative'))
+  }
+  assert.throws(()=>frontMatter('---\nslug: one\nslug: two\n---\nBody','duplicate'),/invalid front matter/)
+})
+
+test('GitHub sync only requests approved public repositories and paginates releases', async () => {
+  const calls = []
+  const project = { id:'fixture', visibility:'public', repository:'example-org/fixture' }
+  const url = 'https://github.com/example-org/fixture'
+  const info = { private:false,full_name:project.repository,html_url:url,archived:false, stargazers_count:4, license:null,updated_at:'2026-01-01T00:00:00Z' }
+  const result = await fetchPublicMetadata([project,{ visibility:'review',repository:'ignored/secret' }],{ request: async (path,options)=>{
+    assert(!('authorization' in options.headers))
+    calls.push(path)
+    if (!path.includes('/releases')) return Response.json(info)
+    if (path.endsWith('&page=1')) return Response.json(Array.from({length:30},()=>({ draft:false,prerelease:true })))
+    return Response.json([{ draft:false,prerelease:false,tag_name:'v1.0.0',html_url:url+'/releases/tag/v1.0.0',published_at:info.updated_at }])
+  } })
+  assert.equal(calls.length,3)
+  assert.equal(result.repositories[0].release.tag,'v1.0.0')
+  await assert.rejects(fetchPublicMetadata([project],{ request:async()=>Response.json({...info, private:true}) }),/public allowlist/)
+  await assert.rejects(fetchPublicMetadata([project],{ request:async()=>new Response(null,{status:429}) }),/429/)
+  await assert.rejects(fetchPublicMetadata([project],{ request:async path=>Response.json(path.includes('/releases') ?
+    [] : { ...info,html_url:'https://github.com/example-org/other' }) }),/Repository URL/)
+  await assert.rejects(fetchPublicMetadata([project],{ request:async path=>Response.json(path.includes('/releases') ?
+    [] : { ...info,updated_at:'not-a-date' }) }),/metadata timestamp/)
+  await assert.rejects(fetchPublicMetadata([project],{ request:async path=>Response.json(path.includes('/releases') ?
+    [{ draft:false,prerelease:false,tag_name:'v1',html_url:url+'/releases/tag/v2',published_at:info.updated_at }] : info) }),/Release URL/)
+})

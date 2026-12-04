@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react'
 import ThemeControl from '../components/ThemeControl.js'
+import ArticleBody from '../components/ArticleBody.js'
 import type { SitePage } from '../../types/site.js'
 
 function focusMain(event: MouseEvent<HTMLAnchorElement>) {
@@ -13,7 +14,7 @@ function focusMain(event: MouseEvent<HTMLAnchorElement>) {
   main.focus()
 }
 
-export default function FoundationPage({ locale, title, description, alternate }: SitePage) {
+export default function FoundationPage({ locale, title, description, alternate, document: article }: SitePage) {
   const chinese = locale === 'zh-CN'
 
   return (
@@ -29,8 +30,9 @@ export default function FoundationPage({ locale, title, description, alternate }
       <main id="main" tabIndex={-1}>
         <section className="gradient-surface introduction">
           <h1>{title}</h1>
-          <p>{description}</p>
+          {!article && <p>{description}</p>}
         </section>
+        {article && <ArticleBody document={article} />}
       </main>
     </>
   )

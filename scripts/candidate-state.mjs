@@ -3,8 +3,8 @@ import { pathToFileURL } from 'node:url'
 
 export const readyMarker = new URL('../.candidate-ready', import.meta.url)
 
-export function invalidateCandidate() {
-  return rm(readyMarker, { force: true })
+export function invalidateCandidate(marker = readyMarker) {
+  return rm(marker, { force: true })
 }
 
 export function readCandidateToken() {

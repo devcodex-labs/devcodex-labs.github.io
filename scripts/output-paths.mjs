@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 
 const { projects } = JSON.parse(readFileSync(new URL('./protected-pages.json', import.meta.url), 'utf8'))
+export const protectedPrefixes = Object.freeze(Object.keys(projects))
 
-export function validateOutputPaths(files, reserved = Object.keys(projects)) {
+export function validateOutputPaths(files, reserved = protectedPrefixes) {
   const protectedNames = new Set(reserved.map(name => name.toLowerCase()))
   const entries = new Map()
 

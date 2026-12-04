@@ -1,0 +1,9 @@
+{
+  "name": "DevCodex Labs",
+  "origin": "https://devcodex-labs.github.io",
+  "defaultLocale": "en",
+  "summary": {
+    "en": "Open source projects from DevCodex Labs.",
+    "zh-CN": "DevCodex Labs 的开源项目。"
+  }
+}

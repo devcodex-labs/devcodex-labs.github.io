@@ -18,7 +18,11 @@ export async function serveCandidate(root, isCurrent = async () => true) {
     .filter(entry => entry.isFile())
     .map(entry => relative(root, join(entry.parentPath, entry.name)).replaceAll('\\', '/')))
   const missing = await readFile(join(root, '404.html'))
-  const mimes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' }
+  const mimes = {
+    '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp', '.gif': 'image/gif', '.avif': 'image/avif',
+  }
 
   const server = createServer(async (req, res) => {
     if (!await isCurrent().catch(() => false)) {
@@ -36,13 +40,14 @@ export async function serveCandidate(root, isCurrent = async () => true) {
       return
     }
     const file = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '')
-    if (!files.has(file) || !mimes[extname(file)]) {
+    const mime = mimes[extname(file).toLowerCase()]
+    if (!files.has(file) || !mime) {
       res.writeHead(404, { 'content-type': mimes['.html'] }).end(req.method === 'HEAD' ? undefined : missing)
       return
     }
     try {
       const body = await readFile(join(root, file))
-      res.writeHead(200, { 'content-type': mimes[extname(file)] }).end(req.method === 'HEAD' ? undefined : body)
+      res.writeHead(200, { 'content-type': mime }).end(req.method === 'HEAD' ? undefined : body)
     } catch {
       res.writeHead(500).end()
     }

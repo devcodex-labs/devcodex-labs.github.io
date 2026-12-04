@@ -4,6 +4,7 @@
 /.export-work/
 /.export-work.completed-*
 /.candidate-ready
+/.site-content/
 /.vext/
 /.npm-cache/
 /coverage/
