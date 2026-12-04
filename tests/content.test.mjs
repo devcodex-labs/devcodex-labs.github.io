@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
 import { compileContent, writeManifest } from '../scripts/compile-content.mjs'
+import { discovery, publicationMode } from '../scripts/discovery.mjs'
 import { frontMatter, markdown } from '../scripts/content-markdown.mjs'
 import { fetchPublicMetadata } from '../scripts/sync-github-content.mjs'
 import { searchContent } from '../src/frontend/features/search.ts'
@@ -106,6 +107,39 @@ test('private draft is explicit and public repository URLs must agree', async t 
     updatedAt:'nonsense',release:null,
   }] })
   await assert.rejects(build({ review:true }),/metadata timestamp/)
+})
+
+test('discovery includes approved projects and published localized posts, never review material', async t => {
+  const { post,put,build } = await fixture(t)
+  await post('approved',{ lang:'en',title:'Approved & verified',summary:'Public summary.' })
+  await put('taxonomies.json',{
+    categories:[{id:'engineering',title:{en:'Engineering','zh-CN':'工程'}},{id:'private-category',title:{en:'Private category','zh-CN':'私有分类'}}],
+    tags:[{id:'runtime',title:{en:'Runtime','zh-CN':'运行时'}},{id:'private-tag',title:{en:'Private tag','zh-CN':'私有标签'}}],
+    series:[{id:'private-series',title:{en:'Private series','zh-CN':'私有专题'}}],
+  })
+  await post('private',{ status:'review',publishedAt:null,title:'Review marker private',
+    category:'private-category',tags:['private-tag'],series:'private-series',seriesOrder:1 })
+  const candidate=await build({review:true})
+  const files=discovery(candidate)
+  assert(files.get('rss.xml').includes('Approved &amp; verified'))
+  assert(files.get('rss.xml').includes('/blog/approved/'))
+  assert(!files.get('zh/rss.xml').includes('/blog/approved/'))
+  assert(files.get('sitemap.xml').includes('/blog/approved/'))
+  assert(![...files.values()].join('\n').includes('Review marker private'))
+  assert(![...files.values()].join('\n').includes('/blog/private/'))
+  assert(files.get('sitemap.xml').includes('/blog/tag/runtime/'))
+  assert(!files.get('sitemap.xml').includes('/zh/blog/tag/runtime/'))
+  for(const id of ['private-category','private-tag','private-series']) {
+    assert(candidate.pages.some(page=>page.id===id),'private review still has the archive page')
+    assert(!files.get('sitemap.xml').includes(id),'private-only archive hidden from discovery')
+  }
+  assert.equal(JSON.parse(files.get('site-data/projects.json'))[0].id,'fixture')
+  assert.throws(()=>publicationMode(['--publication'],candidate),/approved public/)
+  await post('private',{ status:'published',title:'Approved local fixture' })
+  const publicManifest=await build()
+  assert.equal(publicationMode([],publicManifest),false)
+  assert.equal(publicationMode(['--publication'],publicManifest),true)
+  assert(discovery(publicManifest,true).get('robots.txt').includes('Sitemap: https://devcodex-labs.github.io/sitemap.xml'))
 })
 
 test('content rejects gallery URL values that would fail or expose credentials in SSR', async t => {

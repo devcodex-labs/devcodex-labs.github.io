@@ -1,0 +1,10 @@
+{
+  "id": "rocky",
+  "name": "Rocky",
+  "github": "rockyshi1993",
+  "summary": {
+    "en": "Rocky is the founder and independent maintainer of DevCodex Labs.",
+    "zh-CN": "Rocky 是 DevCodex Labs 的创始人和独立维护者。"
+  },
+  "avatar": "/assets/content/founder/rocky.jpg"
+}

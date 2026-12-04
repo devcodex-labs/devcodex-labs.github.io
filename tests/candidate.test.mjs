@@ -3,6 +3,8 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { after, test } from 'node:test'
+import { discovery } from '../scripts/discovery.mjs'
+import { fontFiles } from '../scripts/public-fonts.mjs'
 import { manifestFile } from '../scripts/compile-content.mjs'
 import { validateOutputPaths } from '../scripts/output-paths.mjs'
 import { previewSite, serveCandidate } from '../scripts/preview-site.mjs'
@@ -10,6 +12,9 @@ import { previewSite, serveCandidate } from '../scripts/preview-site.mjs'
 const staged = process.env.DEVCODEX_CANDIDATE_DIR
 const root = staged ?? fileURLToPath(new URL('../out/', import.meta.url))
 const manifest = JSON.parse(await readFile(manifestFile,'utf8'))
+const publication = process.env.DEVCODEX_PUBLICATION === '1'
+const indexes = discovery(manifest,publication)
+const fonts = await fontFiles(fileURLToPath(new URL('../',import.meta.url)))
 const { server, origin } = staged ? await serveCandidate(staged) : await previewSite()
 after(() => new Promise((resolve,reject) => server.close(error => error ? reject(error) : resolve())))
 const get = path => fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(5000) })
@@ -21,13 +26,14 @@ test('candidate contains only inventoried pages, content files and browser resou
   validateOutputPaths(files)
   const bundle = /^assets\/[a-z0-9][a-z0-9.-]*-[a-z0-9]{8}\.(js|css)$/i
   const expected = ['.nojekyll','404.html','site-data/search-en.json','site-data/search-zh.json',
-    ...manifest.pages.map(page => fileFor(page.path)), ...manifest.assets, ...manifest.redirects.map(move => fileFor(move.from))]
+    ...manifest.pages.map(page => fileFor(page.path)), ...manifest.assets, ...indexes.keys(), ...fonts.keys(), ...manifest.redirects.map(move => fileFor(move.from))]
   assert.deepEqual(files.filter(file => !bundle.test(file)).sort(),expected.sort())
   assert.equal((await readFile(join(root,'.nojekyll'))).length,0)
-  for (const file of files.filter(file => bundle.test(file) || manifest.assets.includes(file))) {
+  for (const file of files.filter(file => bundle.test(file) || manifest.assets.includes(file) || fonts.has(file))) {
     const response = await get('/'+file)
     assert.equal(response.status,200,file)
-    const mime = file.endsWith('.css') ? /^text\/css/ : file.endsWith('.js') ? /^text\/javascript/ : /^image\//
+    const mime = file.endsWith('.css') ? /^text\/css/ : file.endsWith('.js') ? /^text\/javascript/ :
+      file.endsWith('.woff2') ? /^font\/woff2/ : file.endsWith('.txt') ? /^text\/plain/ : /^image\//
     assert.match(response.headers.get('content-type'),mime)
     assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile(join(root,file)))
   }
@@ -37,6 +43,8 @@ for (const page of manifest.pages) {
     const url = manifest.site.origin + page.path
     const body = await readFile(join(root,fileFor(page.path)),'utf8')
     assert(body.includes('<html lang="' + page.locale + '"'))
+    assert(body.includes('name="robots" content="' + (publication ? 'index, follow' : 'noindex, nofollow') + '"'))
+    assert(body.includes('property="og:url" content="' + url + '"'))
     assert(body.includes('rel="canonical" href="' + url + '"'))
     for (let i = 0; i < 2; i++) {
       const response = await get(page.path)
@@ -58,6 +66,17 @@ test('both search indexes match the manifest', async () => {
     assert.deepEqual(await response.json(),manifest.search[language])
   }
 })
+test('discovery files come from the manifest and use specific static MIME types',async()=>{
+  for(const [file,expected] of indexes) {
+    const response=await get('/'+file)
+    assert.equal(response.status,200,file)
+    const mime=file.endsWith('rss.xml') ? /^application\/rss\+xml/ :
+      file.endsWith('.xml') ? /^application\/xml/ : file.endsWith('.json') ? /^application\/json/ : /^text\/plain/
+    assert.match(response.headers.get('content-type'),mime)
+    assert.equal(await response.text(),expected,file)
+  }
+})
+
 test('directory redirect lands directly at the slash URL', async () => {
   const response = await get('/zh')
   assert.equal(response.status,301)

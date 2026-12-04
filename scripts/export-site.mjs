@@ -5,6 +5,8 @@ import { copyFile, lstat, mkdir, readFile, realpath, rename, rm, unlink, writeFi
 import { isAbsolute, join, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { invalidateCandidate, readyMarker } from './candidate-state.mjs'
+import { discovery, publicationMode } from './discovery.mjs'
+import { fontFiles } from './public-fonts.mjs'
 import { manifestFile } from './compile-content.mjs'
 import { validateOutputPaths } from './output-paths.mjs'
 import { withSsr } from './ssr-process.mjs'
@@ -82,7 +84,7 @@ async function acquireWork() {
   return completionReceipt()
 }
 
-async function verifyDocument(origin, page, buildId, assets) {
+async function verifyDocument(origin, page, buildId, assets, publication) {
   const response = await fetch(origin + page.path, {
     headers: { accept: 'text/html', 'accept-language': page.locale === 'en-US' ? 'zh-CN' : 'en-US' },
     redirect: 'manual',
@@ -97,7 +99,8 @@ async function verifyDocument(origin, page, buildId, assets) {
   assert.equal(heading, escapeHtml(page.title), page.path)
   assert(html.includes('<title>' + escapeHtml(page.seoTitle ?? page.title) + '</title>'), page.path)
   assert(html.includes('<html lang="' + page.locale + '"'), page.path)
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
+  const robots = status===200 && publication ? "index, follow" : "noindex, nofollow"
+  assert(html.includes('<meta name="robots" content="' + robots + '"'), page.path)
   assert(html.includes('name="description" content="' + escapeHtml(page.description) + '"'), page.path)
   const data = JSON.parse(html.match(/<script[^>]*id="__VEXT_DATA__"[^>]*>(.*?)<\/script>/s)?.[1] ?? 'null')
   assert.equal(data?.buildId, buildId, page.path)
@@ -107,6 +110,7 @@ async function verifyDocument(origin, page, buildId, assets) {
     const canonical = links.filter(link => link.includes('rel="canonical"'))
     assert.equal(canonical.length, 1, page.path)
     assert(canonical[0].includes('href="' + publicOrigin + page.path + '"'), page.path)
+    assert(html.includes('property="og:url" content="' + publicOrigin + page.path + '"'), page.path)
     const alternates = links.filter(link => link.includes('rel="alternate"') && link.includes('hreflang='))
     assert.equal(alternates.length,page.alternate ? 2 : 0,page.path)
     if (page.alternate) {
@@ -165,6 +169,10 @@ try {
   const content = JSON.parse(await readFile(manifestFile,'utf8'))
   assert.equal(content.schemaVersion,1)
   assert.equal(content.review,Boolean(reviewDir),'Manifest does not match export visibility')
+  const publication = publicationMode(process.argv.slice(2),content)
+  process.env.DEVCODEX_PUBLICATION = publication ? '1' : '0'
+  const indexes = discovery(content,publication)
+  const fonts = await fontFiles(root)
   const pages = [...content.pages.map(page => ({ ...page, file: outputFile(page.path) })),missing]
   assert.equal(manifest.kind, 'frontend-public-manifest')
   assert.equal(manifest.schemaVersion, 1)
@@ -173,14 +181,14 @@ try {
   // Vext's public manifest can also include framework shell HTML. Export only fingerprinted browser JS/CSS.
   const assets = manifest.files.filter(file => /^assets\/[a-z0-9][a-z0-9.-]*-[A-Z0-9]{8}\.(?:js|css)$/i.test(file))
   assert(assets.some(file => file.endsWith('.js')) && assets.some(file => file.endsWith('.css')))
-  validateOutputPaths([...pages.map(page => page.file), '.nojekyll', ...assets, ...content.assets, ...searchFiles,
+  validateOutputPaths([...pages.map(page => page.file), '.nojekyll', ...assets, ...content.assets, ...fonts.keys(), ...searchFiles, ...indexes.keys(),
     ...content.redirects.map(redirect => outputFile(redirect.from))])
 
   await mkdir(candidate)
   await mkdir(join(candidate, 'assets'))
   await withSsr(async origin => {
     for (const page of pages) {
-      const body = await verifyDocument(origin, page, manifest.buildId, [...assets,...content.assets])
+      const body = await verifyDocument(origin, page, manifest.buildId, [...assets,...content.assets,...fonts.keys()], publication)
       await writeOutput(page.file,body)
     }
     for (const [url, mime] of [['/unknown-site-route/', null], ['/projects/unknown-site-project/', null], ...assets.map(file => [
@@ -213,6 +221,7 @@ try {
     await requireFile(source)
     await writeOutput(file,await readFile(source))
   }
+  for (const [file, bytes] of [...fonts,...indexes]) await writeOutput(file,bytes)
   for (const [index, lang] of ['en','zh-CN'].entries()) {
     await writeOutput(searchFiles[index],JSON.stringify(content.search[lang]) + '\n')
   }
@@ -234,7 +243,7 @@ try {
     throw error
   }
   committed = true
-  console.log('Local candidate', manifest.buildId, pages.length, 'HTML files,', assets.length, 'browser assets and .nojekyll')
+  console.log('Local candidate', manifest.buildId, pages.length, 'HTML files,', assets.length, 'browser assets,', fonts.size, 'font files,', indexes.size, 'discovery files and .nojekyll')
 } finally {
   if (committed) {
     try {

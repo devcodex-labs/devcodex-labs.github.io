@@ -1,4 +1,4 @@
-import { defineRoutes, type VextPublicResponse } from 'vextjs'
+import { defineRoutes, type VextPublicResponse, type VextJsonValue } from 'vextjs'
 import type ContentService from '../services/content.js'
 import { publicOrigin, type SitePage } from '../types/site.js'
 
@@ -22,10 +22,37 @@ function send(content: ContentService, res: VextPublicResponse, pathname: string
     }
   }
   const data = page ?? missing
+  const publication = page && !page.view?.review && process.env.DEVCODEX_PUBLICATION === '1'
+  const title = data.seoTitle ?? data.title
+  const founder = page?.view?.founder
+  const post = page?.view?.post
+  const jsonLd: VextJsonValue | undefined = !page || page.view?.review ? undefined : page.kind==='home' ? {
+    '@context':'https://schema.org', '@type':'Organization', name:page.view?.name ?? title, url:publicOrigin+'/',
+  } : page.kind==='about' && founder ? {
+    '@context':'https://schema.org', '@type':'Person', name:founder.name, url:publicOrigin+pathname,
+    sameAs:'https://github.com/'+founder.github, ...(founder.avatar && { image:publicOrigin+founder.avatar }),
+  } : page.kind==='post' && founder && post?.publishedAt ? {
+    '@context':'https://schema.org', '@type':'BlogPosting', headline:page.title, inLanguage:page.locale,
+    url:publicOrigin+pathname, datePublished:post.publishedAt, ...(post.updatedAt && { dateModified:post.updatedAt }),
+    author:{ '@type':'Person', name:founder.name, url:'https://github.com/'+founder.github },
+  } : undefined
+  if (page && ['home','blog','post'].includes(page.kind ?? '')) {
+    links.push({ rel:'alternate', type:'application/rss+xml', href:publicOrigin+(page.locale==='zh-CN'?'/zh':'')+'/rss.xml' })
+  }
   return res.render('index', { ...data }, {
     status: page ? 200 : 404,
     locale: data.locale,
-    head: { title: data.seoTitle ?? data.title, description: data.description, meta: { robots: 'noindex, nofollow' }, links },
+    head: { title, description: data.description, meta: { robots: publication ? 'index, follow' : 'noindex, nofollow' }, links },
+    ...(page && { seo: {
+      openGraph: {
+        title, description:page.description, url:publicOrigin+pathname,
+        type:page.kind==='post'?'article':'website', locale:page.locale.replace('-','_'),
+        siteName:page.view?.name ?? 'DevCodex Labs',
+        ...(page.kind==='about' && founder?.avatar && { images:[publicOrigin+founder.avatar] }),
+      },
+      twitter:{card:'summary',title,description:page.description},
+      ...(jsonLd && { jsonLd }),
+    } }),
   })
 }
 

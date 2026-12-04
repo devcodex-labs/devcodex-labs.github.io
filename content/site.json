@@ -3,7 +3,7 @@
   "origin": "https://devcodex-labs.github.io",
   "defaultLocale": "en",
   "summary": {
-    "en": "Open source projects from DevCodex Labs.",
-    "zh-CN": "DevCodex Labs 的开源项目。"
+    "en": "An independent engineering lab building software engineering tools, agent infrastructure, and application frameworks.",
+    "zh-CN": "DevCodex Labs 是独立技术实验室，构建软件工程工具、Agent 基础设施和应用框架。"
   }
 }

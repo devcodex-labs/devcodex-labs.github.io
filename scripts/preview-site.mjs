@@ -20,7 +20,8 @@ export async function serveCandidate(root, isCurrent = async () => true) {
   const missing = await readFile(join(root, '404.html'))
   const mimes = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-    '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+    '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+    '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
     '.webp': 'image/webp', '.gif': 'image/gif', '.avif': 'image/avif',
   }
 
@@ -40,7 +41,7 @@ export async function serveCandidate(root, isCurrent = async () => true) {
       return
     }
     const file = pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '')
-    const mime = mimes[extname(file).toLowerCase()]
+    const mime = file.endsWith('rss.xml') ? 'application/rss+xml; charset=utf-8' : mimes[extname(file).toLowerCase()]
     if (!files.has(file) || !mime) {
       res.writeHead(404, { 'content-type': mimes['.html'] }).end(req.method === 'HEAD' ? undefined : missing)
       return

@@ -13,8 +13,8 @@ export default {
     render: { streaming: 'buffered' },
     i18n: { enabled: true, defaultLocale: 'en-US', inject: 'all', clientLoad: 'current' },
     seo: {
-      enabled: false,
-      publicOrigin: 'https://devcodex-labs.github.io',
+      enabled: true,
+      // The route supplies the exact directory URLs, including trailing slashes.
       sitemap: false,
       robots: false,
     },
