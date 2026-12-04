@@ -17,4 +17,4 @@ For private content review, put `content/` and its referenced `assets/content/` 
 
 `npm run export` builds an index-disabled candidate. `npm run export -- --publication` enables index metadata for an approved public manifest with a founder, project, and published article. It only writes local files. Use the [release gate](docs/t01-foundation.md) before any upload.
 
-See [T01 contracts and release gate](docs/t01-foundation.md) and the [confirmed technical design](docs/devcodex-labs-site-technical-design-v1.1.md). The current Pages source is `main:/`; a push to that source can publish directly.
+See the [release and recovery runbook](docs/release-runbook.md), [T01 contracts and release gate](docs/t01-foundation.md) and the [confirmed technical design](docs/devcodex-labs-site-technical-design-v1.1.md). The current Pages source is `main:/`; a push to that source can publish directly.
