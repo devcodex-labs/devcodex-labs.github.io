@@ -37,6 +37,24 @@ export interface Founder {
   projects?: string[]
   summary: Record<string,string>
 }
+type Bilingual = Record<'en' | 'zh-CN', string>
+export interface Portfolio {
+  visibility: 'review'
+  headline: Bilingual
+  profile: Bilingual
+  highlights: { value: Bilingual; label: Bilingual }[]
+  experience: {
+    id: string; start: number; end: number | null; role: Bilingual; context: Bilingual
+    responsibility: Bilingual; decision: Bilingual; impact: Bilingual
+  }[]
+  expertise: { id: string; title: Bilingual; approach: Bilingual; projects: string[]; cases: string[] }[]
+  cases: { id: string; title: Bilingual; problem: Bilingual; responsibility: Bilingual; decision: Bilingual; impact: Bilingual }[]
+  work: {
+    project: string; role: Bilingual; tradeoff: Bilingual
+    evidence: { kind: 'implementation' | 'contribution' | 'release'; label: Bilingual; url: string }[]
+  }[]
+  principles: { id: string; title: Bilingual; description: Bilingual }[]
+}
 export interface Taxon { id: string; title: Record<string,string> }
 export interface Relation {
   from: string
@@ -50,6 +68,7 @@ export interface SiteView {
   catalog: CatalogItem[]
   taxonomies: { categories: Taxon[]; tags: Taxon[]; series: Taxon[] }
   founder?: Founder
+  portfolio?: Portfolio
   project?: ProjectFacts
   post?: PostFacts
   relations?: Relation[]

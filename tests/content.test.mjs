@@ -9,6 +9,7 @@ import { frontMatter, markdown } from '../scripts/content-markdown.mjs'
 import { fetchPublicMetadata } from '../scripts/sync-github-content.mjs'
 import { searchContent } from '../src/frontend/features/search.ts'
 import { visibleHomeDemos } from '../src/frontend/features/home-demos.ts'
+import ContentService from '../src/services/content.ts'
 
 async function fixture(t) {
   const content = await mkdtemp(join(tmpdir(),'devcodex-content-'))
@@ -182,6 +183,94 @@ test('content rejects gallery URL values that would fail or expose credentials i
   }
   await put('founder.json',{ ...founder,links:['https://example.org/fixture'] })
   assert.equal((await build()).founder.links[0],'https://example.org/fixture')
+})
+
+async function portfolioFixture(t) {
+  const { content,put,build } = await fixture(t)
+  const projectPath = 'projects/fixture/project.json'
+  const project = JSON.parse(await readFile(join(content,projectPath),'utf8'))
+  await put(projectPath,{ ...project,locales:['en','zh-CN'] })
+  await put('projects/fixture/zh-CN.md','合成项目说明。')
+  const text = { en:'Review-only synthetic text', 'zh-CN':'仅供审阅的合成文本' }
+  const founder = JSON.parse(await readFile(join(content,'founder.json'),'utf8'))
+  const portfolio = {
+    visibility:'review', headline:text, profile:text, highlights:[{ value:text,label:text }],
+    experience:[{ id:'role',start:2020,end:2022,role:text,context:text,responsibility:text,decision:text,impact:text }],
+    expertise:[{ id:'area',title:text,approach:text,projects:['fixture'],cases:['case'] }],
+    cases:[{ id:'case',title:text,problem:text,responsibility:text,decision:text,impact:text }],
+    work:[{ project:'fixture',role:text,tradeoff:text,evidence:[{
+      kind:'contribution',label:text,url:'https://github.com/example-org/fixture/commit/'+'a'.repeat(40),
+    }] }],
+    principles:[{ id:'principle',title:text,description:text }],
+  }
+  return { content,put,build,founder,portfolio,project,projectPath }
+}
+
+test('an unapproved portfolio fails the public compiler and is confined to private About view data', async t => {
+  const { content,put,build,founder,portfolio } = await portfolioFixture(t)
+  assert.deepEqual((await build()).founder,founder)
+  await put('founder.json',{ ...founder,portfolio })
+  await assert.rejects(build(),/Founder portfolio requires private review mode/)
+  const review = await build({ review:true })
+  const path = join(content,'output.json')
+  const previous = process.env.DEVCODEX_MANIFEST
+  t.after(() => {
+    if (previous === undefined) delete process.env.DEVCODEX_MANIFEST
+    else process.env.DEVCODEX_MANIFEST = previous
+  })
+  process.env.DEVCODEX_MANIFEST = path
+  await writeManifest(path,review)
+  const service = new ContentService()
+  for (const route of ['/about/','/zh/about/']) {
+    assert.deepEqual(service.page(route).view.portfolio,portfolio)
+    assert.deepEqual(service.page(route).view.founder,founder)
+    assert.equal(service.page(route).title,founder.name)
+    assert.equal(service.page(route).description,portfolio.headline[route.startsWith('/zh/') ? 'zh-CN' : 'en'])
+  }
+  for (const route of ['/','/zh/','/projects/fixture/','/blog/']) {
+    const { view } = service.page(route)
+    assert.equal(view.portfolio,undefined)
+    assert.deepEqual(view.founder,founder)
+  }
+  await writeManifest(path,{ ...review,review:false })
+  assert.equal(new ContentService().page('/about/').view.portfolio,undefined)
+})
+
+test('portfolio contract requires bilingual text, valid years and resolvable project and case links', async t => {
+  const { content,put,build,founder,portfolio,project,projectPath } = await portfolioFixture(t)
+  for (const [mutate,error] of [
+    [draft=>{delete draft.profile['zh-CN']}, /founder\.json/],
+    [draft=>{draft.visibility='public'}, /founder\.json/],
+    [draft=>{draft.experience[0].end=2019}, /Invalid portfolio experience dates/],
+    [draft=>{draft.expertise[0].projects=['unknown']},/Unknown portfolio bilingual project/],
+    [draft=>{draft.expertise[0].cases=['unknown']},/Unknown portfolio case/],
+    [draft=>{draft.work.push(draft.work[0])},/founder\.json|Duplicate portfolio work project/],
+  ]) {
+    const draft = structuredClone(portfolio)
+    mutate(draft)
+    await put('founder.json',{ ...founder,portfolio:draft })
+    await assert.rejects(build({ review:true }),error)
+  }
+  await put('founder.json',{ ...founder,portfolio })
+  await put(projectPath,project)
+  await rm(join(content,'projects/fixture/zh-CN.md'))
+  await assert.rejects(build({ review:true }),/Unknown portfolio bilingual project: fixture/)
+})
+
+test('portfolio evidence only links to fixed official references in its own project', async t => {
+  const { put,build,founder,portfolio } = await portfolioFixture(t)
+  for (const [kind,url,error] of [
+    ['contribution','javascript:alert(0)',/founder\.json/],
+    ['contribution','https://user:pass@github.com/example-org/fixture/commit/'+'a'.repeat(40),/invalid HTTPS URL/],
+    ['contribution','https://github.com/example-org/other/commit/'+'a'.repeat(40),/Invalid portfolio evidence/],
+    ['implementation','https://github.com/example-org/fixture/blob/main/README.md',/Invalid portfolio evidence/],
+    ['release','https://github.com/example-org/fixture/releases/tag/v1.0.0?untrusted=true',/Invalid portfolio evidence/],
+  ]) {
+    const draft = structuredClone(portfolio)
+    Object.assign(draft.work[0].evidence[0],{ kind,url })
+    await put('founder.json',{ ...founder,portfolio:draft })
+    await assert.rejects(build({ review:true }),error)
+  }
 })
 
 test('public article summary and localized search labels are independent of SEO metadata', async t => {

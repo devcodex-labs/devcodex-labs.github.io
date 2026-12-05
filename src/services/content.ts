@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import type { CatalogItem, Founder, PostFacts, ProjectFacts, Relation, SitePage, SiteView } from '../types/site.js'
+import type { CatalogItem, Founder, Portfolio, PostFacts, ProjectFacts, Relation, SitePage, SiteView } from '../types/site.js'
 
 interface Manifest {
   schemaVersion: number
@@ -12,7 +12,7 @@ interface Manifest {
   projects: ProjectFacts[]
   posts: PostFacts[]
   relations: Relation[]
-  founder?: Founder
+  founder?: Founder & { portfolio?: Portfolio }
 }
 
 export default class ContentService {
@@ -31,6 +31,7 @@ export default class ContentService {
     const page = this.#pages.get(path)
     if (!page) return undefined
     const { site, search, taxonomies, founder, projects, posts, relations, review } = this.#manifest
+    const { portfolio, ...founderInfo } = founder ?? {}
     const lang = page.locale === 'en-US' ? 'en' : 'zh-CN'
     const kind = page.kind
     const catalog = (search[lang] ?? []).filter(item => {
@@ -44,7 +45,8 @@ export default class ContentService {
     const project = kind === 'project' ? projects.find(item => item.id === page.id) : undefined
     const post = kind === 'post' ? posts.find(item => item.id === page.id && item.lang === lang) : undefined
     return { ...page, view: {
-      name: site.name, catalog, taxonomies, review, founder,
+      name: site.name, catalog, taxonomies, review, founder: founder ? founderInfo as Founder : founder,
+      ...(kind === 'about' && review === true && portfolio?.visibility === 'review' && { portfolio }),
       ...(project && { project: { id: project.id, name: project.name, repository: project.repository, links: project.links,
         sources: project.sources, maturity: project.maturity, license: project.license, distribution: project.distribution } }),
       ...(post && { post: { id: post.id, lang: post.lang, author: post.author, publishedAt: post.publishedAt,

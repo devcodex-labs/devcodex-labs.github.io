@@ -46,6 +46,44 @@ function requireRef(keys, id, label) {
   if (!keys.has(id)) fail('Unknown ' + label + ': ' + id)
 }
 
+function checkPortfolio(portfolio, projects) {
+  for (const section of ['experience', 'expertise', 'cases', 'principles']) {
+    unique(portfolio[section].map(entry => entry.id), 'portfolio ' + section + ' ID')
+  }
+  const caseIds = new Set(portfolio.cases.map(entry => entry.id))
+  const bilingualProjects = new Map(projects.filter(project => languages.every(lang => project.locales.includes(lang)))
+    .map(project => [project.id, project]))
+  for (const [index, entry] of portfolio.experience.entries()) {
+    if ((entry.end === null && index !== 0) || (entry.end !== null && entry.end < entry.start) ||
+        (index > 0 && entry.start >= portfolio.experience[index - 1].start)) {
+      fail('Invalid portfolio experience dates: ' + entry.id)
+    }
+  }
+  for (const entry of portfolio.expertise) {
+    if (!entry.projects.length && !entry.cases.length) fail('Portfolio expertise requires a project or case: ' + entry.id)
+    for (const project of entry.projects) requireRef(bilingualProjects, project, 'portfolio bilingual project')
+    for (const id of entry.cases) requireRef(caseIds, id, 'portfolio case')
+  }
+  unique(portfolio.work.map(entry => entry.project), 'portfolio work project')
+  for (const work of portfolio.work) {
+    requireRef(bilingualProjects, work.project, 'portfolio bilingual project')
+    const repository = bilingualProjects.get(work.project).repository
+    unique(work.evidence.map(entry => entry.url), 'portfolio evidence URL')
+    for (const entry of work.evidence) {
+      const link = new URL(entry.url)
+      const prefix = '/' + repository + '/'
+      const path = link.pathname.slice(prefix.length)
+      const allowed = {
+        implementation: /^blob\/[a-f0-9]{40}\/[A-Za-z0-9_.\/-]+$/,
+        contribution: /^commit\/[a-f0-9]{40}$/,
+        release: /^releases\/tag\/[A-Za-z0-9][A-Za-z0-9_.-]*$/,
+      }
+      if (link.origin !== 'https://github.com' || !link.pathname.toLowerCase().startsWith(prefix.toLowerCase()) ||
+          link.search || link.hash || !allowed[entry.kind].test(path)) fail('Invalid portfolio evidence for ' + work.project)
+    }
+  }
+}
+
 function checkDates(post) {
   for (const value of [post.publishedAt, post.updatedAt].filter(value => value != null)) {
     const parsed = new Date(value + 'T00:00:00Z')
@@ -74,6 +112,7 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
   }
   const site = await json('site.json','site')
   const founder = await json('founder.json','founder',null)
+  if (founder?.portfolio && review !== true) fail('Founder portfolio requires private review mode')
   const taxonomies = await json('taxonomies.json','taxonomies',{ categories: [], tags: [], series: [] })
   const categories = unique(taxonomies.categories.map(row => row.id),'category')
   const tags = unique(taxonomies.tags.map(row => row.id),'tag')
@@ -99,6 +138,7 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
   }
   const projectIds = unique(projects.map(project => project.id),'project ID')
   for (const project of founder?.projects ?? []) requireRef(projectIds, project, 'founder project')
+  if (founder?.portfolio) checkPortfolio(founder.portfolio, projects)
   for (const folder of await folders(join(content,'posts'))) {
     const versions = await readdir(join(content,'posts',folder))
     if (!versions.length || versions.some(file => !languages.some(lang => file === lang + '.md'))) fail('Unexpected post file: ' + folder)
@@ -159,7 +199,12 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
       ['ecosystem','/ecosystem/','Ecosystem','生态'], ['about','/about/','About','关于'],
       ['docs','/docs/','Documentation','文档'],
     ]) {
-      add(kind,url,localized(lang,en,zh),site.summary[lang])
+      const profile = kind === 'about' && founder?.portfolio
+      if (profile) {
+        add(kind,url,founder.name,profile.headline[lang],{ seoTitle: founder.name + localized(lang,' · Career and technical portfolio',' · 职业履历与技术作品') })
+      } else {
+        add(kind,url,localized(lang,en,zh),site.summary[lang])
+      }
     }
     for (const project of projects.filter(row => row.locales.includes(lang))) {
       const url = '/projects/' + project.slug + '/'

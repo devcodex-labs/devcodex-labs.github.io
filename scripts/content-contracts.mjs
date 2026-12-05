@@ -10,6 +10,22 @@ const url = { ...text, pattern: '^https://[^\\s]+$' }
 const flags = { type: 'boolean' }
 const integer = { type: 'integer', minimum: 0 }
 const optionalDate = { ...text, pattern: '^\\d{4}-\\d{2}-\\d{2}$' }
+const year = { type: 'integer', minimum: 1000, maximum: 9999 }
+const portfolio = obj({
+  visibility: { const: 'review' },
+  headline: localized,
+  profile: localized,
+  highlights: list(obj({ value: localized, label: localized }), 1),
+  experience: list(obj({ id, start: year, end: { anyOf: [year, { type: 'null' }] },
+    role: localized, context: localized, responsibility: localized, decision: localized, impact: localized }), 1),
+  expertise: list(obj({ id, title: localized, approach: localized, projects: list(id), cases: list(id) }), 1),
+  cases: list(obj({ id, title: localized, problem: localized, responsibility: localized, decision: localized, impact: localized }), 1),
+  work: list(obj({
+    project: id, role: localized, tradeoff: localized,
+    evidence: list(obj({ kind: { enum: ['implementation', 'contribution', 'release'] }, label: localized, url }), 1),
+  }), 1),
+  principles: list(obj({ id, title: localized, description: localized }), 1),
+})
 
 export const contracts = {
   site: obj({
@@ -17,7 +33,7 @@ export const contracts = {
   }),
   founder: obj({
     id, name: text, github: { ...text, pattern: '^[A-Za-z0-9-]+$' }, summary: localized,
-    links: list(url), projects: list(id), avatar: text,
+    links: list(url), projects: list(id), avatar: text, portfolio,
   }, ['id', 'name', 'github', 'summary']),
   taxonomies: obj({
     categories: list(obj({ id, title: localized })), tags: list(obj({ id, title: localized })),
@@ -62,7 +78,12 @@ export function checked(kind, value, file) {
       throw new Error(file + ': invalid HTTPS URL in ' + field + '[' + index + ']')
     }
   })
-  if (kind === 'founder') checkUrls(value.links ?? [], 'links')
+  if (kind === 'founder') {
+    checkUrls(value.links ?? [], 'links')
+    value.portfolio?.work.forEach((work,index) => {
+      checkUrls(work.evidence.map(source => source.url), 'portfolio.work[' + index + '].evidence')
+    })
+  }
   if (kind === 'project') {
     checkUrls(Object.values(value.links), 'links')
     checkUrls(value.sources, 'sources')

@@ -4,6 +4,7 @@ import { factLabel } from '../features/labels.js'
 import { searchContent } from '../features/search.js'
 import ThemeControl from '../components/ThemeControl.js'
 import ArticleBody from '../components/ArticleBody.js'
+import AboutPortfolio from '../components/AboutPortfolio.js'
 import Catalog, { ItemCard } from '../components/Catalog.js'
 import RequestDemo from '../components/RequestDemo.js'
 import WorkflowDemo from '../components/WorkflowDemo.js'
@@ -184,7 +185,7 @@ export default function SitePageView({ locale, title, description, summary, path
             {projectSources.length > 0 && <ul>{projectSources.map(url=><li key={url}><a href={url}>{sourceLabel(url,zh)} ↗</a></li>)}</ul>}</aside>
         </div>
       </> : kind === 'about' ? <>
-        {founder ? <>
+        {founder && view?.portfolio ? <AboutPortfolio founder={founder} portfolio={view.portfolio} projects={projects} lang={lang} organization={source} /> : founder ? <>
           <section className="founder-panel" id="founder">
             <div>{titleBlock(t('Independent engineering lab','独立技术实验室'))}
               <p>{founder.summary[lang]}</p></div>
