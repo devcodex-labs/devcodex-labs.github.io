@@ -7,6 +7,7 @@ import ArticleBody from '../components/ArticleBody.js'
 import Catalog, { ItemCard } from '../components/Catalog.js'
 import RequestDemo from '../components/RequestDemo.js'
 import WorkflowDemo from '../components/WorkflowDemo.js'
+import ProjectDiagram from '../components/ProjectDiagram.js'
 import { ReadingProgress, ShareLink } from '../components/ReadingTools.js'
 import type { CatalogItem, SitePage } from '../../types/site.js'
 
@@ -45,6 +46,7 @@ export default function SitePageView({ locale, title, description, summary, path
   const category = (entry: CatalogItem) => view?.taxonomies.categories.find(taxon=>taxon.id===entry.category)?.title[lang] ?? entry.category
   const entries = searchContent(view?.catalog ?? [])
   const projects = entries.filter(item=>item.kind==='project')
+  const featured = projects.filter(item=>item.featured)
   const posts = entries.filter(item=>item.kind==='post')
   const founder = view?.founder
   const facts = view?.project
@@ -109,9 +111,17 @@ export default function SitePageView({ locale, title, description, summary, path
         {Boolean(projects.length) && <nav className="project-strip" aria-label={t('Featured navigation','项目快捷入口')}>
           {projects.slice(0,4).map(item=><a href={item.path} key={item.path}>{item.title} <span aria-hidden="true">↗</span></a>)}
         </nav>}
-        {projects.length > 0 && <section className="section"><p className="eyebrow">{t('Selected work','代表作品')}</p>
-          <h2>{t('Engineering in practice','工程实践')}</h2>{cards((projects.filter(item=>item.featured).length ? projects.filter(item=>item.featured) : projects).slice(0,3),'selected-projects')}</section>}
-        <WorkflowDemo zh={zh} />
+        {projects.length > 0 && <section className="section r05-work"><p className="eyebrow">{t('Selected work','代表作品')}</p>
+          <div className="r05-work-heading"><h2>{t('Engineering in practice','工程实践')}</h2>
+            <a href={route('/projects/')}>{t('All '+projects.length+' projects','全部 '+projects.length+' 个项目')} <span aria-hidden="true">→</span></a>
+          </div>
+          <div className="item-grid selected-projects">{(featured.length ? featured : projects).slice(0,9).map(item=>
+            <ItemCard key={item.path} item={item} label={t('Explore project','项目详情')} category={category(item)}
+              facts={item.maturity ? factLabel(item.maturity,zh) : undefined}
+              visual={item.id ? <div className="r05-card-visual"><ProjectDiagram id={item.id} zh={zh} /></div> : undefined} />)}
+          </div>
+        </section>}
+        <WorkflowDemo zh={zh} projects={projects} />
         <section className="section directions"><p className="eyebrow">{t('Technology landscape','技术方向')}</p>
           <h2>{t('Independent, composable tools','独立可用，按需组合')}</h2>
           <a href={route('/ecosystem/')}>{t('Explore the ecosystem','浏览技术生态')} →</a>

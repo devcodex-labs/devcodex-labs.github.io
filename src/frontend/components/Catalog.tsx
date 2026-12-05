@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { searchContent, type SearchFilters } from '../features/search.js'
 import { factLabel } from '../features/labels.js'
 import type { CatalogItem, SiteView, Taxon } from '../../types/site.js'
@@ -25,7 +25,9 @@ function readFilters(items: CatalogItem[], project: boolean): { filters: SearchF
   return { filters, page: Number.isSafeInteger(page) && page > 0 ? page : 1 }
 }
 
-export function ItemCard({ item, label, category, row = false, facts }: { item: CatalogItem; label: string; category: string; row?: boolean; facts?: string }) {
+export function ItemCard({ item, label, category, row = false, facts, visual }: {
+  item: CatalogItem; label: string; category: string; row?: boolean; facts?: string; visual?: ReactNode
+}) {
   const frame = useRef(0)
   useEffect(()=>()=>cancelAnimationFrame(frame.current),[])
   return <a className={row ? "item-card item-row gradient-surface" : "item-card gradient-surface"} href={item.path} onPointerLeave={event=>{
@@ -43,9 +45,9 @@ export function ItemCard({ item, label, category, row = false, facts }: { item: 
       frame.current = 0
     })
   }}>
-    <div className={'item-visual visual-' + item.kind} aria-hidden="true">
+    {visual ?? <div className={'item-visual visual-' + item.kind} aria-hidden="true">
       <span>{item.kind === 'project' ? item.title.split(/\s+/).slice(0,2).map(word=>word[0]).join('') : '≡'}</span>
-    </div>
+    </div>}
     <div className="item-copy">
       <small className="item-category">{category}</small>
       <h3>{item.title}</h3><p>{item.summary}</p>

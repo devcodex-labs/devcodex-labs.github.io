@@ -8,6 +8,7 @@ import { discovery, publicationMode } from '../scripts/discovery.mjs'
 import { frontMatter, markdown } from '../scripts/content-markdown.mjs'
 import { fetchPublicMetadata } from '../scripts/sync-github-content.mjs'
 import { searchContent } from '../src/frontend/features/search.ts'
+import { visibleHomeDemos } from '../src/frontend/features/home-demos.ts'
 
 async function fixture(t) {
   const content = await mkdtemp(join(tmpdir(),'devcodex-content-'))
@@ -36,6 +37,18 @@ async function fixture(t) {
   }
   return { content,put,post,build: (options={}) => compileContent({ content,...options }) }
 }
+
+test('home demonstrations require a catalog match and use its project name', () => {
+  assert.deepEqual(visibleHomeDemos([]),[])
+  assert.deepEqual(visibleHomeDemos([
+    {id:'codex-bridge',title:'Bridge from catalog'},
+    {id:'unknown',title:'Unrelated project'},
+    {id:'vextjs',title:'VextJS from catalog'},
+  ]),[
+    {id:'vextjs',name:'VextJS from catalog'},
+    {id:'codex-bridge',name:'Bridge from catalog'},
+  ])
+})
 
 test('publish, translate, edit, remove and restore from source update the same inventory', async t => {
   const { content, post,build } = await fixture(t)
