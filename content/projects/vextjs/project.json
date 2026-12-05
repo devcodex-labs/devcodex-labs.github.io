@@ -1,0 +1,39 @@
+{
+  "id": "vextjs",
+  "slug": "vextjs",
+  "name": "VextJS",
+  "category": "application-data",
+  "tags": [
+    "routing",
+    "validation"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/vextjs",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/vextjs",
+    "docs": "https://devcodex-labs.github.io/vextjs/"
+  },
+  "featured": true,
+  "order": 0,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/vextjs/blob/28ec24dfed6ac02da8824e15964a36baddf2acb0/README.md",
+    "https://github.com/devcodex-labs/vextjs/blob/6a20c5ffee65078bc5c496d827a8fe0320481a74/README.md",
+    "https://github.com/devcodex-labs/vextjs/blob/6a20c5ffee65078bc5c496d827a8fe0320481a74/LICENSE",
+    "https://github.com/devcodex-labs/vextjs/releases/tag/v2.1.0",
+    "https://www.npmjs.com/package/vextjs/v/2.1.0"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "vextjs"
+  }
+}

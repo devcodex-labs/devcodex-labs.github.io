@@ -21,6 +21,7 @@ export interface PostFacts {
   id: string
   lang: string
   author: string
+  byline: { name: string; type: 'Person' | 'Organization'; url: string }
   publishedAt: string | null
   updatedAt?: string | null
   status: 'published' | 'review' | 'draft'
@@ -39,7 +40,7 @@ export interface Founder {
 }
 type Bilingual = Record<'en' | 'zh-CN', string>
 export interface Portfolio {
-  visibility: 'review'
+  visibility: 'review' | 'public'
   headline: Bilingual
   profile: Bilingual
   highlights: { value: Bilingual; label: Bilingual }[]

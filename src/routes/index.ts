@@ -31,10 +31,10 @@ function send(content: ContentService, res: VextPublicResponse, pathname: string
   } : page.kind==='about' && founder ? {
     '@context':'https://schema.org', '@type':'Person', name:founder.name, url:publicOrigin+pathname,
     sameAs:'https://github.com/'+founder.github, ...(founder.avatar && { image:publicOrigin+founder.avatar }),
-  } : page.kind==='post' && founder && post?.publishedAt ? {
+  } : page.kind==='post' && post?.publishedAt ? {
     '@context':'https://schema.org', '@type':'BlogPosting', headline:page.title, inLanguage:page.locale,
     url:publicOrigin+pathname, datePublished:post.publishedAt, ...(post.updatedAt && { dateModified:post.updatedAt }),
-    author:{ '@type':'Person', name:founder.name, url:'https://github.com/'+founder.github },
+    author:{ '@type':post.byline.type, name:post.byline.name, url:post.byline.url },
   } : undefined
   if (page && ['home','blog','post'].includes(page.kind ?? '')) {
     links.push({ rel:'alternate', type:'application/rss+xml', href:publicOrigin+(page.locale==='zh-CN'?'/zh':'')+'/rss.xml' })

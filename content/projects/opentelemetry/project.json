@@ -1,0 +1,39 @@
+{
+  "id": "opentelemetry",
+  "slug": "opentelemetry",
+  "name": "OpenTelemetry integration",
+  "category": "tools-integrations",
+  "tags": [
+    "validation",
+    "routing",
+    "data",
+    "observability"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/opentelemetry",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/opentelemetry",
+    "docs": "https://github.com/devcodex-labs/opentelemetry/blob/af03913e89a7dd595fcfa77e27bd6df0139cdb1f/README.md"
+  },
+  "featured": false,
+  "order": 14,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/opentelemetry/blob/af03913e89a7dd595fcfa77e27bd6df0139cdb1f/README.md",
+    "https://github.com/devcodex-labs/opentelemetry/blob/af03913e89a7dd595fcfa77e27bd6df0139cdb1f/LICENSE",
+    "https://www.npmjs.com/package/@devcodex/opentelemetry/v/2.1.17"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "@devcodex/opentelemetry"
+  }
+}

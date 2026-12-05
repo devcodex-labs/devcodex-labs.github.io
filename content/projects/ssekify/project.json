@@ -1,0 +1,38 @@
+{
+  "id": "ssekify",
+  "slug": "ssekify",
+  "name": "ssekify",
+  "category": "tools-integrations",
+  "tags": [
+    "routing",
+    "streaming"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/ssekify",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/ssekify",
+    "docs": "https://github.com/devcodex-labs/ssekify/blob/5f4547af3034523e721b6cbf0d67949db5a302a3/README.md"
+  },
+  "featured": false,
+  "order": 26,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/ssekify/blob/a86c6a52e4b077215aae1e2adcd83a40d86770d8/README.md",
+    "https://github.com/devcodex-labs/ssekify/blob/5f4547af3034523e721b6cbf0d67949db5a302a3/README.md",
+    "https://github.com/devcodex-labs/ssekify/blob/5f4547af3034523e721b6cbf0d67949db5a302a3/LICENSE",
+    "https://www.npmjs.com/package/ssekify/v/0.1.6"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "ssekify"
+  }
+}

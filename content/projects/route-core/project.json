@@ -1,0 +1,36 @@
+{
+  "id": "route-core",
+  "slug": "route-core",
+  "name": "route-core",
+  "category": "application-data",
+  "tags": [
+    "routing"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/route-core",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/route-core",
+    "docs": "https://github.com/devcodex-labs/route-core/blob/7430650677a661ffc64bfd4e6f9cb97f62bfe2bc/README.md"
+  },
+  "featured": false,
+  "order": 22,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/route-core/blob/7430650677a661ffc64bfd4e6f9cb97f62bfe2bc/README.md",
+    "https://github.com/devcodex-labs/route-core/blob/7430650677a661ffc64bfd4e6f9cb97f62bfe2bc/LICENSE",
+    "https://www.npmjs.com/package/route-core/v/0.0.8"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "route-core"
+  }
+}

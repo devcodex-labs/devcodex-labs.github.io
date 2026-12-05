@@ -1,0 +1,31 @@
+{
+  "id": "flowkit",
+  "slug": "flowkit",
+  "name": "FlowKit",
+  "category": "agent-infrastructure",
+  "tags": [
+    "review",
+    "validation"
+  ],
+  "maturity": "in-development",
+  "license": {
+    "kind": "proprietary"
+  },
+  "visibility": "public",
+  "distribution": "internal",
+  "repository": "devcodex-labs/flowkit",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/flowkit",
+    "docs": "https://github.com/devcodex-labs/flowkit/blob/97321cc9577350d7acdfc634cf9cc255743bd083/README.md"
+  },
+  "featured": false,
+  "order": 7,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/flowkit/blob/97321cc9577350d7acdfc634cf9cc255743bd083/README.md",
+    "https://github.com/devcodex-labs/flowkit/blob/97321cc9577350d7acdfc634cf9cc255743bd083/LICENSE"
+  ]
+}

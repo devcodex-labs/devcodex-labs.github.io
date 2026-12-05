@@ -1,0 +1,116 @@
+[
+  {
+    "from": "nacos",
+    "to": "vextjs",
+    "kind": "integration",
+    "summary": {
+      "en": "The published package provides service discovery and remote configuration for VextJS.",
+      "zh-CN": "正式 npm 包为 VextJS 提供服务发现与远程配置。"
+    },
+    "sources": [
+      "https://github.com/devcodex-labs/nacos/blob/b94772d4c87f91c7c28dc7458d2b5628ae88211a/README.md"
+    ]
+  },
+  {
+    "from": "opentelemetry",
+    "to": "vextjs",
+    "kind": "integration",
+    "summary": {
+      "en": "The published package documents a VextJS integration.",
+      "zh-CN": "正式 npm 包的 README 描述了 VextJS 集成方式。"
+    },
+    "sources": [
+      "https://github.com/devcodex-labs/opentelemetry/blob/af03913e89a7dd595fcfa77e27bd6df0139cdb1f/README.md"
+    ]
+  },
+  {
+    "from": "codex-bridge",
+    "to": "devcodex",
+    "kind": "conceptual",
+    "summary": {
+      "en": "A host connection and an engineering workflow address different parts of the same delivery process.",
+      "zh-CN": "宿主连接与工程流程分别覆盖交付过程中的不同环节。"
+    },
+    "sources": [
+      "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/README.md",
+      "https://github.com/devcodex-labs/devcodex/blob/e93233ce9bc2aa28c8bb87567a5bb0be16207a18/README.md"
+    ]
+  },
+  {
+    "from": "permission-core",
+    "to": "monsqlize",
+    "kind": "dependency",
+    "summary": {
+      "en": "The 3.0.4 package declares MonSQLize 3.1.0 as a peer.",
+      "zh-CN": "3.0.4 正式包将 MonSQLize 3.1.0 声明为 peer 依赖。"
+    },
+    "sources": [
+      "https://www.npmjs.com/package/permission-core/v/3.0.4",
+      "https://github.com/devcodex-labs/permission-core/blob/94af7a88659657fecbce414fa158de582b1d5370/README.md"
+    ]
+  },
+  {
+    "from": "intent-runtime",
+    "to": "schema-dsl",
+    "kind": "dependency",
+    "summary": {
+      "en": "The 3.0.0 package declares schema-dsl 3.0.4 as a peer.",
+      "zh-CN": "3.0.0 正式包将 schema-dsl 3.0.4 声明为 peer 依赖。"
+    },
+    "sources": [
+      "https://www.npmjs.com/package/@devcodex/intent-runtime/v/3.0.0",
+      "https://github.com/devcodex-labs/intent-runtime/blob/46e28b22d4b6c484abb0e4e20f1994e4186d90cf/README.md"
+    ]
+  },
+  {
+    "from": "response-cache-kit",
+    "to": "cachehub",
+    "kind": "dependency",
+    "summary": {
+      "en": "response-cache-kit 1.2.2 depends on cache-hub 2.2.0.",
+      "zh-CN": "response-cache-kit 1.2.2 依赖 cache-hub 2.2.0。"
+    },
+    "sources": [
+      "https://github.com/devcodex-labs/response-cache-kit/blob/95e3b1f023641665b725de981eb78609ba9dd5ca/package.json"
+    ]
+  },
+  {
+    "from": "vextjs",
+    "to": "route-core",
+    "kind": "dependency",
+    "summary": {
+      "en": "The 2.1.0 package depends on route-core 0.0.8.",
+      "zh-CN": "2.1.0 正式包依赖 route-core 0.0.8。"
+    },
+    "sources": [
+      "https://github.com/devcodex-labs/vextjs/blob/28ec24dfed6ac02da8824e15964a36baddf2acb0/package.json",
+      "https://www.npmjs.com/package/vextjs/v/2.1.0"
+    ]
+  },
+  {
+    "from": "vextjs",
+    "to": "flex-rate-limit",
+    "kind": "dependency",
+    "summary": {
+      "en": "The 2.1.0 package depends on flex-rate-limit 2.2.5.",
+      "zh-CN": "2.1.0 正式包依赖 flex-rate-limit 2.2.5。"
+    },
+    "sources": [
+      "https://github.com/devcodex-labs/vextjs/blob/28ec24dfed6ac02da8824e15964a36baddf2acb0/package.json",
+      "https://www.npmjs.com/package/vextjs/v/2.1.0"
+    ]
+  },
+  {
+    "from": "runtime-memory",
+    "to": "agent-runtime",
+    "kind": "conceptual",
+    "summary": {
+      "en": "The public source describes composing bounded context with task execution.",
+      "zh-CN": "公开源码文档描述了有界上下文与任务执行的组合方向。"
+    },
+    "sources": [
+      "https://github.com/devcodex-labs/runtime-memory/blob/aaee250ccffd59cee39703c2ae2a7cac15db0eb3/README.md",
+      "https://github.com/devcodex-labs/agent-runtime/blob/03b54a5bb716791d2e0b4d239a83d6a00039f3ed/README.md"
+    ]
+  }
+]

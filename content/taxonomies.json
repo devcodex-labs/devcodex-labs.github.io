@@ -1,0 +1,106 @@
+{
+  "categories": [
+    {
+      "id": "ai-engineering",
+      "title": {
+        "en": "AI engineering",
+        "zh-CN": "AI 软件工程"
+      }
+    },
+    {
+      "id": "agent-infrastructure",
+      "title": {
+        "en": "Agent infrastructure",
+        "zh-CN": "Agent 基础设施"
+      }
+    },
+    {
+      "id": "application-data",
+      "title": {
+        "en": "Application & data",
+        "zh-CN": "应用与数据基础设施"
+      }
+    },
+    {
+      "id": "tools-integrations",
+      "title": {
+        "en": "Tools & integrations",
+        "zh-CN": "工具与集成"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "id": "routing",
+      "title": {
+        "en": "Routing",
+        "zh-CN": "路由"
+      }
+    },
+    {
+      "id": "validation",
+      "title": {
+        "en": "Validation",
+        "zh-CN": "校验"
+      }
+    },
+    {
+      "id": "review",
+      "title": {
+        "en": "Review and evidence",
+        "zh-CN": "复审与证据"
+      }
+    },
+    {
+      "id": "data",
+      "title": {
+        "en": "Data infrastructure",
+        "zh-CN": "数据基础设施"
+      }
+    },
+    {
+      "id": "caching",
+      "title": {
+        "en": "Caching",
+        "zh-CN": "缓存"
+      }
+    },
+    {
+      "id": "authorization",
+      "title": {
+        "en": "Authorization",
+        "zh-CN": "授权"
+      }
+    },
+    {
+      "id": "observability",
+      "title": {
+        "en": "Observability",
+        "zh-CN": "可观测性"
+      }
+    },
+    {
+      "id": "context",
+      "title": {
+        "en": "Context and intent",
+        "zh-CN": "上下文与意图"
+      }
+    },
+    {
+      "id": "streaming",
+      "title": {
+        "en": "Streaming",
+        "zh-CN": "流式通信"
+      }
+    }
+  ],
+  "series": [
+    {
+      "id": "system-boundaries",
+      "title": {
+        "en": "System boundaries",
+        "zh-CN": "工程系统边界"
+      }
+    }
+  ]
+}

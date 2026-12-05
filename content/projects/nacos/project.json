@@ -1,0 +1,37 @@
+{
+  "id": "nacos",
+  "slug": "nacos",
+  "name": "Nacos integration",
+  "category": "tools-integrations",
+  "tags": [
+    "data",
+    "routing"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/nacos",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/nacos",
+    "docs": "https://github.com/devcodex-labs/nacos/blob/b94772d4c87f91c7c28dc7458d2b5628ae88211a/README.md"
+  },
+  "featured": false,
+  "order": 13,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/nacos/blob/b94772d4c87f91c7c28dc7458d2b5628ae88211a/README.md",
+    "https://github.com/devcodex-labs/nacos/blob/b94772d4c87f91c7c28dc7458d2b5628ae88211a/LICENSE",
+    "https://www.npmjs.com/package/@devcodex/nacos/v/0.2.10"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "@devcodex/nacos"
+  }
+}

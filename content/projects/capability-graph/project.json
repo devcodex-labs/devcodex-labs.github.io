@@ -1,0 +1,39 @@
+{
+  "id": "capability-graph",
+  "slug": "capability-graph",
+  "name": "Capability Graph",
+  "category": "agent-infrastructure",
+  "tags": [
+    "routing",
+    "validation",
+    "context"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/capability-graph",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/capability-graph",
+    "docs": "https://devcodex-labs.github.io/capability-graph/"
+  },
+  "featured": true,
+  "order": 9,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/capability-graph/blob/f2e4e38f1c4758f959652f221e285a523eac0996/README.md",
+    "https://github.com/devcodex-labs/capability-graph/blob/f2e4e38f1c4758f959652f221e285a523eac0996/LICENSE",
+    "https://github.com/devcodex-labs/capability-graph/releases/tag/v2.2.0",
+    "https://www.npmjs.com/package/@devcodex/capability-graph/v/2.2.0"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "@devcodex/capability-graph"
+  }
+}

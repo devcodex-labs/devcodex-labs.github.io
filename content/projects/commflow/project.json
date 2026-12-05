@@ -1,0 +1,38 @@
+{
+  "id": "commflow",
+  "slug": "commflow",
+  "name": "commflow",
+  "category": "tools-integrations",
+  "tags": [
+    "routing",
+    "validation",
+    "streaming"
+  ],
+  "visibility": "public",
+  "maturity": "preview",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/commflow",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/commflow",
+    "docs": "https://github.com/devcodex-labs/commflow/blob/ea840be74e417ebf814252dfc6b763fab1e66de5/README.md"
+  },
+  "featured": false,
+  "order": 31,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/commflow/blob/ea840be74e417ebf814252dfc6b763fab1e66de5/README.md",
+    "https://github.com/devcodex-labs/commflow/blob/ea840be74e417ebf814252dfc6b763fab1e66de5/LICENSE",
+    "https://www.npmjs.com/package/commflow/v/0.0.2"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "commflow"
+  }
+}

@@ -142,7 +142,7 @@ export default function SitePageView({ locale, title, description, summary, path
           <div className="reader-header">
             {titleBlock(t('Engineering notes','技术博客'))}
             <div className="readmeta">
-              <span>{founder?.name ?? post?.author}</span>
+              <span>{post?.byline.name}</span>
               {post?.publishedAt && <time dateTime={post.publishedAt}>{post.publishedAt}</time>}
               {post?.updatedAt && <time dateTime={post.updatedAt}>{t('Updated','更新')} {post.updatedAt}</time>}
               <span>{article.minutes} {t('min read','分钟阅读')}</span>

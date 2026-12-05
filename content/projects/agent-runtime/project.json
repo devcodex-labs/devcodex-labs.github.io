@@ -1,0 +1,33 @@
+{
+  "id": "agent-runtime",
+  "slug": "agent-runtime",
+  "name": "Agent Runtime",
+  "category": "agent-infrastructure",
+  "tags": [
+    "review",
+    "context"
+  ],
+  "visibility": "public",
+  "maturity": "in-development",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "source",
+  "repository": "devcodex-labs/agent-runtime",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/agent-runtime",
+    "docs": "https://github.com/devcodex-labs/agent-runtime/blob/03b54a5bb716791d2e0b4d239a83d6a00039f3ed/README.md"
+  },
+  "featured": false,
+  "order": 29,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/agent-runtime/blob/03b54a5bb716791d2e0b4d239a83d6a00039f3ed/README.md",
+    "https://github.com/devcodex-labs/agent-runtime/blob/03b54a5bb716791d2e0b4d239a83d6a00039f3ed/LICENSE",
+    "https://github.com/devcodex-labs/agent-runtime/blob/03b54a5bb716791d2e0b4d239a83d6a00039f3ed/src/index.ts"
+  ]
+}

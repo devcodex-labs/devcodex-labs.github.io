@@ -1,7 +1,7 @@
 import { lstat, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { checked, checkedMetadata, checkRepository } from './content-contracts.mjs'
 import { frontMatter, markdown } from './content-markdown.mjs'
 import { protectedPrefixes, validateOutputPaths } from './output-paths.mjs'
@@ -13,6 +13,7 @@ const localized = (lang, en, zh) => lang === 'en' ? en : zh
 const pagePath = (lang, path) => localized(lang, path, '/zh' + path)
 const outputFile = path => path.slice(1) + 'index.html'
 const fail = message => { throw new Error(message) }
+const editorialId = 'devcodex-labs'
 
 async function info(path) {
   return lstat(path).catch(error => {
@@ -95,7 +96,7 @@ function checkDates(post) {
 
 export async function compileContent({ content = join(root,'content'), assetsRoot = join(root,'assets/content'), review = false } = {}) {
   if (!(await info(content))?.isDirectory()) fail('Content root must be a regular directory')
-  const approved = new Set(['README.md','site.json','founder.json','taxonomies.json','projects','posts',
+  const approved = new Set(['README.md','site.json','founder.json','founder-publication.json','taxonomies.json','projects','posts',
     'relations.json','redirects.json','snapshots'])
   for (const name of await readdir(content)) {
     if (!approved.has(name)) fail('Unexpected content entry: ' + name)
@@ -112,7 +113,18 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
   }
   const site = await json('site.json','site')
   const founder = await json('founder.json','founder',null)
-  if (founder?.portfolio && review !== true) fail('Founder portfolio requires private review mode')
+  const approval = await json('founder-publication.json','founderPublication',null)
+  if (founder?.id === editorialId) fail('Founder ID is reserved for the editorial byline')
+  if (founder?.portfolio?.visibility === 'review' && review !== true) fail('Founder portfolio requires private review mode')
+  if (founder?.portfolio?.visibility === 'public') {
+    const digest = createHash('sha256').update(JSON.stringify(founder.portfolio)).digest('hex')
+    if (approval?.founder !== founder.id || approval.portfolioSHA256 !== digest) {
+      fail('Public founder portfolio requires approval bound to its exact content')
+    }
+    checkDates({ publishedAt: approval.approvedOn })
+  } else if (approval) {
+    fail('Founder publication record requires a public portfolio')
+  }
   const taxonomies = await json('taxonomies.json','taxonomies',{ categories: [], tags: [], series: [] })
   const categories = unique(taxonomies.categories.map(row => row.id),'category')
   const tags = unique(taxonomies.tags.map(row => row.id),'tag')
@@ -151,7 +163,7 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
       }
       checkDates(post)
       refs(post)
-      if (post.author !== founder?.id) fail('Unknown post author: ' + post.author)
+      if (post.author !== founder?.id && post.author !== editorialId) fail('Unknown post author: ' + post.author)
       if ((post.series == null) !== (post.seriesOrder == null)) fail('Series requires an order: ' + post.id)
       if (post.series) requireRef(series,post.series,'series')
       for (const id of post.projects) requireRef(projectIds,id,'post project')

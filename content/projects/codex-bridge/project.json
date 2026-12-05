@@ -1,0 +1,34 @@
+{
+  "id": "codex-bridge",
+  "slug": "codex-bridge",
+  "name": "Codex Bridge",
+  "category": "ai-engineering",
+  "tags": [
+    "review",
+    "routing",
+    "authorization"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "source",
+  "repository": "devcodex-labs/codex-bridge",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/codex-bridge",
+    "docs": "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/README.md"
+  },
+  "featured": true,
+  "order": 1,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/README.md",
+    "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/LICENSE",
+    "https://github.com/devcodex-labs/codex-bridge/releases/tag/v1.0.0"
+  ]
+}

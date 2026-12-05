@@ -1,0 +1,38 @@
+{
+  "id": "payplex",
+  "slug": "payplex",
+  "name": "PayPlex",
+  "category": "tools-integrations",
+  "tags": [
+    "validation",
+    "review"
+  ],
+  "visibility": "public",
+  "maturity": "preview",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/payplex",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/payplex",
+    "docs": "https://github.com/devcodex-labs/payplex/blob/d1159130c074b3d888bf2a720c8ab9a0d52bdb95/README.md"
+  },
+  "featured": false,
+  "order": 32,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/payplex/blob/9938c12bc150dc7d388c9918072b60e881570bd6/README.md",
+    "https://github.com/devcodex-labs/payplex/blob/d1159130c074b3d888bf2a720c8ab9a0d52bdb95/README.md",
+    "https://github.com/devcodex-labs/payplex/blob/d1159130c074b3d888bf2a720c8ab9a0d52bdb95/LICENSE",
+    "https://www.npmjs.com/package/payplex/v/0.0.5"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "payplex"
+  }
+}

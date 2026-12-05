@@ -12,7 +12,7 @@ const integer = { type: 'integer', minimum: 0 }
 const optionalDate = { ...text, pattern: '^\\d{4}-\\d{2}-\\d{2}$' }
 const year = { type: 'integer', minimum: 1000, maximum: 9999 }
 const portfolio = obj({
-  visibility: { const: 'review' },
+  visibility: { enum: ['review','public'] },
   headline: localized,
   profile: localized,
   highlights: list(obj({ value: localized, label: localized }), 1),
@@ -35,6 +35,9 @@ export const contracts = {
     id, name: text, github: { ...text, pattern: '^[A-Za-z0-9-]+$' }, summary: localized,
     links: list(url), projects: list(id), avatar: text, portfolio,
   }, ['id', 'name', 'github', 'summary']),
+  founderPublication: obj({
+    founder: id, approvedOn: optionalDate, portfolioSHA256: { ...text, pattern: '^[a-f0-9]{64}$' },
+  }),
   taxonomies: obj({
     categories: list(obj({ id, title: localized })), tags: list(obj({ id, title: localized })),
     series: list(obj({ id, title: localized })),

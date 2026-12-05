@@ -1,0 +1,34 @@
+{
+  "id": "queuebit",
+  "slug": "queuebit",
+  "name": "Queuebit",
+  "category": "application-data",
+  "tags": [
+    "data",
+    "review"
+  ],
+  "visibility": "public",
+  "maturity": "in-development",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "source",
+  "repository": "devcodex-labs/queuebit",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/queuebit",
+    "docs": "https://github.com/devcodex-labs/queuebit/blob/144d77c3247ab16946d4955f377b6d2807dab94f/README.md"
+  },
+  "featured": false,
+  "order": 27,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/queuebit/blob/144d77c3247ab16946d4955f377b6d2807dab94f/README.md",
+    "https://github.com/devcodex-labs/queuebit/blob/144d77c3247ab16946d4955f377b6d2807dab94f/LICENSE",
+    "https://www.npmjs.com/package/queuebit/v/0.0.5",
+    "https://github.com/devcodex-labs/queuebit/blob/144d77c3247ab16946d4955f377b6d2807dab94f/examples/batch-v2/quick-start.mjs"
+  ]
+}

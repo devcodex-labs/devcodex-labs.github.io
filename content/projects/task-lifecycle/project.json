@@ -1,0 +1,34 @@
+{
+  "id": "task-lifecycle",
+  "slug": "task-lifecycle",
+  "name": "Task Lifecycle",
+  "category": "ai-engineering",
+  "tags": [
+    "review",
+    "validation"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "source",
+  "repository": "devcodex-labs/task-lifecycle",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/task-lifecycle",
+    "docs": "https://github.com/devcodex-labs/task-lifecycle/blob/1c8bce908d3b383392a04b053a431bfea41b5840/README.md"
+  },
+  "featured": false,
+  "order": 12,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/task-lifecycle/blob/cf87e79818a1f05c43c801c0cd5f19c2d38ec0e7/README.md",
+    "https://github.com/devcodex-labs/task-lifecycle/blob/1c8bce908d3b383392a04b053a431bfea41b5840/README.md",
+    "https://github.com/devcodex-labs/task-lifecycle/blob/1c8bce908d3b383392a04b053a431bfea41b5840/LICENSE",
+    "https://github.com/devcodex-labs/task-lifecycle/releases/tag/v0.3.3"
+  ]
+}

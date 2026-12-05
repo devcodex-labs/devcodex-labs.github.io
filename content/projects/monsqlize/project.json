@@ -1,0 +1,38 @@
+{
+  "id": "monsqlize",
+  "slug": "monsqlize",
+  "name": "monSQLize",
+  "category": "application-data",
+  "tags": [
+    "data",
+    "validation"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/monSQLize",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/monSQLize",
+    "docs": "https://devcodex-labs.github.io/monSQLize/"
+  },
+  "featured": true,
+  "order": 2,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/monSQLize/blob/67b9fab03bd627034b10d9ab264962e0def8beae/README.md",
+    "https://github.com/devcodex-labs/monSQLize/blob/67b9fab03bd627034b10d9ab264962e0def8beae/LICENSE",
+    "https://github.com/devcodex-labs/monSQLize/releases/tag/v3.6.0",
+    "https://www.npmjs.com/package/monsqlize/v/3.6.0"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "monsqlize"
+  }
+}

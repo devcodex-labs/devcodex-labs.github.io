@@ -1,0 +1,122 @@
+
+name: Release organization site
+
+run-name: Pages ${{ inputs.mode }} ${{ inputs.expected_sha }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Reviewed main commit SHA
+        required: true
+        type: string
+      mode:
+        description: Publish the reviewed site or recover the pre-T07 homepage
+        required: true
+        type: choice
+        options: [release, restore-legacy]
+      launch_date:
+        description: First public release date in UTC (YYYY-MM-DD); leave blank for later updates
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: production-github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bind release to reviewed source
+        env:
+          EXPECTED: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[a-f0-9]{40}$ ]]
+          test "$GITHUB_SHA" = "$EXPECTED"
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git diff --exit-code
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: inputs.mode == 'release'
+        with:
+          node-version-file: .node-version
+      - name: Build and verify the public Pages export
+        if: inputs.mode == 'release'
+        env:
+          LAUNCH_DATE: ${{ inputs.launch_date }}
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.19.1 --ignore-scripts --engine-strict=false
+          test "$(node --version)" = "v$(cat .node-version)"
+          test "$(npm --version)" = 11.19.1
+          npm ci --ignore-scripts
+          npm run verify
+          if [[ -n "$LAUNCH_DATE" ]]; then
+            test "$(date -u +%F)" = "$LAUNCH_DATE"
+            node --input-type=module -e '
+              import assert from "node:assert/strict";
+              import {readFileSync} from "node:fs";
+              const {posts}=JSON.parse(readFileSync(".site-content/manifest.json", "utf8"));
+              assert(posts.length && posts.every(post=>post.publishedAt===process.env.LAUNCH_DATE && !post.updatedAt));
+            '
+          fi
+          npm run export -- --publication
+      - name: Inventory the exact public files
+        if: inputs.mode == 'release'
+        run: node scripts/record-release.mjs out "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" release > release-inventory.json
+      - name: Recover the verified pre-T07 homepage
+        if: inputs.mode == 'restore-legacy'
+        env:
+          LEGACY: 55ff380cfaf99ecfea022484914e1d8fa60d2f54
+          LEGACY_SHA256: 062f32ddee9b4fc34530c5d433f14a01603bdc56929f23e44fb764366861374d
+        run: |
+          set -euo pipefail
+          mkdir legacy-out
+          test "$(git ls-tree -r --name-only "$LEGACY")" = index.html
+          git show "$LEGACY:index.html" > legacy-out/index.html
+          printf '%s  %s\n' "$LEGACY_SHA256" legacy-out/index.html | sha256sum --check
+          touch legacy-out/.nojekyll
+          node scripts/record-release.mjs legacy-out "$LEGACY" "$(git rev-parse "$LEGACY^{tree}")" restore-legacy > release-inventory.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-inventory
+          path: release-inventory.json
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: ${{ inputs.mode == 'release' && 'out' || 'legacy-out' }}
+          include-hidden-files: true
+          retention-days: 90
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Require the actual UTC launch date
+        if: inputs.mode == 'release' && inputs.launch_date != ''
+        env:
+          LAUNCH_DATE: ${{ inputs.launch_date }}
+        run: test "$(date -u +%F)" = "$LAUNCH_DATE"
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        id: deploy

@@ -138,7 +138,9 @@ export default function AboutPortfolio({ founder, portfolio, projects, lang, org
     </PortfolioSection>
 
     <PortfolioSection id="work" title={labels.work}
-      description={t('Roles are described from my résumé. Linked commits, releases and pinned sources support the specific contributions or design details they document.', '职责来自本人履历；提交、发布记录与固定版本文档分别支持链接所指的具体贡献或实现细节。')}>
+      description={portfolio.visibility === 'public'
+        ? t('Commits and releases link to specific contributions. Design descriptions refer to each project’s documented behavior.', '提交与发布记录对应具体的个人贡献，技术设计以各项目的公开文档为据。')
+        : t('Roles are described from my résumé. Linked commits, releases and pinned sources support the specific contributions or design details they document.', '职责来自本人履历；提交、发布记录与固定版本文档分别支持链接所指的具体贡献或实现细节。')}>
       <div className="portfolio-work-list">
         {portfolio.work.map(row => {
           const project = projectById.get(row.project)

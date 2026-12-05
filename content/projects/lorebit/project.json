@@ -1,0 +1,33 @@
+{
+  "id": "lorebit",
+  "slug": "lorebit",
+  "name": "lorebit",
+  "category": "agent-infrastructure",
+  "tags": [
+    "data",
+    "review",
+    "context"
+  ],
+  "visibility": "public",
+  "maturity": "preview",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "unavailable",
+  "repository": "devcodex-labs/lorebit",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/lorebit",
+    "docs": "https://devcodex-labs.github.io/lorebit/"
+  },
+  "featured": false,
+  "order": 28,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/lorebit/blob/825066417972bb58082fe3d6f44b85cf9238f359/README.md",
+    "https://github.com/devcodex-labs/lorebit/blob/825066417972bb58082fe3d6f44b85cf9238f359/LICENSE"
+  ]
+}

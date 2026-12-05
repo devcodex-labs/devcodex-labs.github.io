@@ -17,8 +17,24 @@ The organization site's production target is https://devcodex-labs.github.io/. G
 3. Run the actual remote Linux build and checks with the pinned runtime and the approved contents. Identify the artifact from the verified commit and its recorded hash. Require explicit maintainer confirmation for deployment to the production URL.
 4. Verify anonymous access to the root and representative English and Chinese deep links, language alternates, static search assets, RSS, robots, sitemap and a real 404. Recheck every reserved project site against its own baseline status. Record the published commit, run, deployment and results.
 
+### Dispatch
+
+The `Release organization site` workflow runs only by manual dispatch on `main`. Supply the complete reviewed commit as `expected_sha`. It verifies and exports on Linux, inventories the exact site files, and submits that artifact to the existing `github-pages` environment. Use `launch_date` for the first dated release. Keep the UTC date consistent between article metadata and the deployment day.
+
+```sh
+gh workflow run release-pages.yml --ref main -f expected_sha="$REVIEWED_MAIN_SHA" -f mode=release
+```
+
+Use the run's `release-inventory` and `github-pages` artifacts to record the exact release. A successful deployment must also return the matching `/release.json` marker and the expected HTML over anonymous HTTPS.
+
 ## Recovery
 
 Keep the exact prior successfully deployed artifact, repository commit, and Pages source configuration. For the current legacy site, retain the old root HTML bytes and the verified Pages source branch. On a first-release incident, the approved recovery is to restore that prior deployment or source configuration and verify the anonymous homepage against its baseline hash. For later releases, redeploy the archived verified artifact through the authorized manual path.
+
+Once `main` has advanced, use the workflow's recovery mode for the pre-T07 homepage. It extracts the only file from the verified legacy tree at `55ff380cfaf99ecfea022484914e1d8fa60d2f54`, checks its bytes and deploys it to the same Pages environment. The verified root SHA-256 is `062f32ddee9b4fc34530c5d433f14a01603bdc56929f23e44fb764366861374d`. Keep the Pages source in workflow mode during recovery. Verify the original root and the independently deployed documentation sites.
+
+```sh
+gh workflow run release-pages.yml --ref main -f expected_sha="$CURRENT_MAIN_SHA" -f mode=restore-legacy
+```
 
 In a local rehearsal, extract the frozen Git tree into an isolated directory, rebuild and compare every public preview file, then serve the previous root HTML and check its HTTP response against the observed legacy homepage. Only a separately authorized live exercise can verify routing precedence, CDN behavior, index changes and actual Pages recovery.

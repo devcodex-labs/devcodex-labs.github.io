@@ -6,5 +6,646 @@
     "en": "Rocky is the founder and independent maintainer of DevCodex Labs.",
     "zh-CN": "Rocky 是 DevCodex Labs 的创始人和独立维护者。"
   },
-  "avatar": "/assets/content/founder/rocky.jpg"
+  "avatar": "/assets/content/founder/rocky.jpg",
+  "portfolio": {
+    "visibility": "public",
+    "headline": {
+      "en": "Node.js application architecture, AI Agent systems and AI-native delivery",
+      "zh-CN": "Node.js 应用架构、AI Agent 系统与 AI Native 研发工程化"
+    },
+    "profile": {
+      "en": "I build backend foundations for complex products, from API and data design through deployment and long-term maintenance. I previously led engineering in digital media and founded a software company. At DevCodex Labs, I develop reusable infrastructure for applications, agents and verifiable software delivery.",
+      "zh-CN": "我为复杂业务构建服务端基础，从接口和数据设计做到部署与长期维护。曾负责新媒体企业研发，也曾创办科技公司。现在通过 DevCodex Labs 建设可复用的应用基础设施、Agent 能力与可验证的研发流程。"
+    },
+    "highlights": [
+      {
+        "value": {
+          "en": "10+ years",
+          "zh-CN": "10 年以上"
+        },
+        "label": {
+          "en": "Software development since 2015",
+          "zh-CN": "软件研发，自 2015 年起"
+        }
+      },
+      {
+        "value": {
+          "en": "Nearly 5 years",
+          "zh-CN": "近 5 年"
+        },
+        "label": {
+          "en": "Technology entrepreneurship",
+          "zh-CN": "科技公司创业"
+        }
+      }
+    ],
+    "experience": [
+      {
+        "id": "ai-commercial",
+        "start": 2025,
+        "end": null,
+        "role": {
+          "en": "AI applications and commercial backend engineering",
+          "zh-CN": "AI 应用与商业系统服务端研发"
+        },
+        "context": {
+          "en": "Document processing alongside transaction and account services",
+          "zh-CN": "文档处理与交易、账户业务并行"
+        },
+        "responsibility": {
+          "en": "Developed services for OCR, structured extraction, multilingual translation and chat. Also worked on payment, subscriptions, account credits and entitlements.",
+          "zh-CN": "封装并接入 OCR、结构化提取、多语言翻译及智能对话服务，同时参与支付、订阅、账户积分与权益的服务端研发。"
+        },
+        "decision": {
+          "en": "Defined API contracts and data models, moved long-running work into asynchronous jobs, and handled callbacks with state synchronization, idempotency, retries and compensation.",
+          "zh-CN": "定义接口契约与数据模型，将耗时工作放到异步任务中，通过状态同步、幂等、重试与补偿处理回调。"
+        },
+        "impact": {
+          "en": "Made model-facing features reusable by product teams and gave asynchronous failures a clear recovery path. Promoted the use of explicit checks and evidence in AI-assisted delivery.",
+          "zh-CN": "让业务能够复用模型相关能力，让异步失败有明确恢复路径，并推动 AI 辅助研发采用明确的验证与交付证据。"
+        }
+      },
+      {
+        "id": "transaction-systems",
+        "start": 2024,
+        "end": 2025,
+        "role": {
+          "en": "Node.js transaction systems",
+          "zh-CN": "Node.js 商业交易系统研发"
+        },
+        "context": {
+          "en": "Funding, orders, campaigns and operations",
+          "zh-CN": "资金、订单、活动及运营业务"
+        },
+        "responsibility": {
+          "en": "Led core development and stability work for multi-channel deposits and payouts. Also analyzed conversion across first deposits, repeat deposits and spending.",
+          "zh-CN": "负责多渠道充值与代付的核心研发与稳定性治理，并参与首充、复充、消费链路的转化分析。"
+        },
+        "decision": {
+          "en": "Separated channel adapters from routing policy, standardized callbacks and signature checks, then reconciled ambiguous outcomes with provider lookups and amount and state checks.",
+          "zh-CN": "将渠道适配与路由策略解耦，统一签名验签和回调规范，在结果不明确时主动查单并二次核对金额与状态。"
+        },
+        "impact": {
+          "en": "Gave failed and delayed transactions traceable states, with recovery and compensation paths for operations.",
+          "zh-CN": "让失败与延迟订单具备可追溯状态，给运营提供订单恢复与异常补偿路径。"
+        }
+      },
+      {
+        "id": "company-founder",
+        "start": 2019,
+        "end": 2024,
+        "role": {
+          "en": "Technology company founder and engineering lead",
+          "zh-CN": "创办科技公司并负责技术"
+        },
+        "context": {
+          "en": "Nearly five years building and delivering software products",
+          "zh-CN": "近五年的软件产品创业与交付"
+        },
+        "responsibility": {
+          "en": "Led product direction, technical planning and delivery for internal and client systems, mini programs, H5 sites and growth tools.",
+          "zh-CN": "统筹产品方向、技术规划与交付，覆盖企业及客户系统、小程序、H5 与增长运营工具。"
+        },
+        "decision": {
+          "en": "Owned the path from product interaction and data modeling to Node.js services, frontend and deployment. Led development of NodeCloud to reuse service configuration and shared capabilities.",
+          "zh-CN": "贯通产品交互、数据建模、Node.js 服务、前端与部署，主导 NodeCloud 建设，将通用服务配置和业务能力沉淀为可复用模块。"
+        },
+        "impact": {
+          "en": "Turned recurring implementation work into shared foundations across internal operations and customer deliveries.",
+          "zh-CN": "把内部运营和客户交付反复遇到的建设需求，沉淀为可共用的基础能力。"
+        }
+      },
+      {
+        "id": "media-technical-lead",
+        "start": 2016,
+        "end": 2019,
+        "role": {
+          "en": "Technical lead in digital media",
+          "zh-CN": "新媒体企业技术负责人"
+        },
+        "context": {
+          "en": "Publishing tools and audience operations",
+          "zh-CN": "内容发布工具与用户运营"
+        },
+        "responsibility": {
+          "en": "Coordinated engineering and made architecture decisions for WeChat integrations, publishing tools, CMS, growth and ad operations. Delivered mini programs, H5 sites and internal management systems.",
+          "zh-CN": "协调研发并负责架构决策，建设微信接口、公众号助手、CMS、增长及投放工具，并交付小程序、H5 和内部管理系统。"
+        },
+        "decision": {
+          "en": "Used queues and batch jobs for background work, with cache, throttling, idempotency and query optimization around busy paths.",
+          "zh-CN": "用队列和批处理承载后台作业，在高频链路引入缓存、限流、幂等及查询优化。"
+        },
+        "impact": {
+          "en": "Kept interactive work distinct from background processing by giving operations jobs clear execution paths.",
+          "zh-CN": "把交互链路与后台任务分开，让运营作业拥有更清晰的执行路径。"
+        }
+      },
+      {
+        "id": "web-development",
+        "start": 2015,
+        "end": 2016,
+        "role": {
+          "en": "Full-stack web development",
+          "zh-CN": "网站全栈开发"
+        },
+        "context": {
+          "en": "Company websites and client delivery",
+          "zh-CN": "企业官网与客户网站交付"
+        },
+        "responsibility": {
+          "en": "Built website features, data and admin functions with PHP and MySQL. Handled deployment, maintenance and internal IT support.",
+          "zh-CN": "用 PHP 和 MySQL 开发网站功能、数据和后台，承担部署、维护与企业 IT 支持。"
+        },
+        "decision": {
+          "en": "Handled public pages, administration and deployments across the same delivery cycle.",
+          "zh-CN": "在同一交付周期内衔接访问页面、后台管理与部署。"
+        },
+        "impact": {
+          "en": "Supported the full handover from implementation to upkeep after launch.",
+          "zh-CN": "把交付延伸到上线后的维护和支持。"
+        }
+      }
+    ],
+    "expertise": [
+      {
+        "id": "node-architecture",
+        "title": {
+          "en": "Node.js application architecture",
+          "zh-CN": "Node.js 应用架构"
+        },
+        "approach": {
+          "en": "Define request, validation and service boundaries so SSR and APIs can share business logic. Move work with independent timing and failure modes into explicit jobs.",
+          "zh-CN": "划清请求、校验与服务的边界，让 SSR 和 API 共享业务逻辑；对耗时与失败特征独立的工作，建立明确的任务边界。"
+        },
+        "projects": [
+          "vextjs"
+        ],
+        "cases": [
+          "nodecloud"
+        ]
+      },
+      {
+        "id": "data-infrastructure",
+        "title": {
+          "en": "Data infrastructure",
+          "zh-CN": "数据基础设施"
+        },
+        "approach": {
+          "en": "Keep MongoDB query and transaction semantics visible to callers. Choose caching, concurrency coordination and invalidation according to freshness needs.",
+          "zh-CN": "让调用方保留 MongoDB 原生查询和事务语义，按数据时效要求选择缓存、并发协调及失效方式。"
+        },
+        "projects": [
+          "monsqlize",
+          "cachehub"
+        ],
+        "cases": []
+      },
+      {
+        "id": "agent-architecture",
+        "title": {
+          "en": "AI Agent applications and architecture",
+          "zh-CN": "AI Agent 应用与架构"
+        },
+        "approach": {
+          "en": "Separate document processing and conversational capabilities from business policy. Make structured input, execution scope and approval explicit at integration boundaries.",
+          "zh-CN": "将文档处理和对话服务与业务规则分开，在集成处明确结构化输入、执行范围和审批。"
+        },
+        "projects": [
+          "codex-bridge"
+        ],
+        "cases": [
+          "document-ai"
+        ]
+      },
+      {
+        "id": "ai-delivery",
+        "title": {
+          "en": "AI-native engineering",
+          "zh-CN": "AI Native 研发工程化"
+        },
+        "approach": {
+          "en": "Carry repository context, scope decisions and verification evidence through a task so work can be reviewed and resumed across sessions.",
+          "zh-CN": "在任务中保留项目上下文、范围决定与验证证据，使工作跨会话仍可审阅和恢复。"
+        },
+        "projects": [
+          "devcodex"
+        ],
+        "cases": []
+      },
+      {
+        "id": "reliability",
+        "title": {
+          "en": "Security and reliability",
+          "zh-CN": "安全与可靠性"
+        },
+        "approach": {
+          "en": "Check trusted identity, tenant and resource at the authorization boundary. Design for retries and duplicate notifications in transactional flows.",
+          "zh-CN": "在授权边界校验可信主体、租户与资源，在交易链路处理重试与重复通知。"
+        },
+        "projects": [
+          "permission-core",
+          "schema-dsl"
+        ],
+        "cases": [
+          "payments"
+        ]
+      },
+      {
+        "id": "product-leadership",
+        "title": {
+          "en": "Technical leadership and product",
+          "zh-CN": "技术管理与产品"
+        },
+        "approach": {
+          "en": "Turn product goals into service boundaries, delivery milestones and maintainable shared capabilities. Make reuse decisions in the context of actual delivery demands.",
+          "zh-CN": "把产品目标拆成服务边界、交付节点与可维护的通用能力，根据真实交付需求判断哪里值得复用。"
+        },
+        "projects": [],
+        "cases": [
+          "nodecloud",
+          "media-operations"
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "payments",
+        "title": {
+          "en": "Multi-channel payment center",
+          "zh-CN": "多渠道支付中心"
+        },
+        "problem": {
+          "en": "Providers report the same transaction through different signatures, status codes and callback timings. Operations must recover transactions whose final state is unclear.",
+          "zh-CN": "不同渠道的签名、状态码与回调时序各异，运营仍需处理结果不明的订单。"
+        },
+        "responsibility": {
+          "en": "Led the core deposit and payout integrations, routing work and reliability improvements.",
+          "zh-CN": "负责充值与代付接入、路由及稳定性治理的核心研发。"
+        },
+        "decision": {
+          "en": "Put channel-specific handling behind adapters, normalized callbacks, and checked signatures. Queried providers when results were unclear and cross-checked amount and status before applying idempotent state transitions or retries.",
+          "zh-CN": "以渠道适配器隔离差异，归一回调并验签；结果不明确时主动查单，二次核对金额与状态，再决定幂等更新订单状态或后续重试。"
+        },
+        "impact": {
+          "en": "Made ambiguous states traceable and gave exception handling a defined recovery and compensation path.",
+          "zh-CN": "让异常状态能追溯到明确环节，并提供订单恢复和补偿路径。"
+        }
+      },
+      {
+        "id": "nodecloud",
+        "title": {
+          "en": "NodeCloud service platform",
+          "zh-CN": "NodeCloud 低代码服务平台"
+        },
+        "problem": {
+          "en": "Internal and customer projects repeatedly needed similar service configuration and administration workflows.",
+          "zh-CN": "内部运营和客户项目反复需要相似的服务配置与管理后台。"
+        },
+        "responsibility": {
+          "en": "Led full-stack architecture and development, from product workflow and data modeling through server, frontend and deployment.",
+          "zh-CN": "主导全栈架构与研发，覆盖产品流程、数据模型、服务端、前端和部署。"
+        },
+        "decision": {
+          "en": "Made reusable service capabilities configurable in a common management layer and retained separate implementation for domain-specific requirements.",
+          "zh-CN": "将可复用的服务能力沉淀到统一的配置和管理层，专属业务仍在各自项目实现。"
+        },
+        "impact": {
+          "en": "Gave new deliveries a repeatable starting point and simplified ongoing configuration for operations.",
+          "zh-CN": "为新交付提供可复用的起点，也让运营有固定的服务配置入口。"
+        }
+      },
+      {
+        "id": "document-ai",
+        "title": {
+          "en": "AI document processing and applications",
+          "zh-CN": "AI 文档处理与智能应用"
+        },
+        "problem": {
+          "en": "Images and documents need to become structured business data. OCR, extraction and translation have different inputs and failure modes.",
+          "zh-CN": "业务需要从图片与文档得到结构化数据，而 OCR、提取与翻译的输入和失败方式各不相同。"
+        },
+        "responsibility": {
+          "en": "Developed OCR, extraction, translation and conversation services and integrated them with existing business workflows.",
+          "zh-CN": "研发 OCR、结构化提取、翻译和对话服务，并将这些能力接入业务流程。"
+        },
+        "decision": {
+          "en": "Used explicit contracts for service inputs and outputs. Assigned long-running steps to asynchronous jobs with visible state and retry handling.",
+          "zh-CN": "以明确契约定义服务输入输出，将耗时步骤纳入可查看状态、可重试的异步任务。"
+        },
+        "impact": {
+          "en": "Let several application workflows reuse processing services and gave failed jobs a defined place to recover.",
+          "zh-CN": "让多种应用流复用处理服务，失败任务有明确的状态及恢复入口。"
+        }
+      },
+      {
+        "id": "media-operations",
+        "title": {
+          "en": "Digital publishing and operations systems",
+          "zh-CN": "新媒体内容与运营系统"
+        },
+        "problem": {
+          "en": "Publishing and audience tools had to handle inbound activity and large background jobs without blocking day-to-day operational work.",
+          "zh-CN": "内容发布和用户运营工具同时处理用户请求与批量后台任务，日常操作不能被长作业拖住。"
+        },
+        "responsibility": {
+          "en": "Led technical delivery across WeChat integrations, CMS, growth tools and the supporting services.",
+          "zh-CN": "负责微信接口、CMS、增长工具及配套服务的技术交付。"
+        },
+        "decision": {
+          "en": "Separated immediate operations from queued data collection and bulk jobs. Applied caching, rate limits and idempotency on frequently used paths.",
+          "zh-CN": "将即时操作和排队的数据采集、批量任务分开，在高频链路应用缓存、限流与幂等。"
+        },
+        "impact": {
+          "en": "Isolated slow jobs from interactive operations and gave failures a narrower area to diagnose.",
+          "zh-CN": "将慢任务与交互操作隔离，遇到故障时能在更小的范围内定位。"
+        }
+      }
+    ],
+    "work": [
+      {
+        "project": "vextjs",
+        "role": {
+          "en": "Rocky contributed a documented change to CLI scaffolding.",
+          "zh-CN": "Rocky 为 CLI 脚手架提交了可核实的改动。"
+        },
+        "tradeoff": {
+          "en": "Route handlers share services across APIs and SSR. Validation and OpenAPI belong at the request boundary, while plugin lifecycle rules make extension dependencies explicit.",
+          "zh-CN": "API 和 SSR 由路由处理逻辑共享服务，请求边界承接校验与 OpenAPI，插件生命周期明确扩展间的依赖。"
+        },
+        "evidence": [
+          {
+            "kind": "contribution",
+            "label": {
+              "en": "Rocky’s CLI scaffolding change",
+              "zh-CN": "Rocky 的 CLI 脚手架改动"
+            },
+            "url": "https://github.com/devcodex-labs/vextjs/commit/0d9cff617631e07174004d427a0f75b58618db8f"
+          },
+          {
+            "kind": "implementation",
+            "label": {
+              "en": "Pinned v2.1.0 framework documentation",
+              "zh-CN": "v2.1.0 固定版框架文档"
+            },
+            "url": "https://github.com/devcodex-labs/vextjs/blob/6a20c5ffee65078bc5c496d827a8fe0320481a74/README.md"
+          },
+          {
+            "kind": "release",
+            "label": {
+              "en": "v2.1.0 published by GitHub Actions",
+              "zh-CN": "GitHub Actions 发布 v2.1.0"
+            },
+            "url": "https://github.com/devcodex-labs/vextjs/releases/tag/v2.1.0"
+          }
+        ]
+      },
+      {
+        "project": "codex-bridge",
+        "role": {
+          "en": "Rocky updated the public architecture documentation and published the v1.0.0 GitHub release.",
+          "zh-CN": "Rocky 更新了公开架构文档，并在 GitHub 发布 v1.0.0。"
+        },
+        "tradeoff": {
+          "en": "The remote interface passes scoped requests and exposes evidence. Local Codex retains execution and its native approval and sandbox controls.",
+          "zh-CN": "远端接口传递带明确范围的请求并呈现证据；本机 Codex 负责执行及原生审批和沙箱控制。"
+        },
+        "evidence": [
+          {
+            "kind": "contribution",
+            "label": {
+              "en": "Rocky’s architecture documentation change",
+              "zh-CN": "Rocky 的架构文档改动"
+            },
+            "url": "https://github.com/devcodex-labs/codex-bridge/commit/839b0d88ca44b3dc21ad26063de8ad87e1fb2040"
+          },
+          {
+            "kind": "release",
+            "label": {
+              "en": "v1.0.0 published by Rocky",
+              "zh-CN": "Rocky 发布 v1.0.0"
+            },
+            "url": "https://github.com/devcodex-labs/codex-bridge/releases/tag/v1.0.0"
+          }
+        ]
+      },
+      {
+        "project": "devcodex",
+        "role": {
+          "en": "Rocky reorganized the public changelog. The documented workflow and CLI are project-level work.",
+          "zh-CN": "Rocky 整理了公开变更记录。工作流和 CLI 的实现以项目文档为据。"
+        },
+        "tradeoff": {
+          "en": "Project context and verification evidence can outlive a session. The coding host remains responsible for executing its tools.",
+          "zh-CN": "让项目上下文与验证证据跨会话保留，由编码宿主负责实际工具执行。"
+        },
+        "evidence": [
+          {
+            "kind": "contribution",
+            "label": {
+              "en": "Rocky’s changelog reorganization",
+              "zh-CN": "Rocky 的变更记录整理"
+            },
+            "url": "https://github.com/devcodex-labs/devcodex/commit/e93233ce9bc2aa28c8bb87567a5bb0be16207a18"
+          },
+          {
+            "kind": "implementation",
+            "label": {
+              "en": "Pinned workflow and CLI documentation",
+              "zh-CN": "固定版流程与 CLI 文档"
+            },
+            "url": "https://github.com/devcodex-labs/devcodex/blob/e93233ce9bc2aa28c8bb87567a5bb0be16207a18/README.md"
+          },
+          {
+            "kind": "release",
+            "label": {
+              "en": "v1.20.7 published by GitHub Actions",
+              "zh-CN": "GitHub Actions 发布 v1.20.7"
+            },
+            "url": "https://github.com/devcodex-labs/devcodex/releases/tag/v1.20.7"
+          }
+        ]
+      },
+      {
+        "project": "monsqlize",
+        "role": {
+          "en": "Rocky updated the v3.6.0 README and published the GitHub release for that version.",
+          "zh-CN": "Rocky 更新了 v3.6.0 的 README，并发布该版本的 GitHub Release。"
+        },
+        "tradeoff": {
+          "en": "Keep MongoDB query semantics visible. Put connection management, models and caching in the runtime, including explicit invalidation and Redis-backed coordination.",
+          "zh-CN": "保留 MongoDB 原生查询语义，由运行时管理连接、模型与缓存，明确失效策略与 Redis 协同方式。"
+        },
+        "evidence": [
+          {
+            "kind": "contribution",
+            "label": {
+              "en": "Rocky’s v3.6.0 README update",
+              "zh-CN": "Rocky 更新 v3.6.0 README"
+            },
+            "url": "https://github.com/devcodex-labs/monSQLize/commit/67b9fab03bd627034b10d9ab264962e0def8beae"
+          },
+          {
+            "kind": "implementation",
+            "label": {
+              "en": "Pinned MongoDB runtime documentation",
+              "zh-CN": "固定版 MongoDB 运行时文档"
+            },
+            "url": "https://github.com/devcodex-labs/monSQLize/blob/67b9fab03bd627034b10d9ab264962e0def8beae/README.md"
+          },
+          {
+            "kind": "release",
+            "label": {
+              "en": "v3.6.0 published by Rocky",
+              "zh-CN": "Rocky 发布 v3.6.0"
+            },
+            "url": "https://github.com/devcodex-labs/monSQLize/releases/tag/v3.6.0"
+          }
+        ]
+      },
+      {
+        "project": "cachehub",
+        "role": {
+          "en": "Rocky updated the package configuration and changelog in the linked commit.",
+          "zh-CN": "Rocky 在所附提交中更新了包配置和变更记录。"
+        },
+        "tradeoff": {
+          "en": "Offer local memory and Redis-backed caching according to coordination needs. Coalesce concurrent misses and use tags for explicit invalidation. The application still owns the source of truth.",
+          "zh-CN": "按协同需求选择本地内存或 Redis 缓存，合并并发回源，通过标签显式失效，业务数据以应用的权威数据源为准。"
+        },
+        "evidence": [
+          {
+            "kind": "contribution",
+            "label": {
+              "en": "Rocky’s package and changelog update",
+              "zh-CN": "Rocky 更新包配置与变更记录"
+            },
+            "url": "https://github.com/devcodex-labs/cacheHub/commit/f86c89c9352aed4632e0425b28eb701f3859d586"
+          },
+          {
+            "kind": "implementation",
+            "label": {
+              "en": "Pinned cache-hub documentation",
+              "zh-CN": "固定版 cache-hub 文档"
+            },
+            "url": "https://github.com/devcodex-labs/cacheHub/blob/f86c89c9352aed4632e0425b28eb701f3859d586/README.md"
+          }
+        ]
+      },
+      {
+        "project": "schema-dsl",
+        "role": {
+          "en": "Rocky published the v3.0.5 GitHub release. The linked implementation reference describes the validation API.",
+          "zh-CN": "Rocky 发布了 GitHub v3.0.5 Release。校验 API 的实现以固定项目文档为据。"
+        },
+        "tradeoff": {
+          "en": "Reuse field rules at input boundaries. Applications retain checks across records and business relationships. The pure entry point avoids global string extensions.",
+          "zh-CN": "在输入边界复用字段规则，跨记录关系与业务约束由应用层校验。纯入口不扩展全局字符串原型。"
+        },
+        "evidence": [
+          {
+            "kind": "implementation",
+            "label": {
+              "en": "Pinned DSL and validation documentation",
+              "zh-CN": "固定版 DSL 与校验文档"
+            },
+            "url": "https://github.com/devcodex-labs/schema-dsl/blob/eec67d614845ed812757efa82f4bea1e30bf495c/README.md"
+          },
+          {
+            "kind": "release",
+            "label": {
+              "en": "v3.0.5 published by Rocky",
+              "zh-CN": "Rocky 发布 v3.0.5"
+            },
+            "url": "https://github.com/devcodex-labs/schema-dsl/releases/tag/v3.0.5"
+          }
+        ]
+      },
+      {
+        "project": "permission-core",
+        "role": {
+          "en": "Rocky contributed source-branch Vext adapter code and contract tests in the linked commit.",
+          "zh-CN": "Rocky 在所附源码分支提交中修改了 Vext 适配器及契约测试。"
+        },
+        "tradeoff": {
+          "en": "Resolve action and resource grants through tenant-scoped bindings. The host authenticates the user and identifies the target resource; MongoDB-backed persistence uses an existing MonSQLize connection.",
+          "zh-CN": "通过租户范围内的绑定解析操作与资源权限。宿主认证用户并确定业务资源，持久化使用已有的 MonSQLize 连接。"
+        },
+        "evidence": [
+          {
+            "kind": "contribution",
+            "label": {
+              "en": "Rocky’s Vext adapter changes (source branch)",
+              "zh-CN": "Rocky 的 Vext 适配器改动（源码分支）"
+            },
+            "url": "https://github.com/devcodex-labs/permission-core/commit/12766c710c9bb6e5a5fe9f25e21f73ee9a0eb049"
+          },
+          {
+            "kind": "implementation",
+            "label": {
+              "en": "Pinned v3.0.4 authorization documentation",
+              "zh-CN": "v3.0.4 固定版授权文档"
+            },
+            "url": "https://github.com/devcodex-labs/permission-core/blob/94af7a88659657fecbce414fa158de582b1d5370/README.md"
+          }
+        ]
+      }
+    ],
+    "principles": [
+      {
+        "id": "contracts",
+        "title": {
+          "en": "Start with the contract",
+          "zh-CN": "契约先行"
+        },
+        "description": {
+          "en": "Make inputs, outputs, failure states and ownership explicit before connecting services or tools.",
+          "zh-CN": "在接通服务或工具之前，明确输入、输出、失败状态及其责任边界。"
+        }
+      },
+      {
+        "id": "native-semantics",
+        "title": {
+          "en": "Preserve native semantics",
+          "zh-CN": "保留原生语义"
+        },
+        "description": {
+          "en": "Wrap infrastructure where it reduces repetition while keeping the underlying query and transaction behavior understandable.",
+          "zh-CN": "用封装减少重复，保留底层查询和事务行为的可理解性。"
+        }
+      },
+      {
+        "id": "reusable-boundaries",
+        "title": {
+          "en": "Extract capabilities at stable boundaries",
+          "zh-CN": "沿稳定边界沉淀复用能力"
+        },
+        "description": {
+          "en": "Make a capability reusable where its responsibilities and constraints can travel with it.",
+          "zh-CN": "当职责和约束能随能力一起迁移时，再将其提炼为通用组件。"
+        }
+      },
+      {
+        "id": "recoverable",
+        "title": {
+          "en": "Make work traceable and recoverable",
+          "zh-CN": "让任务可追溯、可恢复"
+        },
+        "description": {
+          "en": "Keep state, approval and verification records with the task so another session can reconstruct what happened and continue.",
+          "zh-CN": "让状态、审批与验证记录随任务保留，换一个会话也能还原经过并继续工作。"
+        }
+      },
+      {
+        "id": "delivery-evidence",
+        "title": {
+          "en": "Choose for the business and verify with evidence",
+          "zh-CN": "以业务价值选型，用真实证据验证"
+        },
+        "description": {
+          "en": "Start with the delivery problem. Validate tradeoffs with tests, public artifacts or concrete reproduction steps suited to the claim.",
+          "zh-CN": "从交付问题出发，按主张选择测试、公开产物或可重复的步骤来验证取舍。"
+        }
+      }
+    ]
+  }
 }

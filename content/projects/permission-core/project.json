@@ -1,0 +1,39 @@
+{
+  "id": "permission-core",
+  "slug": "permission-core",
+  "name": "permission-core",
+  "category": "application-data",
+  "tags": [
+    "validation",
+    "data",
+    "authorization"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/permission-core",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/permission-core",
+    "docs": "https://devcodex-labs.github.io/permission-core/"
+  },
+  "featured": true,
+  "order": 21,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/permission-core/blob/94af7a88659657fecbce414fa158de582b1d5370/README.md",
+    "https://github.com/devcodex-labs/permission-core/blob/12766c710c9bb6e5a5fe9f25e21f73ee9a0eb049/README.md",
+    "https://github.com/devcodex-labs/permission-core/blob/12766c710c9bb6e5a5fe9f25e21f73ee9a0eb049/LICENSE",
+    "https://www.npmjs.com/package/permission-core/v/3.0.4"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "permission-core"
+  }
+}

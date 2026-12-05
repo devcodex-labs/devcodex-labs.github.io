@@ -7,10 +7,10 @@ interface Manifest {
   review: boolean
   pages: (SitePage & { path: string })[]
   search: Record<string,CatalogItem[]>
-  site: { name: string }
+  site: { name: string; origin: string }
   taxonomies: SiteView['taxonomies']
   projects: ProjectFacts[]
-  posts: PostFacts[]
+  posts: Omit<PostFacts, 'byline'>[]
   relations: Relation[]
   founder?: Founder & { portfolio?: Portfolio }
 }
@@ -44,12 +44,15 @@ export default class ContentService {
     }).map(item => ({ ...item, text: '' }))
     const project = kind === 'project' ? projects.find(item => item.id === page.id) : undefined
     const post = kind === 'post' ? posts.find(item => item.id === page.id && item.lang === lang) : undefined
+    const byline = post?.author === founder?.id && founder
+      ? { name: founder.name, type: 'Person' as const, url: 'https://github.com/' + founder.github }
+      : { name: site.name, type: 'Organization' as const, url: site.origin + '/' }
     return { ...page, view: {
       name: site.name, catalog, taxonomies, review, founder: founder ? founderInfo as Founder : founder,
-      ...(kind === 'about' && review === true && portfolio?.visibility === 'review' && { portfolio }),
+      ...(kind === 'about' && portfolio?.visibility === (review ? 'review' : 'public') && { portfolio }),
       ...(project && { project: { id: project.id, name: project.name, repository: project.repository, links: project.links,
         sources: project.sources, maturity: project.maturity, license: project.license, distribution: project.distribution } }),
-      ...(post && { post: { id: post.id, lang: post.lang, author: post.author, publishedAt: post.publishedAt,
+      ...(post && { post: { id: post.id, lang: post.lang, author: post.author, byline, publishedAt: post.publishedAt,
         updatedAt: post.updatedAt, status: post.status, projects: post.projects, series: post.series, seriesOrder: post.seriesOrder } }),
       ...((kind === 'ecosystem' || kind === 'project') && { relations: relations.filter(edge => !project || edge.from === project.id || edge.to === project.id) }),
       ...(kind === 'docs' && { documents: projects.map(item => ({

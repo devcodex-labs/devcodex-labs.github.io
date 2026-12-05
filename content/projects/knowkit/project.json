@@ -1,0 +1,33 @@
+{
+  "id": "knowkit",
+  "slug": "knowkit",
+  "name": "Knowkit",
+  "category": "agent-infrastructure",
+  "tags": [
+    "data",
+    "context"
+  ],
+  "visibility": "public",
+  "maturity": "planned",
+  "license": {
+    "kind": "open-source",
+    "spdx": "AGPL-3.0-or-later"
+  },
+  "distribution": "unavailable",
+  "repository": "devcodex-labs/knowkit",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/knowkit",
+    "docs": "https://github.com/devcodex-labs/knowkit/blob/780bf8dfea8b47baf165e519153a6fa999716159/README.md"
+  },
+  "featured": false,
+  "order": 8,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/knowkit/blob/780bf8dfea8b47baf165e519153a6fa999716159/README.md",
+    "https://github.com/devcodex-labs/knowkit/blob/780bf8dfea8b47baf165e519153a6fa999716159/LICENSE",
+    "https://www.npmjs.com/package/@devcodex/knowkit/v/0.0.1"
+  ]
+}

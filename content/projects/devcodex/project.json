@@ -1,0 +1,39 @@
+{
+  "id": "devcodex",
+  "slug": "devcodex",
+  "name": "DevCodex",
+  "category": "ai-engineering",
+  "tags": [
+    "review",
+    "validation"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "AGPL-3.0-or-later"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/devcodex",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/devcodex",
+    "docs": "https://devcodex-labs.github.io/devcodex/"
+  },
+  "featured": true,
+  "order": 6,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/devcodex/blob/9117d5c7a11874128b40dd182da16b6979ad7bdf/README.md",
+    "https://github.com/devcodex-labs/devcodex/blob/e93233ce9bc2aa28c8bb87567a5bb0be16207a18/README.md",
+    "https://github.com/devcodex-labs/devcodex/blob/e93233ce9bc2aa28c8bb87567a5bb0be16207a18/LICENSE",
+    "https://github.com/devcodex-labs/devcodex/releases/tag/v1.20.7",
+    "https://www.npmjs.com/package/devcodex/v/1.20.7"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "devcodex"
+  }
+}

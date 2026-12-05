@@ -61,9 +61,10 @@ export function discovery(manifest, publication = false) {
     })).sort((a,b)=>b.post.publishedAt.localeCompare(a.post.publishedAt) || a.page.path.localeCompare(b.page.path,'en'))
     const home = origin + (lang==='en'?'/blog/':'/zh/blog/')
     const items = articles.map(({page,post})=>'<item><title>'+xml(page.title)+'</title><link>'+xml(origin+page.path)+
-      '</link><guid>'+xml(origin+page.path)+'</guid><description>'+xml(page.summary??page.description)+'</description><pubDate>'+
+      '</link><guid>'+xml(origin+page.path)+'</guid><description>'+xml(page.summary??page.description)+'</description><dc:creator>'+
+      xml(post.author === manifest.founder?.id ? manifest.founder.name : site.name)+'</dc:creator><pubDate>'+
       new Date(post.publishedAt+'T00:00:00Z').toUTCString()+'</pubDate></item>').join('\n')
-    files.set(path,declaration+'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>'+xml(site.name)+
+    files.set(path,declaration+'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>\n<title>'+xml(site.name)+
       '</title><link>'+xml(home)+'</link><description>'+xml(site.summary[lang])+'</description><language>'+lang+
       '</language><atom:link href="'+xml(origin+'/'+path)+'" rel="self" type="application/rss+xml"/>\n'+items+'\n</channel></rss>\n')
   }

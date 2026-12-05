@@ -1,0 +1,39 @@
+{
+  "id": "intent-runtime",
+  "slug": "intent-runtime",
+  "name": "Intent Runtime",
+  "category": "agent-infrastructure",
+  "tags": [
+    "validation",
+    "review",
+    "context"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/intent-runtime",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/intent-runtime",
+    "docs": "https://devcodex-labs.github.io/intent-runtime/"
+  },
+  "featured": true,
+  "order": 24,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/intent-runtime/blob/46e28b22d4b6c484abb0e4e20f1994e4186d90cf/README.md",
+    "https://github.com/devcodex-labs/intent-runtime/blob/46e28b22d4b6c484abb0e4e20f1994e4186d90cf/LICENSE",
+    "https://github.com/devcodex-labs/intent-runtime/releases/tag/v3.0.0",
+    "https://www.npmjs.com/package/@devcodex/intent-runtime/v/3.0.0"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "@devcodex/intent-runtime"
+  }
+}

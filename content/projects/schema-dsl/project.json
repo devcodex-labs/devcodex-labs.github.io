@@ -1,0 +1,39 @@
+{
+  "id": "schema-dsl",
+  "slug": "schema-dsl",
+  "name": "schema-dsl",
+  "category": "application-data",
+  "tags": [
+    "validation",
+    "data"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/schema-dsl",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/schema-dsl",
+    "docs": "https://devcodex-labs.github.io/schema-dsl/"
+  },
+  "featured": true,
+  "order": 10,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/schema-dsl/blob/0c5d600e3c24814a714ec94a3ed7629835c6b0b7/README.md",
+    "https://github.com/devcodex-labs/schema-dsl/blob/eec67d614845ed812757efa82f4bea1e30bf495c/README.md",
+    "https://github.com/devcodex-labs/schema-dsl/blob/eec67d614845ed812757efa82f4bea1e30bf495c/LICENSE",
+    "https://github.com/devcodex-labs/schema-dsl/releases/tag/v3.0.5",
+    "https://www.npmjs.com/package/schema-dsl/v/3.0.5"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "schema-dsl"
+  }
+}

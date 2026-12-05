@@ -1,0 +1,37 @@
+{
+  "id": "cachehub",
+  "slug": "cachehub",
+  "name": "cacheHub",
+  "category": "application-data",
+  "tags": [
+    "data",
+    "caching"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/cacheHub",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/cacheHub",
+    "docs": "https://github.com/devcodex-labs/cacheHub/blob/f86c89c9352aed4632e0425b28eb701f3859d586/README.md"
+  },
+  "featured": true,
+  "order": 11,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/cacheHub/blob/f86c89c9352aed4632e0425b28eb701f3859d586/README.md",
+    "https://github.com/devcodex-labs/cacheHub/blob/f86c89c9352aed4632e0425b28eb701f3859d586/LICENSE",
+    "https://www.npmjs.com/package/cache-hub/v/2.2.5"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "cache-hub"
+  }
+}

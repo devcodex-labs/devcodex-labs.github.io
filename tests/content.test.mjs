@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -240,7 +241,7 @@ test('portfolio contract requires bilingual text, valid years and resolvable pro
   const { content,put,build,founder,portfolio,project,projectPath } = await portfolioFixture(t)
   for (const [mutate,error] of [
     [draft=>{delete draft.profile['zh-CN']}, /founder\.json/],
-    [draft=>{draft.visibility='public'}, /founder\.json/],
+    [draft=>{draft.visibility='unpublished'}, /founder\.json/],
     [draft=>{draft.experience[0].end=2019}, /Invalid portfolio experience dates/],
     [draft=>{draft.expertise[0].projects=['unknown']},/Unknown portfolio bilingual project/],
     [draft=>{draft.expertise[0].cases=['unknown']},/Unknown portfolio case/],
@@ -271,6 +272,59 @@ test('portfolio evidence only links to fixed official references in its own proj
     await put('founder.json',{ ...founder,portfolio:draft })
     await assert.rejects(build({ review:true }),error)
   }
+})
+
+test('public portfolio requires content-bound approval and appears only on About', async t => {
+  const { content,put,build,founder,portfolio } = await portfolioFixture(t)
+  const publicPortfolio = { ...portfolio,visibility:'public' }
+  await put('founder.json',{ ...founder,portfolio:publicPortfolio })
+  await assert.rejects(build(),/requires approval bound to its exact content/)
+  const approval = { founder:founder.id,approvedOn:'2026-01-10',
+    portfolioSHA256:createHash('sha256').update(JSON.stringify(publicPortfolio)).digest('hex') }
+  await put('founder-publication.json',{ ...approval,founder:'someone-else' })
+  await assert.rejects(build(),/requires approval bound to its exact content/)
+  await put('founder-publication.json',approval)
+  const published = await build()
+  const path = join(content,'compiled.json')
+  const previous = process.env.DEVCODEX_MANIFEST
+  t.after(() => {
+    if (previous === undefined) delete process.env.DEVCODEX_MANIFEST
+    else process.env.DEVCODEX_MANIFEST = previous
+  })
+  process.env.DEVCODEX_MANIFEST = path
+  await writeManifest(path,published)
+  const service = new ContentService()
+  assert.deepEqual(service.page('/about/').view.portfolio,publicPortfolio)
+  assert.deepEqual(service.page('/zh/about/').view.portfolio,publicPortfolio)
+  assert.equal(service.page('/').view.portfolio,undefined)
+  assert.deepEqual(service.page('/').view.founder,founder)
+  assert(!JSON.stringify(published.search).includes(publicPortfolio.headline.en))
+  await rm(path)
+  await put('founder.json',{ ...founder,portfolio:{ ...publicPortfolio,headline:{ en:'changed','zh-CN':'变更' } } })
+  await assert.rejects(build(),/requires approval bound to its exact content/)
+  await put('founder.json',{ ...founder,portfolio })
+  await assert.rejects(build({review:true}),/record requires a public portfolio/)
+})
+
+test('published editorial articles attribute the organization in view and RSS', async t => {
+  const { content,post,build } = await fixture(t)
+  await post('editorial',{author:'unknown-author'})
+  await assert.rejects(build(),/Unknown post author/)
+  await post('editorial',{author:'devcodex-labs',publishedAt:null})
+  await assert.rejects(build(),/Published post requires a date/)
+  await post('editorial',{author:'devcodex-labs'})
+  const manifest = await build()
+  assert(discovery(manifest,true).get('zh/rss.xml').includes('<dc:creator>Fixture</dc:creator>'))
+  const previous = process.env.DEVCODEX_MANIFEST
+  t.after(() => {
+    if (previous === undefined) delete process.env.DEVCODEX_MANIFEST
+    else process.env.DEVCODEX_MANIFEST = previous
+  })
+  process.env.DEVCODEX_MANIFEST = join(content,'compiled.json')
+  await writeManifest(process.env.DEVCODEX_MANIFEST,manifest)
+  assert.deepEqual(new ContentService().page('/zh/blog/editorial/').view.post.byline,{
+    name:'Fixture',type:'Organization',url:'https://devcodex-labs.github.io/',
+  })
 })
 
 test('public article summary and localized search labels are independent of SEO metadata', async t => {

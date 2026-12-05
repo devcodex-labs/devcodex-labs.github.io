@@ -1,0 +1,38 @@
+{
+  "id": "flex-rate-limit",
+  "slug": "flex-rate-limit",
+  "name": "flex-rate-limit",
+  "category": "application-data",
+  "tags": [
+    "routing",
+    "data",
+    "caching"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/flex-rate-limit",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/flex-rate-limit",
+    "docs": "https://devcodex-labs.github.io/flex-rate-limit/"
+  },
+  "featured": false,
+  "order": 20,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/flex-rate-limit/blob/fb0719237fb7db721464aff63a91a27ac16ce13a/README.md",
+    "https://github.com/devcodex-labs/flex-rate-limit/blob/fb0719237fb7db721464aff63a91a27ac16ce13a/LICENSE",
+    "https://www.npmjs.com/package/flex-rate-limit/v/2.2.5"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "flex-rate-limit"
+  }
+}

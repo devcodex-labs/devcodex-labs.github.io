@@ -1,0 +1,38 @@
+{
+  "id": "response-cache-kit",
+  "slug": "response-cache-kit",
+  "name": "response-cache-kit",
+  "category": "application-data",
+  "tags": [
+    "routing",
+    "data",
+    "caching"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "Apache-2.0"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/response-cache-kit",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/response-cache-kit",
+    "docs": "https://github.com/devcodex-labs/response-cache-kit/blob/95e3b1f023641665b725de981eb78609ba9dd5ca/README.md"
+  },
+  "featured": false,
+  "order": 23,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/response-cache-kit/blob/95e3b1f023641665b725de981eb78609ba9dd5ca/README.md",
+    "https://github.com/devcodex-labs/response-cache-kit/blob/95e3b1f023641665b725de981eb78609ba9dd5ca/LICENSE",
+    "https://www.npmjs.com/package/response-cache-kit/v/1.2.2"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "response-cache-kit"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "extraction-runtime",
+  "slug": "extraction-runtime",
+  "name": "Extraction Runtime",
+  "category": "agent-infrastructure",
+  "tags": [
+    "validation",
+    "data"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/extraction-runtime",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/extraction-runtime",
+    "docs": "https://github.com/devcodex-labs/extraction-runtime/blob/7a182483282fcf2df36cd0f78b778fdcd9e1e58f/README.md"
+  },
+  "featured": false,
+  "order": 25,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/extraction-runtime/blob/7a182483282fcf2df36cd0f78b778fdcd9e1e58f/README.md",
+    "https://github.com/devcodex-labs/extraction-runtime/blob/7a182483282fcf2df36cd0f78b778fdcd9e1e58f/LICENSE",
+    "https://www.npmjs.com/package/@devcodex/extraction-runtime/v/1.0.2"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "@devcodex/extraction-runtime"
+  }
+}
