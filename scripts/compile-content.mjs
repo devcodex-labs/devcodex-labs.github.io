@@ -93,7 +93,7 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
     const translations = {}
     for (const lang of project.locales) {
       const path = join(content,'projects',folder,lang+'.md')
-      translations[lang] = await markdown(await read(path),path)
+      translations[lang] = await markdown(await read(path),path,{ project: true })
     }
     projects.push({ ...project, translations })
   }
@@ -164,7 +164,7 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
     for (const project of projects.filter(row => row.locales.includes(lang))) {
       const url = '/projects/' + project.slug + '/'
       const doc = project.translations[lang]
-      add('project',url,project.name,doc.text.slice(0,150),{ id: project.id, document: doc },
+      add('project',url,project.name,doc.projectSummary || project.name,{ id: project.id, document: doc },
         project.locales.includes(alt) ? url : null)
     }
     for (const post of posts.filter(row => row.lang === lang)) {

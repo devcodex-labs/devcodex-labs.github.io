@@ -33,10 +33,16 @@ const sanitizeSchema = {
   },
 }
 
-export async function markdown(source, file) {
+export async function markdown(source, file, { project = false } = {}) {
   const headings = [], urls = [], used = new Set(), plain = []
+  let projectSummary = '', lead = false
   const processor = unified().use(remarkParse).use(remarkGfm).use(remarkMath)
     .use(() => tree => {
+      if (project) {
+        const paragraph = tree.children.find(node => node.type === 'paragraph' && text(node).trim())
+        projectSummary = paragraph ? text(paragraph).replace(/\s+/g,' ').trim() : ''
+        lead = Boolean(paragraph && paragraph === tree.children[0])
+      }
       walk(tree, node => {
         if (node.type === 'html') throw new Error(file + ': raw HTML is forbidden')
         if (node.type === 'code' && node.lang === 'mermaid') {
@@ -88,6 +94,10 @@ export async function markdown(source, file) {
   if (!bodyText.trim()) throw new Error(file + ': empty Markdown')
   const han = bodyText.match(/\p{Script=Han}/gu)?.length ?? 0
   const words = bodyText.replace(/\p{Script=Han}/gu, ' ').match(/[\p{L}\p{N}]+/gu)?.length ?? 0
-  return { html: String(result), text: bodyText, headings, anchors: [...used].map(id => 'user-content-' + id),
+  const rendered = String(result)
+  // The renderer emits the sanitized first top-level paragraph before other blocks.
+  const leadHtml = lead ? rendered.match(/^<p>[\s\S]*?<\/p>(?=\n|$)/)?.[0] : undefined
+  const html = leadHtml ? rendered.slice(leadHtml.length).trimStart() : rendered
+  return { html, ...(project && { projectSummary, leadHtml }), text: bodyText, headings, anchors: [...used].map(id => 'user-content-' + id),
     minutes: Math.max(1, Math.ceil(han / 350 + words / 220)), urls }
 }

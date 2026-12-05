@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react'
+import { useState, type MouseEvent } from 'react'
 import EcosystemAtlas, { ProjectRelations } from '../components/EcosystemAtlas.js'
 import { factLabel } from '../features/labels.js'
 import { searchContent } from '../features/search.js'
@@ -20,7 +20,19 @@ function focusAnchor(event: MouseEvent<HTMLAnchorElement>, id: string, updateLoc
   target.focus()
 }
 
+function sourceLabel(url: string, zh: boolean) {
+  const { hostname, pathname } = new URL(url)
+  if (hostname === 'npmjs.com' || hostname === 'www.npmjs.com' || hostname === 'registry.npmjs.org') {
+    return zh ? 'npm 发布记录' : 'npm release'
+  }
+  if (pathname.includes('/releases/')) return zh ? 'GitHub 发布记录' : 'GitHub release'
+  if (/\/license(?:\.[^/]+)?$/i.test(pathname)) return zh ? '软件许可' : 'License'
+  if (/\/readme(?:\.[^/]+)?$/i.test(pathname)) return zh ? '固定版 README' : 'Pinned README'
+  return pathname.split('/').filter(Boolean).at(-1) ?? hostname
+}
+
 export default function SitePageView({ locale, title, description, summary, path, kind, id, alternate, document: article, view }: SitePage) {
+  const [catalogQuery,setCatalogQuery] = useState('')
   const zh = locale === 'zh-CN'
   const lang = zh ? 'zh-CN' : 'en'
   const t = (en:string, cn:string) => zh ? cn : en
@@ -37,7 +49,11 @@ export default function SitePageView({ locale, title, description, summary, path
   const founder = view?.founder
   const facts = view?.project
   const post = view?.post
-  const titleBlock = (eyebrow: string) => <div className="page-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p className="lede">{kind==='projects' ? t('Find the right tool by engineering problem. Explore each project’s design, architecture, use cases and evidence.','按工程问题寻找合适的工具，查看各项目的设计、架构、使用场景与证据。') : summary ?? description}</p></div>
+  const titleBlock = (eyebrow: string) => <div className="page-heading">
+    <p className="eyebrow">{eyebrow}</p><h1>{title}</h1>
+    {kind === 'project' ? article?.leadHtml && <div className="lede" dangerouslySetInnerHTML={{ __html:article.leadHtml }} /> :
+      <p className="lede">{kind==='projects' ? t('Find the right tool by engineering problem. Explore each project’s design, architecture, use cases and evidence.','按工程问题寻找合适的工具，查看各项目的设计、架构、使用场景与证据。') : summary ?? description}</p>}
+  </div>
   const cards = (entries: CatalogItem[], layout = '') => <div className={'item-grid ' + layout}>{entries.map(entry=>
     <ItemCard key={entry.path} item={entry} label={entry.kind==='project'?t('Explore project','项目详情'):t('Read article','阅读文章')} category={category(entry)} row={layout==='editorial-rows'} />)}</div>
   const postRelations = post ? posts.filter(row=>row.path!==path && row.category===posts.find(current=>current.path===path)?.category).slice(0,3) : []
@@ -46,6 +62,14 @@ export default function SitePageView({ locale, title, description, summary, path
   const relatedProjects = post ? projects.filter(row=>post.projects.includes(row.id??'')) : []
   const home = kind === 'home'
   const catalog = kind && ['projects','blog','category','tag','series'].includes(kind)
+  const isArchive = kind === 'category' || kind === 'tag' || kind === 'series'
+  const archiveLinks = kind === 'blog' && view ? (['category','tag','series'] as const).flatMap(type => {
+    const items = type === 'category' ? view.taxonomies.categories : type === 'tag' ? view.taxonomies.tags : view.taxonomies.series
+    return items.filter(taxon => posts.some(entry => type === 'tag' ? entry.tags.includes(taxon.id) : entry[type] === taxon.id))
+      .map(row => <a key={type+row.id} href={route('/blog/'+type+'/'+row.id+'/')}>{row.title[lang] ?? row.id}</a>)
+  }) : []
+  const projectSources = facts?.sources.filter(url => url !== facts.links.repository && url !== facts.links.docs &&
+    !article?.urls?.some(link => !link.image && link.url === url)) ?? []
 
   return <>
     <a className="skip-link" href="#main" onClick={event=>focusAnchor(event,'main')}>{t('Skip to content','跳到正文')}</a>
@@ -55,7 +79,7 @@ export default function SitePageView({ locale, title, description, summary, path
         {navLinks.map(([label,url])=><a key={url} href={url} aria-current={path===url?'page':undefined}>{label}</a>)}
       </nav>
       <div className="header-controls">
-        {alternate && <a className="language-link" href={alternate} lang={t('zh-CN','en-US')}>{t('中文','English')}</a>}
+        {alternate && <a className="language-link" href={alternate + (catalog ? catalogQuery : '')} lang={t('zh-CN','en-US')}>{t('中文','English')}</a>}
         <ThemeControl label={t('Light theme','浅色主题')} />
         <details className="mobile-nav" onKeyDown={event=>{
           if (event.key !== 'Escape' || !event.currentTarget.open) return
@@ -96,12 +120,10 @@ export default function SitePageView({ locale, title, description, summary, path
           <h2>{t('Latest writing','最新文章')}</h2>{cards(posts.slice(0,3),'editorial-rows')}</section>}
       </> : catalog && view ? <>
         {kind==='projects' && <div className="crumb"><a href={route('/')}>{t('Home','首页')}</a><span aria-hidden="true">›</span>{t('Projects','项目')}</div>}
+        {isArchive && <a className="crumb" href={route('/blog/')}>{t('Back to articles','返回文章列表')}</a>}
         {titleBlock(kind==='projects'? t('Project directory','项目目录'):t('Engineering notes','技术博客'))}
-        {(kind==='blog' || kind==='category' || kind==='tag' || kind==='series') && <nav className="archive-links" aria-label={t('Archives','归档')}>
-          {(['category','tag','series'] as const).flatMap(type=>(type==='category'?view.taxonomies.categories:type==='tag'?view.taxonomies.tags:view.taxonomies.series)
-            .map(row=><a key={type+row.id} href={route('/blog/'+type+'/'+row.id+'/')}>{row.title[lang] ?? row.id}</a>))}
-        </nav>}
-        <Catalog view={view} zh={zh} project={kind==='projects'} />
+        {archiveLinks.length > 0 && <nav className="archive-links" aria-label={t('Archives','归档')}>{archiveLinks}</nav>}
+        <Catalog view={view} zh={zh} project={kind==='projects'} onQueryChange={setCatalogQuery} />
       </> : kind === 'post' && article ? <>
         <ReadingProgress />
         <a className="crumb" href={route('/blog/')}>{t('Blog','博客')} /</a>
@@ -138,14 +160,18 @@ export default function SitePageView({ locale, title, description, summary, path
           <div className="reader-content">
             {titleBlock(t('Project overview','项目概览'))}
             <div className="actions"><a className="primary" href={facts.links.repository}>{t('Source on GitHub','GitHub 源码')} ↗</a>
-              {facts.links.docs && <a className="secondary" href={facts.links.docs}>{t('Documentation','项目文档')} ↗</a>}</div>
+              {facts.links.docs && <a className="secondary" href={facts.links.docs}>{t('Documentation','项目文档')} ↗</a>}
+              <a className="mobile-project-facts" href="#project-facts" onClick={event=>focusAnchor(event,'project-facts',true)}>
+                {t('Project facts','项目资料')} ↓
+              </a>
+            </div>
             <ArticleBody document={article} zh={zh} />
             <ProjectRelations relations={view?.relations ?? []} projects={projects} zh={zh} />
           </div>
-          <aside className="toc facts"><h2>{t('Project facts','项目资料')}</h2>
+          <aside className="toc facts"><h2 id="project-facts" tabIndex={-1}>{t('Project facts','项目资料')}</h2>
             <dl><dt>{t('Maturity','成熟度')}</dt><dd>{factLabel(facts.maturity,zh)}</dd><dt>{t('License','许可')}</dt><dd>{facts.license.spdx ?? factLabel(facts.license.kind,zh)}</dd>
               <dt>{t('Distribution','分发')}</dt><dd>{factLabel(facts.distribution,zh)}</dd></dl>
-            <ul>{facts.sources.map((url,index)=><li key={url}><a href={url}>{t('Source','来源')} {index+1} ↗</a></li>)}</ul></aside>
+            {projectSources.length > 0 && <ul>{projectSources.map(url=><li key={url}><a href={url}>{sourceLabel(url,zh)} ↗</a></li>)}</ul>}</aside>
         </div>
       </> : kind === 'about' ? <>
         {founder ? <>
@@ -160,7 +186,7 @@ export default function SitePageView({ locale, title, description, summary, path
             </div>
           </section>
           {projects.some(item=>founder.projects?.includes(item.id??'')) && <section className="section">
-            <h2>{t('Selected contributions','代表成果')}</h2>{cards(projects.filter(item=>founder.projects?.includes(item.id??'')),'editorial-rows')}
+            <h2>{t('Selected work','代表作品')}</h2>{cards(projects.filter(item=>founder.projects?.includes(item.id??'')),'editorial-rows')}
           </section>}
         </> : titleBlock(t('Independent engineering lab','独立技术实验室'))}
       </> : kind === 'ecosystem' && view ? <>

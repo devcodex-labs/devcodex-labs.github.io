@@ -182,6 +182,8 @@ main:has(> .crumb) { padding-top: var(--space-16); }
   font: inherit;
 }
 .pagination, .archive-links { margin-block: var(--space-16); }
+#catalog-results { scroll-margin-top: 6rem; margin-block: 0 var(--space-12); }
+.mobile-project-facts { display: none; }
 .archive-links, .docs-list, .atlas, .relation-panel { overflow-wrap: anywhere; }
 .archive-links { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .archive-links a { padding: var(--space-4) var(--space-12); border: 1px solid var(--line); border-radius: var(--radius-8); text-decoration: none; }
@@ -298,6 +300,10 @@ main:has(> .crumb) { padding-top: var(--space-16); }
   .catalog-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-8); }
   .catalog-controls label { flex: 1 1 6rem; margin: 0; }
   .catalog-controls label:first-child { flex-basis: 100%; }
+  .archive-links a { padding-inline: var(--space-8); }
+  .featured-note .item-visual { display: none; }
+  .mobile-project-facts { display: inline-flex; }
+  #catalog-results { scroll-margin-top: 1rem; }
   .atlas-tabs { display: flex; flex-wrap: wrap; }
   .atlas-panel, .atlas-network { padding: var(--space-16); }
   .atlas-network li { flex: 1 1 8rem; }

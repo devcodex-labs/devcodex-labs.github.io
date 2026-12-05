@@ -69,6 +69,8 @@ export interface SitePage {
   view?: SiteView
   document?: {
     html: string
+    leadHtml?: string
+    urls?: { url: string; image: boolean }[]
     text: string
     headings: { id: string; title: string; level: number }[]
     minutes: number

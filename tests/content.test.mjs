@@ -63,6 +63,24 @@ test('publish, translate, edit, remove and restore from source update the same i
   await writeFile(path,old)
   assert.equal((await build()).posts.length,1)
 })
+
+test('project summaries use a complete prose paragraph and render a leading paragraph once', async t => {
+  const { put,build } = await fixture(t)
+  const leading = 'A complete design explanation with enough words to cross the former one hundred and fifty character limit without cutting the implementation summary in the middle of a word.'
+  await put('projects/fixture/en.md',leading+'\n\n## Install\n\n```sh\nexample-install\n```')
+  const manifest = await build()
+  const page = manifest.pages.find(page=>page.path==='/projects/fixture/')
+  assert.equal(page.description,leading)
+  assert.equal(manifest.search.en.find(row=>row.id==='fixture').summary,leading)
+  assert.equal(page.document.leadHtml,'<p>'+leading+'</p>')
+  assert(!page.document.html.includes(leading))
+  assert(page.document.html.includes('example-install'))
+  assert(page.document.text.includes(leading))
+  const zh = await markdown('## 设计\n\n说明边界与用途。\n\n```sh\nexample-install\n```','zh-CN.md',{ project:true })
+  assert.equal(zh.projectSummary,'说明边界与用途。')
+  assert.equal(zh.leadHtml,undefined)
+  assert(zh.html.includes('说明边界与用途。'))
+})
 for (const [label, fields, pattern] of [
   ['unknown taxonomy',{ category:'unknown' },/Unknown category/],
   ['dangling translation',{ translationOf:{ id:'other',lang:'en' } },/Unknown translation/],
