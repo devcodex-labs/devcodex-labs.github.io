@@ -14,8 +14,8 @@
       "zh-CN": "Node.js 应用架构、AI Agent 系统与 AI Native 研发工程化"
     },
     "profile": {
-      "en": "I build backend foundations for complex products, from API and data design through deployment and long-term maintenance. I previously led engineering in digital media and founded a software company. At DevCodex Labs, I develop reusable infrastructure for applications, agents and verifiable software delivery.",
-      "zh-CN": "我为复杂业务构建服务端基础，从接口和数据设计做到部署与长期维护。曾负责新媒体企业研发，也曾创办科技公司。现在通过 DevCodex Labs 建设可复用的应用基础设施、Agent 能力与可验证的研发流程。"
+      "en": "I started in enterprise web development and IT operations, then led engineering in digital media. I founded a technology company, where I led software product architecture and explored generative AI. At DevCodex Labs, I now build Node.js and Agent infrastructure and workflows for verifiable software delivery.",
+      "zh-CN": "从企业 Web 开发和信息化运维起步，我曾负责新媒体企业研发，后来创办科技公司，统筹软件产品架构并探索生成式 AI 应用。现在，我在 DevCodex Labs 建设 Node.js 与 Agent 基础设施，以及可验证的软件交付流程。"
     },
     "highlights": [
       {
@@ -96,23 +96,23 @@
         "end": 2024,
         "role": {
           "en": "Technology company founder and engineering lead",
-          "zh-CN": "创办科技公司并负责技术"
+          "zh-CN": "科技公司创始人 · 技术负责人"
         },
         "context": {
-          "en": "Nearly five years building and delivering software products",
-          "zh-CN": "近五年的软件产品创业与交付"
+          "en": "Software product architecture, enterprise digitalization, and generative AI (AIGC) engineering",
+          "zh-CN": "软件产品架构、企业数字化与 AIGC 应用工程化"
         },
         "responsibility": {
-          "en": "Led product direction, technical planning and delivery for internal and client systems, mini programs, H5 sites and growth tools.",
-          "zh-CN": "统筹产品方向、技术规划与交付，覆盖企业及客户系统、小程序、H5 与增长运营工具。"
+          "en": "Led technical planning, product architecture and full-stack delivery for enterprise applications, client projects and digital media operations tools, including mini programs and H5 sites.",
+          "zh-CN": "统筹技术规划与产品架构，负责企业应用、客户项目和新媒体运营工具的全栈研发与交付，覆盖小程序与 H5 站点。"
         },
         "decision": {
-          "en": "Owned the path from product interaction and data modeling to Node.js services, frontend and deployment. Led development of NodeCloud to reuse service configuration and shared capabilities.",
-          "zh-CN": "贯通产品交互、数据建模、Node.js 服务、前端与部署，主导 NodeCloud 建设，将通用服务配置和业务能力沉淀为可复用模块。"
+          "en": "Led development of NodeCloud, a low-code backend and service management platform, to reuse configurations and shared capabilities. Deployed Fooocus for image generation and packaged it for product use. Worked on voice training and inference workflow orchestration, and explored video generation.",
+          "zh-CN": "主导建设 NodeCloud 后端低代码与服务管理平台，复用服务配置和通用能力。完成 Fooocus 图像生成的部署与产品化封装，开展声音训练与推理流程编排，并探索视频生成。"
         },
         "impact": {
-          "en": "Turned recurring implementation work into shared foundations across internal operations and customer deliveries.",
-          "zh-CN": "把内部运营和客户交付反复遇到的建设需求，沉淀为可共用的基础能力。"
+          "en": "Turned recurring delivery needs into reusable service capabilities and explored how generative AI could support digital content production and business workflows.",
+          "zh-CN": "将重复的交付需求沉淀为可复用的服务能力，并探索生成式 AI 在数字内容生产与业务流程中的应用。"
         }
       },
       {
@@ -145,24 +145,24 @@
         "start": 2015,
         "end": 2016,
         "role": {
-          "en": "Full-stack web development",
-          "zh-CN": "网站全栈开发"
+          "en": "Enterprise application development and IT enablement",
+          "zh-CN": "企业应用研发与 IT 信息化建设"
         },
         "context": {
-          "en": "Company websites and client delivery",
-          "zh-CN": "企业官网与客户网站交付"
+          "en": "Enterprise web systems, financial information systems, and IT infrastructure",
+          "zh-CN": "企业 Web 系统、财务信息系统与 IT 基础设施"
         },
         "responsibility": {
-          "en": "Built website features, data and admin functions with PHP and MySQL. Handled deployment, maintenance and internal IT support.",
-          "zh-CN": "用 PHP 和 MySQL 开发网站功能、数据和后台，承担部署、维护与企业 IT 支持。"
+          "en": "Built company and client websites with PHP and MySQL, covering requirements, feature design, data modeling, admin development, API integration, testing, launch and maintenance.",
+          "zh-CN": "使用 PHP 和 MySQL 开发企业官网与客户网站，负责需求与功能设计、数据建模、后台开发、接口联调、测试上线及后续维护。"
         },
         "decision": {
-          "en": "Handled public pages, administration and deployments across the same delivery cycle.",
-          "zh-CN": "在同一交付周期内衔接访问页面、后台管理与部署。"
+          "en": "Maintained the Kingdee financial management system, including account and permission setup, master data upkeep, incident and data issue handling, and support for business users. Supported servers, office equipment and networks, and handled DNS, environment setup, deployment, backups and troubleshooting.",
+          "zh-CN": "负责金蝶财务管理系统的日常运维，包括账号与权限配置、基础数据维护、故障及数据异常处理和业务操作支持。维护服务器、办公设备和网络，承担域名解析、环境配置、部署、数据备份与故障排查。"
         },
         "impact": {
-          "en": "Supported the full handover from implementation to upkeep after launch.",
-          "zh-CN": "把交付延伸到上线后的维护和支持。"
+          "en": "Connected website requirements and launch acceptance with long-term maintenance, while providing day-to-day operational support for finance and office systems.",
+          "zh-CN": "贯通建站需求、上线验收与后续维护，同时为财务系统和日常办公提供运行保障。"
         }
       }
     ],
@@ -207,8 +207,8 @@
           "zh-CN": "AI Agent 应用与架构"
         },
         "approach": {
-          "en": "Separate document processing and conversational capabilities from business policy. Make structured input, execution scope and approval explicit at integration boundaries.",
-          "zh-CN": "将文档处理和对话服务与业务规则分开，在集成处明确结构化输入、执行范围和审批。"
+          "en": "Draw on experience deploying image generation and orchestrating inference workflows. In Agent applications, separate model-backed features such as document processing and chat from business rules, and define structured inputs, execution scope and approval at integration points.",
+          "zh-CN": "将图像生成部署和推理流程编排的经验用于 AI 应用工程。构建 Agent 应用时，将文档处理、对话等模型能力与业务规则分开，在集成处明确结构化输入、执行范围和审批边界。"
         },
         "projects": [
           "codex-bridge"
