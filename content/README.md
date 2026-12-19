@@ -6,7 +6,7 @@ The repository content root is the public allowlist. Keep draft, review and pers
 - founder.json can supply an approved public author, introduction, avatar and links.
 - taxonomies.json collects categories, tags and series as separate lists of stable IDs and translated titles.
 - projects/<slug>/project.json contains approved project facts. Include en.md and zh-CN.md only for the locales declared in the record. The slug equals the enclosing folder.
-- posts/<id>/<en|zh-CN>.md uses YAML Front Matter. Published dates are YYYY-MM-DD. A translation can reference the same stable ID in the other language. Localized slugs can differ. New public entries require prior approval.
+- posts/<id>/<en|zh-CN>.md uses YAML Front Matter. Published dates are YYYY-MM-DD. A translation can reference the same stable ID in the other language. Localized slugs can differ. New public entries require prior approval, except eligible Engineering Daily articles covered by the maintainer's [standing authorization for unattended publication](../docs/release-runbook.md#standing-authorization-unattended-engineering-daily-publication). The standing authorization replaces per-article approval, not public-content validation or confidentiality requirements.
 - relations.json records evidence-backed edges. redirects.json maps legacy paths to existing routes without claiming a project-site prefix.
 - snapshots/github-public.json optionally stores the latest accepted metadata snapshot. It never confers publication approval.
 
