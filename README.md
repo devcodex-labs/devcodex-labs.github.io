@@ -13,7 +13,7 @@ The preview prints its loopback URL and serves the validated snapshot in `out/` 
 
 To work on the Vext app directly, run `npm run dev`. Use the exported preview to check static resources, directory URLs, and local fonts. The repository-root `index.html` is the existing Pages landing page.
 
-For private content review, put `content/` and its referenced `assets/content/` in a dedicated directory outside the checkout. After building the app, run `node scripts/review-content.mjs <private-directory>`. The review output stays in that directory, uses `noindex`, and excludes review articles and projects from public discovery files. Approval is required before moving material into the tracked `content/`.
+For private content review, put `content/` and its referenced `assets/content/` in a dedicated directory outside the checkout. After building the app, run `node scripts/review-content.mjs <private-directory>`. The review output stays in that directory, uses `noindex`, and excludes review articles and projects from public discovery files. Approval is required before moving material into the tracked `content/`, except for eligible Engineering Daily articles covered by the maintainer's [standing authorization for unattended publication](docs/release-runbook.md#standing-authorization-unattended-engineering-daily-publication).
 
 `npm run export` builds an index-disabled candidate. `npm run export -- --publication` enables index metadata for an approved public manifest with a founder, project, and published article. It only writes local files. Use the [release gate](docs/t01-foundation.md) before any upload.
 
