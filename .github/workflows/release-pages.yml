@@ -1,9 +1,12 @@
 
 name: Release organization site
 
-run-name: Pages ${{ inputs.mode }} ${{ inputs.expected_sha }}
+run-name: Pages ${{ github.event_name == 'push' && 'release' || inputs.mode }} ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
 
 on:
+  push:
+    branches: [main]
+    paths: ['content/posts/**']
   workflow_dispatch:
     inputs:
       expected_sha:
@@ -21,6 +24,9 @@ on:
         type: string
 
 permissions: {}
+
+env:
+  RELEASE_MODE: ${{ github.event_name == 'push' && 'release' || inputs.mode }}
 
 concurrency:
   group: production-github-pages
@@ -41,21 +47,48 @@ jobs:
           persist-credentials: false
       - name: Bind release to reviewed source
         env:
-          EXPECTED: ${{ inputs.expected_sha }}
+          EXPECTED: ${{ github.event_name == 'push' && github.sha || inputs.expected_sha }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED" =~ ^[a-f0-9]{40}$ ]]
           test "$GITHUB_SHA" = "$EXPECTED"
           test "$(git rev-parse HEAD)" = "$EXPECTED"
           git diff --exit-code
+      - name: Require an article-only push
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$BEFORE" =~ ^[a-f0-9]{40}$ || "$BEFORE" == 0000000000000000000000000000000000000000 ]]; then
+            echo 'Push is missing a valid previous commit.' >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$BEFORE" "$GITHUB_SHA"; then
+            echo 'The previous push commit must be an ancestor of the release commit.' >&2
+            exit 1
+          fi
+          changed=$(mktemp)
+          trap 'rm -f "$changed"' EXIT
+          git diff --no-renames --ignore-submodules=none --name-only -z "$BEFORE" "$GITHUB_SHA" -- > "$changed"
+          if [[ ! -s "$changed" ]]; then
+            echo 'Push has no changed article paths.' >&2
+            exit 1
+          fi
+          while IFS= read -r -d '' path; do
+            if [[ "$path" != content/posts/* ]]; then
+              printf 'Push changes a path outside content/posts/: %q\n' "$path" >&2
+              exit 1
+            fi
+          done < "$changed"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        if: inputs.mode == 'release'
+        if: env.RELEASE_MODE == 'release'
         with:
           node-version-file: .node-version
       - name: Build and verify the public Pages export
-        if: inputs.mode == 'release'
+        if: env.RELEASE_MODE == 'release'
         env:
-          LAUNCH_DATE: ${{ inputs.launch_date }}
+          LAUNCH_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.launch_date || '' }}
         run: |
           set -euo pipefail
           npm install --global npm@11.19.1 --ignore-scripts --engine-strict=false
@@ -74,10 +107,10 @@ jobs:
           fi
           npm run export -- --publication
       - name: Inventory the exact public files
-        if: inputs.mode == 'release'
+        if: env.RELEASE_MODE == 'release'
         run: node scripts/record-release.mjs out "$GITHUB_SHA" "$(git rev-parse HEAD^{tree})" release > release-inventory.json
       - name: Recover the verified pre-T07 homepage
-        if: inputs.mode == 'restore-legacy'
+        if: env.RELEASE_MODE == 'restore-legacy'
         env:
           LEGACY: 55ff380cfaf99ecfea022484914e1d8fa60d2f54
           LEGACY_SHA256: 062f32ddee9b4fc34530c5d433f14a01603bdc56929f23e44fb764366861374d
@@ -97,7 +130,7 @@ jobs:
           retention-days: 90
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          path: ${{ inputs.mode == 'release' && 'out' || 'legacy-out' }}
+          path: ${{ env.RELEASE_MODE == 'release' && 'out' || 'legacy-out' }}
           include-hidden-files: true
           retention-days: 90
 
@@ -114,7 +147,7 @@ jobs:
       id-token: write
     steps:
       - name: Require the actual UTC launch date
-        if: inputs.mode == 'release' && inputs.launch_date != ''
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release' && inputs.launch_date != ''
         env:
           LAUNCH_DATE: ${{ inputs.launch_date }}
         run: test "$(date -u +%F)" = "$LAUNCH_DATE"

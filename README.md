@@ -17,4 +17,6 @@ For private content review, put `content/` and its referenced `assets/content/` 
 
 `npm run export` builds an index-disabled candidate. `npm run export -- --publication` enables index metadata for an approved public manifest with a founder, project, and published article. It only writes local files. Use the [release gate](docs/t01-foundation.md) before any upload.
 
-See the [release and recovery runbook](docs/release-runbook.md), [T01 contracts and release gate](docs/t01-foundation.md) and the [confirmed technical design](docs/devcodex-labs-site-technical-design-v1.1.md). The current Pages source is `main:/`; a push to that source can publish directly.
+An article-only push to `main` automatically starts the Pages release for that commit. Eligible Engineering Daily articles use this path without an API dispatch or extra article approval. Keep changes outside `content/posts/` out of the same push. Full-site releases and recovery use the manual workflow described in the [release and recovery runbook](docs/release-runbook.md).
+
+See the [T01 contracts and release gate](docs/t01-foundation.md) and the [confirmed technical design](docs/devcodex-labs-site-technical-design-v1.1.md).
