@@ -1,3 +1,4 @@
+import { SiteFooter } from '../components/Journal.js'
 import { useState, type MouseEvent } from 'react'
 import EcosystemAtlas, { ProjectRelations } from '../components/EcosystemAtlas.js'
 import { factLabel } from '../features/labels.js'
@@ -62,17 +63,12 @@ export default function SitePageView({ locale, title, description, summary, path
   const home = kind === 'home'
   const catalog = kind && ['projects','blog','category','tag','series'].includes(kind)
   const isArchive = kind === 'category' || kind === 'tag' || kind === 'series'
-  const archiveLinks = kind === 'blog' && view ? (['category','tag','series'] as const).flatMap(type => {
-    const items = type === 'category' ? view.taxonomies.categories : type === 'tag' ? view.taxonomies.tags : view.taxonomies.series
-    return items.filter(taxon => posts.some(entry => type === 'tag' ? entry.tags.includes(taxon.id) : entry[type] === taxon.id))
-      .map(row => <a key={type+row.id} href={route('/blog/'+type+'/'+row.id+'/')}>{row.title[lang] ?? row.id}</a>)
-  }) : []
   const projectSources = facts?.sources.filter(url => url !== facts.links.repository && url !== facts.links.docs &&
     !article?.urls?.some(link => !link.image && link.url === url)) ?? []
 
   return <>
     <a className="skip-link" href="#main" onClick={event=>focusAnchor(event,'main')}>{t('Skip to content','跳到正文')}</a>
-    <header className="site-header">
+    <header id="top" className="site-header">
       <a className="brand" href={route('/')}><img src="/assets/studio/mark.webp" alt="" width="57" height="56"/>{name}</a>
       <nav className="site-nav" aria-label={t('Primary navigation','主导航')}>
         {navLinks.map(([label,url])=><a key={url} href={url} aria-current={(path===url || (url!==route('/') && path?.startsWith(url)))?'page':undefined}>{label}</a>)}
@@ -97,12 +93,11 @@ export default function SitePageView({ locale, title, description, summary, path
         {isArchive ? <><a className="crumb" href={route('/blog/')}>← {t('All articles','全部文章')}</a><h1>{title}</h1></> :
         <section className={'scene list-scene '+kind}>
           <div className="intro"><h1><span className={title.length>16?"stroke long-name":"stroke"}>{title}</span></h1>
-            <p>{kind==='projects'?t('Tools I build for Node.js and AI-assisted coding.','我为 Node.js 应用和 AI 编程做的工具。'):t('Problems I ran into and the trade-offs I made.','写下开发中遇到的问题，以及我做过的取舍。')}</p>
+            <p>{kind==='projects'?t('From application frameworks to AI engineering, these are the tools I’ve built in practice.','从应用框架到 AI 软件工程，这里收录了我在实践中积累的工具与组件。'):t('Problems I ran into and the trade-offs I made.','写下开发中遇到的问题，以及我做过的取舍。')}</p>
           </div>
           <Art name={kind==='projects'?'tools':'books'}/>
         </section>}
-        <Catalog view={view} zh={zh} project={kind==='projects'} onQueryChange={setCatalogQuery} />
-        {archiveLinks.length>0 && <details className="archives"><summary>{t('Browse archives','文章归档')}</summary><nav className="archive-links">{archiveLinks}</nav></details>}
+        <Catalog key={path} archive={isArchive} view={view} zh={zh} project={kind==='projects'} onQueryChange={setCatalogQuery} />
       </> : kind === 'post' && article ? <>
         <ReadingProgress />
         <a className="crumb" href={route('/blog/')}>← {t('All articles','全部文章')}</a>
@@ -184,13 +179,6 @@ export default function SitePageView({ locale, title, description, summary, path
         <a className="primary" href={route('/')}>{t('Back home','回到首页')}</a>
       </>}
     </main>
-    <footer className="site-footer"><span>{name}</span><nav aria-label={t('Footer','页脚')}>
-      <a href={route('/ecosystem/')}>{t('Ecosystem','技术生态')}</a><a href={route('/rss.xml')}>RSS</a>
-      <a href={route('/docs/')}>{t('Docs','文档')}</a><a href={source}>GitHub</a>
-      <a href="https://github.com/devcodex-labs/devcodex">DevCodex</a>
-      <a href="https://devcodex-labs.github.io/vextjs/">VextJS</a>
-      <a href="https://github.com/devcodex-labs/nacos">Nacos</a>
-      <a href="https://github.com/devcodex-labs/opentelemetry">OpenTelemetry</a>
-    </nav></footer>
+    <SiteFooter zh={zh}/>
   </>
 }

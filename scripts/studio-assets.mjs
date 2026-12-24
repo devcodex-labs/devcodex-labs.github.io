@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import assert from 'node:assert/strict'
 
 const illustrations = ['desk','tools','drawing','books','watch','window']
-const symbols = ['mark','vextjs','codex-bridge','monsqlize','schema-dsl','capability-graph','intent-runtime']
+const symbols = ['coffee','mark','vextjs','codex-bridge','monsqlize','schema-dsl','capability-graph','intent-runtime']
 export async function studioFiles(root) {
   const files = new Map()
   for (const dir of ['assets','assets/studio']) assert((await lstat(join(root,dir))).isDirectory(),dir)

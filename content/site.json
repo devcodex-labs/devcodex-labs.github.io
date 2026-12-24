@@ -3,7 +3,7 @@
   "origin": "https://devcodex-labs.github.io",
   "defaultLocale": "en",
   "summary": {
-    "en": "I build Node.js frameworks, database tools and tools for coding with AI. Here I share my projects and the decisions behind them.",
-    "zh-CN": "我开发 Node.js 框架、数据库工具和 AI 编程协作工具。这里记录我做过的项目和背后的技术取舍。"
+    "en": "Open-source developer and software architect. I turn proven engineering practices into reusable infrastructure.",
+    "zh-CN": "开源开发者，软件架构师。我致力于将成熟的工程实践转化为可复用的基础设施。"
   }
 }

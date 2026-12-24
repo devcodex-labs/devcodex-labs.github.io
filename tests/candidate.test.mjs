@@ -98,8 +98,8 @@ test('studio keeps the selected projects and the daily feed separate',async()=>{
   for(const [prefix,lang] of [['','en'],['zh/','zh-CN']]){
     const html=await readFile(join(root,prefix,'index.html'),'utf8')
     const selected=[...html.matchAll(/class="row project-row" href="([^"]+)"/g)].map(x=>x[1])
-    assert.deepEqual(selected,['vextjs','codex-bridge','monsqlize'].map(id=>'/'+prefix+'projects/'+id+'/'))
-    const latest=manifest.search[lang].filter(item=>item.kind==='post').sort((a,b)=>b.date.localeCompare(a.date)||a.path.localeCompare(b.path,'en')).slice(0,2)
+    assert.deepEqual(selected,['vextjs','monsqlize','schema-dsl','codex-bridge','devcodex','capability-graph'].map(id=>'/'+prefix+'projects/'+id+'/'))
+    const latest=manifest.search[lang].filter(item=>item.kind==='post').sort((a,b)=>b.date.localeCompare(a.date)||a.path.localeCompare(b.path,'en')).slice(0,5)
     assert.deepEqual([...html.matchAll(/class="row note-row" href="([^"]+)"/g)].map(x=>x[1]),latest.map(x=>x.path))
   }
 })

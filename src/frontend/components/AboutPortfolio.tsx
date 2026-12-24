@@ -64,8 +64,8 @@ export default function AboutPortfolio({ title, founder, portfolio, projects, la
     <header className="scene about" id="founder" tabIndex={-1}>
       <div className="intro">
         <h1 id="portfolio-name"><span className="stroke">{title}</span></h1>
-        <p>{t('I’m '+founder.name+', the independent developer behind DevCodex Labs.','我是 '+founder.name+'，DevCodex Labs 的独立开发者。')}</p>
-        <p>{t('I started writing software in ','从 ')}{Math.min(...portfolio.experience.map(x=>x.start))}{t('. I now build frameworks, database tools and AI coding tools in Node.js.',' 年开始做软件开发。现在，我主要用 Node.js 写框架、数据库工具和 AI 编程工具。')}</p>
+        <p>{t('I’m '+founder.name+', an open-source developer, software architect and the independent developer behind DevCodex Labs.','我是 '+founder.name+'，开源开发者、软件架构师，也是 DevCodex Labs 的独立开发者。')}</p>
+        <p>{t('I started writing software in ','从 ')}{Math.min(...portfolio.experience.map(x=>x.start))}{t('. I turn proven engineering practices into reusable infrastructure so the next project can build on what already works.',' 年开始做软件开发。我把成熟的工程实践转化为可复用的基础设施，让已经解决过的问题，不必在下一个项目中重新解决。')}</p>
         <div className="actions"><a className="ink-link" href={github}>GitHub ↗</a><a className="ink-link" href={prefix+'/projects/'}>{t('View projects','查看项目')} →</a></div>
       </div>
       <Art name="window"/>

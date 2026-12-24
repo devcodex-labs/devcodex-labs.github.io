@@ -44,6 +44,7 @@ export default class ContentService {
     const lang = page.locale === 'en-US' ? 'en' : 'zh-CN'
     const kind = page.kind
     const topicMap = new Map(posts.filter(p => p.lang === lang).map(p => [p.id,articleTopics(p.projects ?? [])]))
+    const minutes = new Map(this.#manifest.pages.filter(p=>p.kind==="post" && p.locale===page.locale).map(p=>[p.id,p.document?.minutes]))
     const catalog = (search[lang] ?? []).filter(item => {
       if (kind === 'projects') return item.kind === 'project'
       if (kind === 'blog') return item.kind === 'post'
@@ -51,7 +52,7 @@ export default class ContentService {
       if (kind === 'tag') return item.kind === 'post' && item.tags.includes(page.id ?? '')
       if (kind === 'series') return item.kind === 'post' && item.series === page.id
       return true
-    }).map(item => ({ ...item, text: '', ...(item.kind==='post' && { topics:topicMap.get(item.id??'') }) }))
+    }).map(item => ({ ...item, text: '', ...(item.kind==='post' && { minutes:minutes.get(item.id), topics:topicMap.get(item.id??'') }) }))
     const project = kind === 'project' ? projects.find(item => item.id === page.id) : undefined
     const post = kind === 'post' ? posts.find(item => item.id === page.id && item.lang === lang) : undefined
     const byline = post?.author === founder?.id && founder

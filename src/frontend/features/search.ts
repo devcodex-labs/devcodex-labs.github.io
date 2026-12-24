@@ -14,8 +14,10 @@ export interface SearchEntry {
 }
 
 export interface SearchFilters {
+  group?: string
   scope?: string
   topic?: string
+  month?: string
   query?: string
   category?: string
   tag?: string
@@ -31,6 +33,7 @@ function normalize(value: string) {
 export function searchContent<T extends SearchEntry>(entries: readonly T[], filters: SearchFilters = {}) {
   const terms = normalize(filters.query ?? '').trim().split(/\s+/).filter(Boolean)
   return entries.flatMap(entry => {
+    if (filters.month && entry.date?.slice(0,7)!==filters.month) return []
     if ((filters.category && entry.category !== filters.category) ||
         (filters.tag && !entry.tags.includes(filters.tag)) ||
         (filters.series && entry.series !== filters.series) ||
