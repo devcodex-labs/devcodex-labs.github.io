@@ -4,7 +4,7 @@ export function ShareLink({ label, success, failure }: { label:string; success:s
   const [message,setMessage] = useState('')
   return <div className="share-control">
     <button type="button" onClick={() => {
-      void navigator.clipboard.writeText(window.location.href).then(()=>setMessage(success),()=>setMessage(failure))
+      void Promise.resolve().then(()=>navigator.clipboard.writeText(window.location.href)).then(()=>setMessage(success),()=>setMessage(failure))
     }}>{label}</button>
     <span role="status">{message}</span>
   </div>
@@ -13,7 +13,12 @@ export function ShareLink({ label, success, failure }: { label:string; success:s
 export function ReadingProgress() {
   const [progress,setProgress] = useState(0)
   useEffect(() => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.desktop-toc a')]
+    const targets = links.map(link=>document.getElementById(decodeURIComponent(link.hash.slice(1))))
     const update = () => {
+      let active=0
+      targets.forEach((el,i)=>{ if(el && el.getBoundingClientRect().top<140) active=i })
+      links.forEach((link,i)=>{ if(i===active) link.setAttribute('aria-current','location');else link.removeAttribute('aria-current') })
       const length = document.documentElement.scrollHeight - window.innerHeight
       setProgress(length > 0 ? Math.min(1,window.scrollY / length) : 0)
     }

@@ -28,6 +28,7 @@
     "zh-CN"
   ],
   "sources": [
+    "https://www.npmjs.com/package/@devcodex/opentelemetry/v/2.2.0",
     "https://github.com/devcodex-labs/opentelemetry/blob/af03913e89a7dd595fcfa77e27bd6df0139cdb1f/README.md",
     "https://github.com/devcodex-labs/opentelemetry/blob/af03913e89a7dd595fcfa77e27bd6df0139cdb1f/LICENSE",
     "https://www.npmjs.com/package/@devcodex/opentelemetry/v/2.1.17"

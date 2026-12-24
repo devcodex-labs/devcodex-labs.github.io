@@ -9,10 +9,10 @@
 正式包安装
 
 ```sh
-npm install @devcodex/nacos@0.2.10
+npm install @devcodex/nacos@0.3.0
 ```
 
-0.2.10 包要求 Node.js 18+，Vext peer 范围从 0.3.4 起。文档实测宿主为 Vext 0.3.26，其 Node.js 要求为 20.19+。
+0.3.0 支持 Node.js 18+，要求 VextJS ≥0.3.4。启动配置先于服务注册。单进程使用 `ready` 时，监听成功后才注册。Cluster worker 应由部署侧管理服务注册。
 
 将片段保存到 Vext 应用的 `src/plugins/nacos.ts`。在宿主的 `config.nacos` 中配置可访问的 `serverAddr`，并至少设置一项功能选项，即用于服务发现的 `service`，或用于远程配置的 `config` / `configs`。 [Nacos 配置与插件注册](https://github.com/devcodex-labs/nacos/blob/b94772d4c87f91c7c28dc7458d2b5628ae88211a/README.md#L42-L101)
 

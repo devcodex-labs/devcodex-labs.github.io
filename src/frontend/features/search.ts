@@ -14,6 +14,8 @@ export interface SearchEntry {
 }
 
 export interface SearchFilters {
+  scope?: string
+  topic?: string
   query?: string
   category?: string
   tag?: string

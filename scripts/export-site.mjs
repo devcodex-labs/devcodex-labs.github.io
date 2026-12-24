@@ -1,3 +1,4 @@
+import { studioFiles } from './studio-assets.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
@@ -125,6 +126,7 @@ async function verifyDocument(origin, page, buildId, assets, publication) {
   }
   const linkedAssets = [...html.matchAll(/(?:src|href)="\/(assets\/[^"]+)"/g)].map(match => match[1])
   assert(linkedAssets.some(file => file.endsWith('.js')) && linkedAssets.some(file => file.endsWith('.css')), page.path)
+  for (const [,file] of html.matchAll(/\/(assets\/studio\/[a-z0-9-]+[.]webp)/g)) assert(assets.includes(file),file)
   for (const file of linkedAssets) assert(assets.includes(file), 'Asset missing from allowlist: ' + file)
 
   console.log('SSR', status, page.path, createHash('sha256').update(body).digest('hex'))
@@ -173,6 +175,7 @@ try {
   process.env.DEVCODEX_PUBLICATION = publication ? '1' : '0'
   const indexes = discovery(content,publication)
   const fonts = await fontFiles(root)
+  const studio = await studioFiles(root)
   const pages = [...content.pages.map(page => ({ ...page, file: outputFile(page.path) })),missing]
   assert.equal(manifest.kind, 'frontend-public-manifest')
   assert.equal(manifest.schemaVersion, 1)
@@ -181,14 +184,14 @@ try {
   // Vext's public manifest can also include framework shell HTML. Export only fingerprinted browser JS/CSS.
   const assets = manifest.files.filter(file => /^assets\/[a-z0-9][a-z0-9.-]*-[A-Z0-9]{8}\.(?:js|css)$/i.test(file))
   assert(assets.some(file => file.endsWith('.js')) && assets.some(file => file.endsWith('.css')))
-  validateOutputPaths([...pages.map(page => page.file), '.nojekyll', ...assets, ...content.assets, ...fonts.keys(), ...searchFiles, ...indexes.keys(),
+  validateOutputPaths([...pages.map(page => page.file), '.nojekyll', ...assets, ...content.assets, ...fonts.keys(),...studio.keys(), ...searchFiles, ...indexes.keys(),
     ...content.redirects.map(redirect => outputFile(redirect.from))])
 
   await mkdir(candidate)
   await mkdir(join(candidate, 'assets'))
   await withSsr(async origin => {
     for (const page of pages) {
-      const body = await verifyDocument(origin, page, manifest.buildId, [...assets,...content.assets,...fonts.keys()], publication)
+      const body = await verifyDocument(origin, page, manifest.buildId, [...assets,...content.assets,...fonts.keys(),...studio.keys()], publication)
       await writeOutput(page.file,body)
     }
     for (const [url, mime] of [['/unknown-site-route/', null], ['/projects/unknown-site-project/', null], ...assets.map(file => [
@@ -221,7 +224,7 @@ try {
     await requireFile(source)
     await writeOutput(file,await readFile(source))
   }
-  for (const [file, bytes] of [...fonts,...indexes]) await writeOutput(file,bytes)
+  for (const [file, bytes] of [...fonts,...studio,...indexes]) await writeOutput(file,bytes)
   for (const [index, lang] of ['en','zh-CN'].entries()) {
     await writeOutput(searchFiles[index],JSON.stringify(content.search[lang]) + '\n')
   }
@@ -243,7 +246,7 @@ try {
     throw error
   }
   committed = true
-  console.log('Local candidate', manifest.buildId, pages.length, 'HTML files,', assets.length, 'browser assets,', fonts.size, 'font files,', indexes.size, 'discovery files and .nojekyll')
+  console.log('Local candidate', manifest.buildId, pages.length, 'HTML files,', assets.length, 'browser assets,', fonts.size, 'font files,',studio.size, 'studio illustrations,', indexes.size, 'discovery files and .nojekyll')
 } finally {
   if (committed) {
     try {

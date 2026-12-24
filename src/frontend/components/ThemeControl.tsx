@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 
 export default function ThemeControl({ label }: { label: string }) {
-  const [light, setLight] = useState(false)
+  const [light, setLight] = useState(true)
   useEffect(() => {
-    try { setLight(localStorage.getItem('devcodex-theme') === 'light') } catch { /* preference unavailable */ }
+    try { setLight(localStorage.getItem('devcodex-theme') !== 'dark') } catch { /* preference unavailable */ }
   }, [])
   return <button type="button" className="theme-control" aria-label={label} aria-pressed={light} onClick={() => {
     const next = !light
     setLight(next)
     document.documentElement.dataset.theme = next ? 'light' : 'dark'
     try { localStorage.setItem('devcodex-theme', next ? 'light' : 'dark') } catch { /* preference unavailable */ }
-  }}><span aria-hidden="true">{light ? '☾' : '☼'}</span></button>
+  }}><span aria-hidden="true">{light ? '☼' : '☾'}</span></button>
 }

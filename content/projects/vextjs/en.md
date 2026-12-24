@@ -1,4 +1,20 @@
-A TypeScript framework with a shared route model for HTTP APIs and server-rendered React.
+Build HTTP APIs and server-rendered React pages with one routing model.
+
+## Quick start
+
+Create a project and start the development server.
+
+```sh
+npx vextjs@2.2.2 create my-app
+cd my-app
+npm run dev
+```
+
+## Design
+
+A page and its API can call the same service. Once the route has the data, it can render HTML or return JSON.
+
+[One route for HTML and JSON ↗](/blog/one-route/)
 
 ## Use cases and boundaries
 
@@ -6,21 +22,7 @@ Keep URL registration, validation and reusable services together when a page and
 
 ## Getting started and compatibility
 
-To add VextJS to an existing project, install the released package.
-
-```sh
-npm install vextjs@2.1.0
-```
-
-On Node.js `^20.19.0 || >=22.12.0`, run the following to create a new TypeScript project with full-stack React and the Native adapter.
-
-```sh
-npx vextjs@2.1.0 create my-app
-cd my-app
-npm run dev
-```
-
-Open `http://localhost:3000/` to check the starter page. Verify runtime routes, hydration and any static deployment in the environment where you use them. [v2.1.0 release README](https://github.com/devcodex-labs/vextjs/blob/28ec24dfed6ac02da8824e15964a36baddf2acb0/README.md) · [Pinned later source README](https://github.com/devcodex-labs/vextjs/blob/6a20c5ffee65078bc5c496d827a8fe0320481a74/README.md)
+Tested with Node.js 24.22.2. Open `http://localhost:3000/` to view the page. In an existing project, run `npm install vextjs@2.2.2`.
 
 ## Public contribution record
 

@@ -1,3 +1,4 @@
+import { studioFiles } from '../scripts/studio-assets.mjs'
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { join, relative } from 'node:path'
@@ -15,6 +16,7 @@ const manifest = JSON.parse(await readFile(manifestFile,'utf8'))
 const publication = process.env.DEVCODEX_PUBLICATION === '1'
 const indexes = discovery(manifest,publication)
 const fonts = await fontFiles(fileURLToPath(new URL('../',import.meta.url)))
+const studio = await studioFiles(fileURLToPath(new URL("../",import.meta.url)))
 const { server, origin } = staged ? await serveCandidate(staged) : await previewSite()
 after(() => new Promise((resolve,reject) => server.close(error => error ? reject(error) : resolve())))
 const get = path => fetch(origin + path, { redirect: 'manual', signal: AbortSignal.timeout(5000) })
@@ -26,10 +28,10 @@ test('candidate contains only inventoried pages, content files and browser resou
   validateOutputPaths(files)
   const bundle = /^assets\/[a-z0-9][a-z0-9.-]*-[a-z0-9]{8}\.(js|css)$/i
   const expected = ['.nojekyll','404.html','site-data/search-en.json','site-data/search-zh.json',
-    ...manifest.pages.map(page => fileFor(page.path)), ...manifest.assets, ...indexes.keys(), ...fonts.keys(), ...manifest.redirects.map(move => fileFor(move.from))]
+    ...manifest.pages.map(page => fileFor(page.path)), ...manifest.assets, ...indexes.keys(), ...fonts.keys(), ...studio.keys(), ...manifest.redirects.map(move => fileFor(move.from))]
   assert.deepEqual(files.filter(file => !bundle.test(file)).sort(),expected.sort())
   assert.equal((await readFile(join(root,'.nojekyll'))).length,0)
-  for (const file of files.filter(file => bundle.test(file) || manifest.assets.includes(file) || fonts.has(file))) {
+  for (const file of files.filter(file => bundle.test(file) || manifest.assets.includes(file) || fonts.has(file) || studio.has(file))) {
     const response = await get('/'+file)
     assert.equal(response.status,200,file)
     const mime = file.endsWith('.css') ? /^text\/css/ : file.endsWith('.js') ? /^text\/javascript/ :
@@ -90,3 +92,14 @@ for (const path of ['/blog/unknown-site-post/','/preview/alpha/','/api/health','
     assert.equal(await response.text(),await readFile(join(root,'404.html'),'utf8'))
   })
 }
+
+test('studio keeps the selected projects and the daily feed separate',async()=>{
+  if(manifest.review) return
+  for(const [prefix,lang] of [['','en'],['zh/','zh-CN']]){
+    const html=await readFile(join(root,prefix,'index.html'),'utf8')
+    const selected=[...html.matchAll(/class="row project-row" href="([^"]+)"/g)].map(x=>x[1])
+    assert.deepEqual(selected,['vextjs','codex-bridge','monsqlize'].map(id=>'/'+prefix+'projects/'+id+'/'))
+    const latest=manifest.search[lang].filter(item=>item.kind==='post').sort((a,b)=>b.date.localeCompare(a.date)||a.path.localeCompare(b.path,'en')).slice(0,2)
+    assert.deepEqual([...html.matchAll(/class="row note-row" href="([^"]+)"/g)].map(x=>x[1]),latest.map(x=>x.path))
+  }
+})

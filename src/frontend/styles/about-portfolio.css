@@ -12,68 +12,6 @@
   text-underline-offset: .24em;
 }
 .portfolio a:not(.primary,.secondary):hover { text-decoration-color: var(--accent); }
-
-.portfolio-intro { padding-block: clamp(1.25rem, 4vw, 3rem) 0; }
-.portfolio-identity { display: flex; gap: var(--space-16); align-items: center; }
-.portfolio-identity .eyebrow { margin-block-end: var(--space-4); }
-.portfolio-portrait {
-  display: block;
-  flex: none;
-  border-radius: var(--radius-16);
-  border: 1px solid var(--line);
-  object-fit: cover;
-}
-.portfolio h1 {
-  margin: 0;
-  font-size: clamp(2.25rem, 5vw, 4.25rem);
-  line-height: 1;
-  letter-spacing: -.06em;
-}
-.portfolio-intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(13rem, .44fr);
-  align-items: start;
-  gap: clamp(1.75rem, 5vw, 4.5rem);
-  margin-top: var(--space-24);
-}
-.portfolio .portfolio-position {
-  max-width: 28ch;
-  font-size: clamp(1.45rem, 3.2vw, 2.7rem);
-  font-weight: 720;
-  letter-spacing: -.035em;
-  line-height: 1.24;
-  text-wrap: balance;
-}
-.portfolio .portfolio-bio {
-  margin-top: var(--space-16);
-  max-width: var(--portfolio-reading);
-  color: var(--muted);
-  line-height: 1.75;
-}
-.portfolio-actions,.portfolio-links,.portfolio-nav,.portfolio-evidence {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.portfolio-actions { gap: var(--space-12) var(--space-16); margin-top: var(--space-24); }
-.portfolio-inline-link { color: var(--text); font-weight: 600; }
-.portfolio-highlights {
-  margin: .2rem 0 0;
-  padding: 0;
-  border-top: 2px solid var(--accent);
-}
-.portfolio-highlights > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .3rem 1rem;
-  border-bottom: 1px solid var(--line);
-  padding-block: var(--space-12);
-}
-.portfolio-highlights dt { color: var(--muted); font-size: var(--text-14); }
-.portfolio-highlights dd { margin: 0; font-size: var(--text-20); font-weight: 700; }
-.portfolio-highlights a { color: var(--accent); }
 .portfolio-nav {
   gap: .3rem clamp(.6rem, 2vw, 1.5rem);
   margin-top: clamp(1.75rem, 4vw, 3.5rem);

@@ -26,6 +26,7 @@
     "zh-CN"
   ],
   "sources": [
+    "https://www.npmjs.com/package/monsqlize/v/4.0.1",
     "https://github.com/devcodex-labs/monSQLize/blob/67b9fab03bd627034b10d9ab264962e0def8beae/README.md",
     "https://github.com/devcodex-labs/monSQLize/blob/67b9fab03bd627034b10d9ab264962e0def8beae/LICENSE",
     "https://github.com/devcodex-labs/monSQLize/releases/tag/v3.6.0",

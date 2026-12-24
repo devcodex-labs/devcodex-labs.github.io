@@ -3,7 +3,7 @@
   "origin": "https://devcodex-labs.github.io",
   "defaultLocale": "en",
   "summary": {
-    "en": "An independent engineering lab building software engineering tools, agent infrastructure, and application frameworks.",
-    "zh-CN": "DevCodex Labs 是独立技术实验室，构建软件工程工具、Agent 基础设施和应用框架。"
+    "en": "I build Node.js frameworks, database tools and tools for coding with AI. Here I share my projects and the decisions behind them.",
+    "zh-CN": "我开发 Node.js 框架、数据库工具和 AI 编程协作工具。这里记录我做过的项目和背后的技术取舍。"
   }
 }

@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { searchContent, type SearchFilters } from '../features/search.js'
 import { factLabel } from '../features/labels.js'
 import type { CatalogItem, SiteView, Taxon } from '../../types/site.js'
 
-const limit = 9
+import { projectLabels, topics, preferred } from '../features/studio.js'
+import { Row,Stripe } from './Studio.js'
 const pkey = (key: keyof SearchFilters) => key === 'query' ? 'q' : key === 'maturity' ? 'status' : key
-const keys = ['query','category','tag','series','maturity','license'] as const
+const keys = ['query','category','tag','series','maturity','license','scope','topic'] as const
 function queryString(filters: SearchFilters, page: number) {
   const params = new URLSearchParams()
   for (const key of keys) if (filters[key]) params.set(pkey(key),filters[key]!)
@@ -21,40 +22,11 @@ function readFilters(items: CatalogItem[], project: boolean): { filters: SearchF
     const value = params.get(pkey(key))
     if (value && items.some(item => key === 'tag' ? item.tags.includes(value) : item[key] === value)) filters[key] = value
   }
+  const scope=params.get('scope'), topic=params.get('topic')
+  if (project && (scope==='other'||scope==='released'||scope==='all')) filters.scope=scope
+  if (!project && topic && topics.some(([key])=>key===topic)) filters.topic=topic
   const page = Number(params.get('page') ?? 1)
   return { filters, page: Number.isSafeInteger(page) && page > 0 ? page : 1 }
-}
-
-export function ItemCard({ item, label, category, row = false, facts, visual }: {
-  item: CatalogItem; label: string; category: string; row?: boolean; facts?: string; visual?: ReactNode
-}) {
-  const frame = useRef(0)
-  useEffect(()=>()=>cancelAnimationFrame(frame.current),[])
-  return <a className={row ? "item-card item-row gradient-surface" : "item-card gradient-surface"} href={item.path} onPointerLeave={event=>{
-    cancelAnimationFrame(frame.current)
-    frame.current = 0
-    event.currentTarget.style.removeProperty("--glow-x")
-    event.currentTarget.style.removeProperty("--glow-y")
-  }} onPointerMove={event=>{
-    if (event.pointerType !== 'mouse' || frame.current || !matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return
-    const node = event.currentTarget, x = event.clientX, y = event.clientY
-    frame.current = requestAnimationFrame(()=>{
-      const rect = node.getBoundingClientRect()
-      node.style.setProperty('--glow-x', Math.round(x-rect.left) + 'px')
-      node.style.setProperty('--glow-y', Math.round(y-rect.top) + 'px')
-      frame.current = 0
-    })
-  }}>
-    {visual ?? <div className={'item-visual visual-' + item.kind} aria-hidden="true">
-      <span>{item.kind === 'project' ? item.title.split(/\s+/).slice(0,2).map(word=>word[0]).join('') : '≡'}</span>
-    </div>}
-    <div className="item-copy">
-      <small className="item-category">{category}</small>
-      <h3>{item.title}</h3><p>{item.summary}</p>
-      {facts && <small className="item-facts">{facts}</small>}
-      <span className="card-link">{label} <span className="gradient-arrow" aria-hidden="true">→</span></span>
-    </div>
-  </a>
 }
 
 export default function Catalog({ view, zh, project, onQueryChange }: {
@@ -93,14 +65,21 @@ export default function Catalog({ view, zh, project, onQueryChange }: {
 
   function update(next: SearchFilters, number: number, focusResults = false) {
     focusAfterPage.current = focusResults
+    if (next.query===filters.query || !Object.keys(next).length)
+      window.history.pushState(window.history.state,'',window.location.pathname+queryString(next,number))
     setFilters(next)
     setPage(number)
   }
 
   const entries = view.catalog.map(item => ({ ...item,text: index?.find(match => match.path === item.path)?.text ?? '' }))
-  const featured = !project && !keys.some(key=>filters[key]) ? entries.find(item=>item.featured) : undefined
-  const allMatches = searchContent(entries,filters)
-  const filtered = featured ? allMatches.filter(row=>row.path!==featured.path) : allMatches
+
+  const limit = project ? 6 : 9
+  const scope = filters.maturity ? 'all' : filters.scope ?? (query?'all':'released')
+  const normal = !keys.some(key=>key!=='scope' && filters[key]) && scope==='released'
+  const matches = searchContent(entries,filters).filter(row=>project ?
+    scope==='all' || (row.maturity==='released')===(scope==='released') :
+    !filters.topic || row.topics?.includes(filters.topic))
+  const filtered = project && normal ? preferred(matches) : matches
   const totalPages = Math.max(1,Math.ceil(filtered.length / limit))
   const activePage = Math.min(page,totalPages)
   const visible = hydrated ? filtered.slice((activePage-1)*limit,activePage*limit) : filtered
@@ -132,41 +111,62 @@ export default function Catalog({ view, zh, project, onQueryChange }: {
       {options.map(([value,name])=><option key={value} value={value}>{name}</option>)}
     </select></label>
   }
+
+  const tabs = project ? projectLabels : topics
+  const key = project ? 'category' : 'topic'
+  const released = entries.filter(row=>row.maturity==='released').length
+  const partitions = new Map<string,CatalogItem[]>()
+  for (const row of visible) {
+    const year = query ? t('Results','搜索结果') : row.date?.slice(0,4) || t('Draft','草稿')
+    if (!partitions.has(year)) partitions.set(year,[])
+    partitions.get(year)!.push(row)
+  }
+  const rows = (items:CatalogItem[])=>items.map(item=><Row key={item.path} item={item} zh={zh} fullDate={query}/>)
+  const clear = ()=>{update({},1);searchInput.current?.focus()}
   return <>
-    {featured && activePage===1 && <a className="gradient-surface featured-note" href={featured.path}>
-      <div><small className="item-category">{t('Featured','精选')}</small><h2>{featured.title}</h2><p>{featured.summary}</p>
-        <span className="card-link">{t('Read article','阅读文章')} <span className="gradient-arrow" aria-hidden="true">→</span></span></div>
-      <div className="item-visual visual-post" aria-hidden="true"><span>≡</span></div>
-    </a>}
-    {project && categories.length > 0 && <div className="catalog-categories" aria-label={t("Project categories","项目分类")}>
-      {[["",t("All","全部")],...categories].map(([key,label])=><button key={key}
-        type="button" aria-pressed={(filters.category ?? "")===key} onClick={()=>update({ ...filters,category:key },1)}>{label}</button>)}
-    </div>}
-    <div className="catalog">
-    <aside className="catalog-controls" aria-label={t('Filters','筛选')}>
-      <label>{t('Search','搜索')}<input ref={searchInput} type="search" maxLength={160} value={filters.query ?? ''} onChange={event=>update({ ...filters,query:event.target.value },1)} /></label>
-      {!project && select('category',t('Category','分类'),categories)}
-      {select('tag',t('Tag','标签'),activeChoices(view.taxonomies.tags,(item,id)=>item.tags.includes(id)))}
-      {project ? <>
-        {select('maturity',t('Maturity','成熟度'),properties(view.catalog.map(item=>item.maturity)))}
-        {select('license',t('License','许可'),properties(view.catalog.map(item=>item.license)))}
-      </> : select('series',t('Series','专题'),activeChoices(view.taxonomies.series,(item,id)=>item.series===id))}
-      {keys.some(key=>filters[key]) && <button onClick={()=>{update({},1);searchInput.current?.focus()}}>{t('Clear filters','清除筛选')}</button>}
-      <noscript><p>{t('Search and filters require JavaScript. All entries are listed.','搜索与筛选需要 JavaScript。以下列出全部条目。')}</p></noscript>
-    </aside>
-    <section aria-labelledby="catalog-results">
-      <h2 id="catalog-results" ref={resultHeading} tabIndex={-1}>{t('Results','结果')}</h2>
-      {unavailable && query && <p>{t('Full-text index unavailable. Showing title and summary matches.','全文索引不可用，目前按标题和摘要匹配。')}</p>}
-      {pendingSearch && <p role="status">{t('Loading the local search index…','正在加载本地索引…')}</p>}
-      {visible.length ? <div className="item-grid catalog-rows">{visible.map(item=>
-        <ItemCard key={item.path} item={item} label={project ? t('Explore project','项目详情') : t('Read article','阅读文章')} category={category(item.category)} row facts={project ? [item.maturity,item.license].filter(Boolean).map(value=>factLabel(value!,zh)).join(" · ") : item.date} />)}</div> :
-        <p className="empty-results" role="status">{t('No matching entries.','没有符合条件的条目。')}</p>}
-      {hydrated && totalPages > 1 && <nav className="pagination" aria-label={t('Pagination','分页')}>
-        <button disabled={activePage===1} onClick={()=>update(filters,activePage-1,true)}>{t('Previous','上一页')}</button>
-        <span role="status" aria-atomic="true">{t('Page','页码')} {activePage} / {totalPages}</span>
-        <button disabled={activePage===totalPages} onClick={()=>update(filters,activePage+1,true)}>{t('Next','下一页')}</button>
+    <div className="filters">
+      <div className="tabs">
+        {([['',t('All','全部')],...tabs.map(tab=>[tab[0],tab[zh?2:1]])] as [string,string][]).map(([value,label])=>
+          <button key={value} aria-pressed={(filters[key]??'')===value} onClick={()=>update({...filters,[key]:value},1)}>{label}</button>)}
+      </div>
+      <label className="lookup">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+        <input type="search" ref={searchInput} aria-label={project?t('Search projects','搜索项目'):t('Search articles','搜索文章')} placeholder={project?t('Search projects','搜索项目'):t('Search articles','搜索文章')} maxLength={160} value={filters.query??''} onChange={e=>update({...filters,query:e.target.value},1)}/>
+      </label>
+    </div>
+    <div className="options">
+      {project && <>
+        <button aria-pressed={scope==='released'} onClick={()=>update({...filters,maturity:undefined,scope:'released'},1)}>{t('Released','已发布')} {released}</button>
+        <button aria-pressed={scope==='other'} onClick={()=>update({...filters,maturity:undefined,scope:'other'},1)}>{t('Other stages','其他阶段')} {entries.length-released}</button>
+        {scope==='all'&&<span>{filters.maturity?factLabel(filters.maturity,zh):t('All stages','全部阶段')}</span>}
+      </>}
+      <details className="advanced"><summary>{t('Filters','筛选')}</summary><div>
+        {!project && select('category',t('Category','分类'),categories)}
+        {select('tag',t('Tag','标签'),activeChoices(view.taxonomies.tags,(item,id)=>item.tags.includes(id)))}
+        {project ? <>
+          {select('maturity',t('Maturity','成熟度'),properties(view.catalog.map(item=>item.maturity)))}
+          {select('license',t('License','许可'),properties(view.catalog.map(item=>item.license)))}
+        </> : select('series',t('Series','专题'),activeChoices(view.taxonomies.series,(item,id)=>item.series===id))}
+      </div></details>
+      {keys.some(key=>filters[key]) && <button onClick={clear}>{t('Reset','清除筛选')}</button>}
+    </div>
+    <section className="results" aria-labelledby="catalog-results">
+      <h2 id="catalog-results" className="sr-only" ref={resultHeading} tabIndex={-1}>{t('Results','结果')}</h2>
+      {unavailable && query && <p role="status">{t('Full text unavailable. Searching titles, tags and summaries.','全文索引不可用，目前按标题、标签和摘要匹配。')}</p>}
+      {pendingSearch && <p role="status">{t('Searching…','正在加载全文索引…')}</p>}
+      {!visible.length && !pendingSearch && <p role="status">{t('No matches.','没有符合条件的条目。')}<button onClick={clear}>{t('Reset','清除筛选')}</button></p>}
+      {project ? visible.length>0 && <>
+        {normal && activePage===1 && <Stripe title={t('Selected work','代表项目')}>{rows(visible.slice(0,3))}</Stripe>}
+        {(normal && activePage===1 ? visible.length>3 : true) && <Stripe title={normal?t('More projects','更多项目'):t('Projects','项目')}>
+          {rows(visible.slice(normal && activePage===1 ? 3 : 0))}
+        </Stripe>}
+      </> : [...partitions].map(([year,items])=><Stripe key={year} title={year+(!query && zh && /^\d{4}$/.test(year)?' 年':'')}>{rows(items)}</Stripe>)}
+      {project && !hydrated && <noscript><Stripe title={t('Other stages','其他阶段')}>{rows(entries.filter(i=>i.maturity!=='released'))}</Stripe></noscript>}
+      {hydrated && totalPages>1 && <nav className="pager" aria-label={t('Pagination','分页')}>
+        {activePage>1 && <button onClick={()=>update(filters,activePage-1,true)}>← {t('Previous','上一页')}</button>}
+        {activePage<totalPages && <button onClick={()=>update(filters,activePage+1,true)}>{t('Next','下一页')} →</button>}
+        <span role="status">{activePage} / {totalPages}</span>
       </nav>}
     </section>
-    </div>
   </>
 }

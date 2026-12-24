@@ -2,6 +2,15 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { CatalogItem, Founder, Portfolio, PostFacts, ProjectFacts, Relation, SitePage, SiteView } from '../types/site.js'
 
+const groups: Record<string,string[]> = {
+  node:['vextjs','nacos','opentelemetry','schema-dsl','route-core','cachehub','response-cache-kit','flex-rate-limit','ssekify','permission-core','monsqlize'],
+  database:['monsqlize'],
+  ai:['codex-bridge','devcodex','task-lifecycle','intent-runtime','capability-graph','extraction-runtime','agent-runtime','flowkit','runtime-memory','knowkit']
+}
+export function articleTopics(ids:string[]) {
+  return Object.keys(groups).filter(key=>ids.some(id=>groups[key]!.includes(id)))
+}
+
 interface Manifest {
   schemaVersion: number
   review: boolean
@@ -34,6 +43,7 @@ export default class ContentService {
     const { portfolio, ...founderInfo } = founder ?? {}
     const lang = page.locale === 'en-US' ? 'en' : 'zh-CN'
     const kind = page.kind
+    const topicMap = new Map(posts.filter(p => p.lang === lang).map(p => [p.id,articleTopics(p.projects ?? [])]))
     const catalog = (search[lang] ?? []).filter(item => {
       if (kind === 'projects') return item.kind === 'project'
       if (kind === 'blog') return item.kind === 'post'
@@ -41,7 +51,7 @@ export default class ContentService {
       if (kind === 'tag') return item.kind === 'post' && item.tags.includes(page.id ?? '')
       if (kind === 'series') return item.kind === 'post' && item.series === page.id
       return true
-    }).map(item => ({ ...item, text: '' }))
+    }).map(item => ({ ...item, text: '', ...(item.kind==='post' && { topics:topicMap.get(item.id??'') }) }))
     const project = kind === 'project' ? projects.find(item => item.id === page.id) : undefined
     const post = kind === 'post' ? posts.find(item => item.id === page.id && item.lang === lang) : undefined
     const byline = post?.author === founder?.id && founder

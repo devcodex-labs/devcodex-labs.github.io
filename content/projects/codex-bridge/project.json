@@ -14,11 +14,11 @@
     "kind": "open-source",
     "spdx": "MIT"
   },
-  "distribution": "source",
+  "distribution": "public-package",
   "repository": "devcodex-labs/codex-bridge",
   "links": {
     "repository": "https://github.com/devcodex-labs/codex-bridge",
-    "docs": "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/README.md"
+    "docs": "https://github.com/devcodex-labs/codex-bridge/blob/main/docs/support-matrix.md"
   },
   "featured": true,
   "order": 1,
@@ -27,8 +27,13 @@
     "zh-CN"
   ],
   "sources": [
+    "https://www.npmjs.com/package/@devcodex/codex-bridge/v/1.2.8",
     "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/README.md",
     "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/LICENSE",
     "https://github.com/devcodex-labs/codex-bridge/releases/tag/v1.0.0"
-  ]
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "@devcodex/codex-bridge"
+  }
 }

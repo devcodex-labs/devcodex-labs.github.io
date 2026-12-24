@@ -205,15 +205,15 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
       pages.push({ kind, path: pagePath(lang,path), locale: localized(lang,'en-US','zh-CN'),
         title, description, ...data, ...(counterpart ? { alternate: pagePath(alt,counterpart) } : {}) })
     }
-    add('home','/',localized(lang,'Engineering infrastructure for the AI era.','为 AI 时代构建工程基础设施。'),site.summary[lang],{ seoTitle: site.name })
+    add('home','/',localized(lang,'Hi, I’m Rocky.','你好，我是 Rocky。'),site.summary[lang],{ seoTitle: site.name })
     for (const [kind,url,en,zh] of [
-      ['projects','/projects/','Explore the projects','探索技术产品'], ['blog','/blog/','Engineering notes','工程笔记'],
-      ['ecosystem','/ecosystem/','Ecosystem','生态'], ['about','/about/','About','关于'],
+      ['projects','/projects/','Projects','项目'], ['blog','/blog/','Articles','文章'],
+      ['ecosystem','/ecosystem/','Ecosystem','生态'], ['about','/about/','About me','关于我'],
       ['docs','/docs/','Documentation','文档'],
     ]) {
       const profile = kind === 'about' && founder?.portfolio
       if (profile) {
-        add(kind,url,founder.name,profile.headline[lang],{ seoTitle: founder.name + localized(lang,' · Career and technical portfolio',' · 职业履历与技术作品') })
+        add(kind,url,localized(lang,en,zh),profile.headline[lang],{ seoTitle: founder.name + localized(lang,' · Career and technical portfolio',' · 职业履历与技术作品') })
       } else {
         add(kind,url,localized(lang,en,zh),site.summary[lang])
       }

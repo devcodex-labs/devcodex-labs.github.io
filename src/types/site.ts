@@ -2,6 +2,7 @@ import type { SearchEntry } from '../frontend/features/search.js'
 
 export type Locale = 'en-US' | 'zh-CN'
 export interface CatalogItem extends SearchEntry {
+  topics?: string[]
   kind: 'project' | 'post'
   featured: boolean
   id?: string

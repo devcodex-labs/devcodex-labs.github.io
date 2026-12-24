@@ -5,10 +5,10 @@ import { searchContent } from '../features/search.js'
 import ThemeControl from '../components/ThemeControl.js'
 import ArticleBody from '../components/ArticleBody.js'
 import AboutPortfolio from '../components/AboutPortfolio.js'
-import Catalog, { ItemCard } from '../components/Catalog.js'
+import Catalog from '../components/Catalog.js'
 import RequestDemo from '../components/RequestDemo.js'
 import WorkflowDemo from '../components/WorkflowDemo.js'
-import ProjectDiagram from '../components/ProjectDiagram.js'
+import { Art, Home, ProjectIcon, Row } from '../components/Studio.js'
 import { ReadingProgress, ShareLink } from '../components/ReadingTools.js'
 import type { CatalogItem, SitePage } from '../../types/site.js'
 
@@ -40,25 +40,21 @@ export default function SitePageView({ locale, title, description, summary, path
   const t = (en:string, cn:string) => zh ? cn : en
   const route = (part: string) => (zh ? '/zh' : '') + part
   const name = view?.name ?? 'DevCodex Labs'
-  const nav = [[t('Home','首页'),'/'], [t('Projects','项目'),'/projects/'], [t('Ecosystem','技术生态'),'/ecosystem/'],
-    [t('Blog','博客'),'/blog/'],[t('About','创始人'),'/about/']] as const
+  const nav = [[t('Home','首页'),'/'], [t('Projects','项目'),'/projects/'],
+    [t('Articles','文章'),'/blog/'],[t('About','关于'),'/about/']] as const
   const source = 'https://github.com/devcodex-labs'
   const navLinks = [...nav.map(([label,url])=>[label,route(url)] as const),['GitHub ↗',source] as const]
-  const category = (entry: CatalogItem) => view?.taxonomies.categories.find(taxon=>taxon.id===entry.category)?.title[lang] ?? entry.category
   const entries = searchContent(view?.catalog ?? [])
   const projects = entries.filter(item=>item.kind==='project')
-  const featured = projects.filter(item=>item.featured)
   const posts = entries.filter(item=>item.kind==='post')
   const founder = view?.founder
   const facts = view?.project
   const post = view?.post
   const titleBlock = (eyebrow: string) => <div className="page-heading">
     <p className="eyebrow">{eyebrow}</p><h1>{title}</h1>
-    {kind === 'project' ? article?.leadHtml && <div className="lede" dangerouslySetInnerHTML={{ __html:article.leadHtml }} /> :
-      <p className="lede">{kind==='projects' ? t('Find the right tool by engineering problem. Explore each project’s design, architecture, use cases and evidence.','按工程问题寻找合适的工具，查看各项目的设计、架构、使用场景与证据。') : summary ?? description}</p>}
+    <p className="lede">{summary ?? description}</p>
   </div>
-  const cards = (entries: CatalogItem[], layout = '') => <div className={'item-grid ' + layout}>{entries.map(entry=>
-    <ItemCard key={entry.path} item={entry} label={entry.kind==='project'?t('Explore project','项目详情'):t('Read article','阅读文章')} category={category(entry)} row={layout==='editorial-rows'} />)}</div>
+  const cards = (entries:CatalogItem[]) => <div className="related-list">{entries.map(item=><Row key={item.path} item={item} zh={zh} home/>)}</div>
   const postRelations = post ? posts.filter(row=>row.path!==path && row.category===posts.find(current=>current.path===path)?.category).slice(0,3) : []
   const sequence = post?.series ? posts.filter(row=>row.series===post.series).sort((a,b)=>(a.seriesOrder??0)-(b.seriesOrder??0)) : []
   const position = sequence.findIndex(row=>row.path===path)
@@ -77,12 +73,12 @@ export default function SitePageView({ locale, title, description, summary, path
   return <>
     <a className="skip-link" href="#main" onClick={event=>focusAnchor(event,'main')}>{t('Skip to content','跳到正文')}</a>
     <header className="site-header">
-      <a className="brand" href={route('/')}><span className="brand-mark" aria-hidden="true">D</span>{name}</a>
+      <a className="brand" href={route('/')}><img src="/assets/studio/mark.webp" alt="" width="57" height="56"/>{name}</a>
       <nav className="site-nav" aria-label={t('Primary navigation','主导航')}>
-        {navLinks.map(([label,url])=><a key={url} href={url} aria-current={path===url?'page':undefined}>{label}</a>)}
+        {navLinks.map(([label,url])=><a key={url} href={url} aria-current={(path===url || (url!==route('/') && path?.startsWith(url)))?'page':undefined}>{label}</a>)}
       </nav>
       <div className="header-controls">
-        {alternate && <a className="language-link" href={alternate + (catalog ? catalogQuery : '')} lang={t('zh-CN','en-US')}>{t('中文','English')}</a>}
+        {alternate && <a className="language-link" href={alternate + (catalog ? catalogQuery : '')} lang={t('zh-CN','en-US')}>{t('中文','EN')}</a>}
         <ThemeControl label={t('Light theme','浅色主题')} />
         <details className="mobile-nav" onKeyDown={event=>{
           if (event.key !== 'Escape' || !event.currentTarget.open) return
@@ -91,59 +87,31 @@ export default function SitePageView({ locale, title, description, summary, path
         }}>
           <summary aria-label={t('Menu','菜单')}><span aria-hidden="true">☰</span></summary>
           <nav aria-label={t('Mobile navigation','移动导航')}>
-            {navLinks.map(([label,url])=><a key={url} href={url} aria-current={path===url?'page':undefined}>{label}</a>)}
+            {navLinks.map(([label,url])=><a key={url} href={url} aria-current={(path===url || (url!==route('/') && path?.startsWith(url)))?'page':undefined}>{label}</a>)}
           </nav>
         </details>
       </div>
     </header>
     <main id="main" tabIndex={-1}>
-      {home ? <>
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow">{name} · {t('Independent engineering lab','独立技术实验室')}</p>
-            <h1>{t('Engineering infrastructure ','为 AI 时代构建')}<em>{t('for the AI era.','工程基础设施。')}</em></h1>
-            <p className="lede">{t('Building software engineering tools, agent infrastructure, and application frameworks.','构建软件工程工具、Agent 基础设施与应用框架。')}</p>
-            <div className="actions"><a className="primary" href={route('/projects/')}>{t('Explore projects','探索项目')} →</a>
-              <a className="secondary" href={route('/blog/')}>{t('Read the blog','阅读博客')}</a></div>
-            {founder && <a className="founder-link" href={route('/about/')}>{t('Maintained by','独立维护者')} {founder.name} →</a>}
+      {home ? <Home title={title} zh={zh} projects={projects} posts={posts}/> : catalog && view ? <>
+        {isArchive ? <><a className="crumb" href={route('/blog/')}>← {t('All articles','全部文章')}</a><h1>{title}</h1></> :
+        <section className={'scene list-scene '+kind}>
+          <div className="intro"><h1><span className={title.length>16?"stroke long-name":"stroke"}>{title}</span></h1>
+            <p>{kind==='projects'?t('Tools I build for Node.js and AI-assisted coding.','我为 Node.js 应用和 AI 编程做的工具。'):t('Problems I ran into and the trade-offs I made.','写下开发中遇到的问题，以及我做过的取舍。')}</p>
           </div>
-          <RequestDemo zh={zh} />
-        </section>
-        {Boolean(projects.length) && <nav className="project-strip" aria-label={t('Featured navigation','项目快捷入口')}>
-          {projects.slice(0,4).map(item=><a href={item.path} key={item.path}>{item.title} <span aria-hidden="true">↗</span></a>)}
-        </nav>}
-        {projects.length > 0 && <section className="section r05-work"><p className="eyebrow">{t('Selected work','代表作品')}</p>
-          <div className="r05-work-heading"><h2>{t('Engineering in practice','工程实践')}</h2>
-            <a href={route('/projects/')}>{t('All '+projects.length+' projects','全部 '+projects.length+' 个项目')} <span aria-hidden="true">→</span></a>
-          </div>
-          <div className="item-grid selected-projects">{(featured.length ? featured : projects).slice(0,9).map(item=>
-            <ItemCard key={item.path} item={item} label={t('Explore project','项目详情')} category={category(item)}
-              facts={item.maturity ? factLabel(item.maturity,zh) : undefined}
-              visual={item.id ? <div className="r05-card-visual"><ProjectDiagram id={item.id} zh={zh} /></div> : undefined} />)}
-          </div>
+          <Art name={kind==='projects'?'tools':'books'}/>
         </section>}
-        <WorkflowDemo zh={zh} projects={projects} />
-        <section className="section directions"><p className="eyebrow">{t('Technology landscape','技术方向')}</p>
-          <h2>{t('Independent, composable tools','独立可用，按需组合')}</h2>
-          <a href={route('/ecosystem/')}>{t('Explore the ecosystem','浏览技术生态')} →</a>
-        </section>
-        {posts.length > 0 && <section className="section"><p className="eyebrow">{t('Engineering notes','工程笔记')}</p>
-          <h2>{t('Latest writing','最新文章')}</h2>{cards(posts.slice(0,3),'editorial-rows')}</section>}
-      </> : catalog && view ? <>
-        {kind==='projects' && <div className="crumb"><a href={route('/')}>{t('Home','首页')}</a><span aria-hidden="true">›</span>{t('Projects','项目')}</div>}
-        {isArchive && <a className="crumb" href={route('/blog/')}>{t('Back to articles','返回文章列表')}</a>}
-        {titleBlock(kind==='projects'? t('Project directory','项目目录'):t('Engineering notes','技术博客'))}
-        {archiveLinks.length > 0 && <nav className="archive-links" aria-label={t('Archives','归档')}>{archiveLinks}</nav>}
         <Catalog view={view} zh={zh} project={kind==='projects'} onQueryChange={setCatalogQuery} />
+        {archiveLinks.length>0 && <details className="archives"><summary>{t('Browse archives','文章归档')}</summary><nav className="archive-links">{archiveLinks}</nav></details>}
       </> : kind === 'post' && article ? <>
         <ReadingProgress />
-        <a className="crumb" href={route('/blog/')}>{t('Blog','博客')} /</a>
-        <div className="reader">
+        <a className="crumb" href={route('/blog/')}>← {t('All articles','全部文章')}</a>
+        <div className="reader story">
           <div className="reader-header">
-            {titleBlock(t('Engineering notes','技术博客'))}
+            <h1>{title}</h1>
             <div className="readmeta">
               <span>{post?.byline.name}</span>
-              {post?.publishedAt && <time dateTime={post.publishedAt}>{post.publishedAt}</time>}
+              {post?.publishedAt && <time dateTime={post.publishedAt}>{post.publishedAt.replaceAll('-','.')}</time>}
               {post?.updatedAt && <time dateTime={post.updatedAt}>{t('Updated','更新')} {post.updatedAt}</time>}
               <span>{article.minutes} {t('min read','分钟阅读')}</span>
               {view?.review && <span>{t('Private review','私有审阅')}</span>}
@@ -161,21 +129,25 @@ export default function SitePageView({ locale, title, description, summary, path
             </nav>}
             {(postRelations.length > 0 || relatedProjects.length > 0) && <section className="section"><h2>{t('Related work','相关内容')}</h2>{cards([...postRelations,...relatedProjects])}</section>}
           </div>
-          {article.headings.length > 0 && <aside className="toc desktop-toc"><h2>{t('On this page','本文目录')}</h2><ol>
+          <aside className="story-aside"><Art name="watch"/>{article.headings.length > 0 && <div className="toc desktop-toc"><h2>{t('On this page','本文目录')}</h2><ol>
             {article.headings.map(row=><li key={row.id} data-level={row.level}><a href={'#'+row.id}
-              onClick={event=>focusAnchor(event,row.id,true)}>{row.title}</a></li>)}</ol></aside>}
+              onClick={event=>focusAnchor(event,row.id,true)}>{row.title}</a></li>)}</ol></div>}</aside>
         </div>
       </> : facts && article ? <>
-        <a className="crumb" href={route('/projects/')}>{t('Projects','项目')} /</a>
+        <section className="scene project-intro">
+          <div className="intro">
+            <a className="crumb" href={route('/projects/')}>← {t('All projects','全部项目')}</a>
+            <h1><ProjectIcon id={id}/><span className={title.length>16?"stroke long-name":"stroke"}>{title}</span></h1>
+            {article.leadHtml && <div className="lead" dangerouslySetInnerHTML={{__html:article.leadHtml}}/>}
+            <div className="actions">
+              {facts.links.docs && <a className="ink-link" href={facts.links.docs}>{t('Read docs','阅读文档')} ↗</a>}
+              <a className="ink-link" href={facts.links.repository}>GitHub ↗</a>
+            </div>
+          </div>
+          <Art name="drawing"/>
+        </section>
         <div className="reader project-detail">
           <div className="reader-content">
-            {titleBlock(t('Project overview','项目概览'))}
-            <div className="actions"><a className="primary" href={facts.links.repository}>{t('Source on GitHub','GitHub 源码')} ↗</a>
-              {facts.links.docs && <a className="secondary" href={facts.links.docs}>{t('Documentation','项目文档')} ↗</a>}
-              <a className="mobile-project-facts" href="#project-facts" onClick={event=>focusAnchor(event,'project-facts',true)}>
-                {t('Project facts','项目资料')} ↓
-              </a>
-            </div>
             <ArticleBody document={article} zh={zh} />
             <ProjectRelations relations={view?.relations ?? []} projects={projects} zh={zh} />
           </div>
@@ -185,7 +157,7 @@ export default function SitePageView({ locale, title, description, summary, path
             {projectSources.length > 0 && <ul>{projectSources.map(url=><li key={url}><a href={url}>{sourceLabel(url,zh)} ↗</a></li>)}</ul>}</aside>
         </div>
       </> : kind === 'about' ? <>
-        {founder && view?.portfolio ? <AboutPortfolio founder={founder} portfolio={view.portfolio} projects={projects} lang={lang} organization={source} /> : founder ? <>
+        {founder && view?.portfolio ? <AboutPortfolio title={title} founder={founder} portfolio={view.portfolio} projects={projects} lang={lang} organization={source} /> : founder ? <>
           <section className="founder-panel" id="founder">
             <div>{titleBlock(t('Independent engineering lab','独立技术实验室'))}
               <p>{founder.summary[lang]}</p></div>
@@ -197,12 +169,13 @@ export default function SitePageView({ locale, title, description, summary, path
             </div>
           </section>
           {projects.some(item=>founder.projects?.includes(item.id??'')) && <section className="section">
-            <h2>{t('Selected work','代表作品')}</h2>{cards(projects.filter(item=>founder.projects?.includes(item.id??'')),'editorial-rows')}
+            <h2>{t('Selected work','代表作品')}</h2>{cards(projects.filter(item=>founder.projects?.includes(item.id??'')))}
           </section>}
         </> : titleBlock(t('Independent engineering lab','独立技术实验室'))}
       </> : kind === 'ecosystem' && view ? <>
         {titleBlock(t('Technology landscape','技术方向'))}
         <EcosystemAtlas categories={view.taxonomies.categories} projects={projects} relations={view.relations ?? []} zh={zh} />
+        <section className="section"><h2>{t('Interactive examples','交互示例')}</h2><RequestDemo zh={zh}/><WorkflowDemo zh={zh} projects={projects}/></section>
       </> : kind === 'docs' ? <>
         {titleBlock(t('Project documentation','独立项目文档'))}
         <ul className="docs-list">{view?.documents?.filter(item=>item.links.docs).map(item=><li key={item.id}><a href={item.links.docs}>{item.name} ↗</a></li>)}</ul>
@@ -212,6 +185,7 @@ export default function SitePageView({ locale, title, description, summary, path
       </>}
     </main>
     <footer className="site-footer"><span>{name}</span><nav aria-label={t('Footer','页脚')}>
+      <a href={route('/ecosystem/')}>{t('Ecosystem','技术生态')}</a><a href={route('/rss.xml')}>RSS</a>
       <a href={route('/docs/')}>{t('Docs','文档')}</a><a href={source}>GitHub</a>
       <a href="https://github.com/devcodex-labs/devcodex">DevCodex</a>
       <a href="https://devcodex-labs.github.io/vextjs/">VextJS</a>

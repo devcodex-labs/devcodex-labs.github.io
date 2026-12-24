@@ -1,8 +1,10 @@
+import { Art } from './Studio.js'
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import type { CatalogItem, Founder, Portfolio } from '../../types/site.js'
 
 type Props = {
+  title: string
   founder: Founder
   portfolio: Portfolio
   projects: CatalogItem[]
@@ -22,7 +24,7 @@ function PortfolioSection({ id, title, description, children }: {
   </section>
 }
 
-export default function AboutPortfolio({ founder, portfolio, projects, lang, organization }: Props) {
+export default function AboutPortfolio({ title, founder, portfolio, projects, lang, organization }: Props) {
   const root = useRef<HTMLElement>(null)
   useEffect(() => {
     // Hydration can replace the initial fragment target after the browser has positioned it.
@@ -37,7 +39,7 @@ export default function AboutPortfolio({ founder, portfolio, projects, lang, org
   const projectById = new Map(projects.map(project => [project.id, project]))
   const caseById = new Map(portfolio.cases.map(source => [source.id, source]))
   const labels = {
-    experience: t('Career', '职业历程'),
+    experience: t('Experience', '开发经历'),
     expertise: t('Capabilities', '技术能力'),
     cases: t('Commercial case studies', '商业工程案例'),
     work: t('Independent work', '独立研发作品'),
@@ -59,60 +61,36 @@ export default function AboutPortfolio({ founder, portfolio, projects, lang, org
   }
 
   return <article className="portfolio" aria-labelledby="portfolio-name" ref={root}>
-    <header className="portfolio-intro" id="founder" tabIndex={-1}>
-      <div className="portfolio-identity">
-        {founder.avatar && <img className="portfolio-portrait" src={founder.avatar} width="76" height="76" alt="" />}
-        <div>
-          <p className="eyebrow">{t('Founder of DevCodex Labs', 'DevCodex Labs 创始人')}</p>
-          <h1 id="portfolio-name">{founder.name}</h1>
-        </div>
+    <header className="scene about" id="founder" tabIndex={-1}>
+      <div className="intro">
+        <h1 id="portfolio-name"><span className="stroke">{title}</span></h1>
+        <p>{t('I’m '+founder.name+', the independent developer behind DevCodex Labs.','我是 '+founder.name+'，DevCodex Labs 的独立开发者。')}</p>
+        <p>{t('I started writing software in ','从 ')}{Math.min(...portfolio.experience.map(x=>x.start))}{t('. I now build frameworks, database tools and AI coding tools in Node.js.',' 年开始做软件开发。现在，我主要用 Node.js 写框架、数据库工具和 AI 编程工具。')}</p>
+        <div className="actions"><a className="ink-link" href={github}>GitHub ↗</a><a className="ink-link" href={prefix+'/projects/'}>{t('View projects','查看项目')} →</a></div>
       </div>
-      <div className="portfolio-intro-grid">
-        <div className="portfolio-intro-copy">
-          <p className="portfolio-position">{portfolio.headline[lang]}</p>
-          <p className="portfolio-bio">{portfolio.profile[lang]}</p>
-          <div className="portfolio-actions">
-            <a className="primary" href="#work">{t('View technical work', '查看技术作品')}</a>
-            <a className="secondary" href={github}>GitHub ↗</a>
-            <a className="portfolio-inline-link" href={prefix + '/blog/'}>{t('Read engineering notes', '阅读工程笔记')} →</a>
-          </div>
-        </div>
-        <dl className="portfolio-highlights">
-          {portfolio.highlights.map(({ value, label }) => <div key={label.en}>
-            <dt>{label[lang]}</dt><dd>{value[lang]}</dd>
-          </div>)}
-          <div>
-            <dt>{t('Projects in the catalog', '实验室项目目录')}</dt>
-            <dd><a href={prefix + '/projects/'} aria-label={t(`Browse the project catalog (${projects.length} projects)`, `查看项目目录（${projects.length} 项）`)}>{projects.length}</a></dd>
-          </div>
-        </dl>
-      </div>
+      <Art name="window"/>
     </header>
-
-    <nav className="portfolio-nav" aria-label={t('On this page', '本页目录')}>
-      {Object.entries(labels).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}
-    </nav>
-
-    <PortfolioSection id="experience" title={labels.experience}
-      description={t('Year-level dates, from website development to AI applications and engineering infrastructure.', '以年份呈现，从网站研发到 AI 应用与工程基础设施。')}>
+    <PortfolioSection id="experience" title={labels.experience}>
       <ol className="portfolio-timeline">
         {portfolio.experience.map(row => <li key={row.id} data-entry>
           <p className="portfolio-date">
             <time dateTime={String(row.start)}>{row.start}</time>{row.end === null
-              ? t(' onward', ' 年起')
+              ? t(' – present', ' 至今')
               : <>–<time dateTime={String(row.end)}>{row.end}</time></>}
           </p>
           <div className="portfolio-entry">
             <h3>{row.role[lang]}</h3>
-            <p className="portfolio-context">{row.context[lang]}</p>
-            <p>{row.responsibility[lang]}</p>
+
+            <details><summary>{row.context[lang]}</summary><p>{row.responsibility[lang]}</p>
             <p>{row.decision[lang]}</p>
-            <p className="portfolio-impact">{row.impact[lang]}</p>
+            <p className="portfolio-impact">{row.impact[lang]}</p></details>
           </div>
         </li>)}
       </ol>
     </PortfolioSection>
 
+    <nav className="portfolio-nav" aria-label={t('On this page','本页目录')}>{Object.entries(labels).map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</nav>
+    <details className="profile-details"><summary>{t("Background and highlights","个人简介与经历摘要")}</summary><p>{portfolio.profile[lang]}</p><ul>{portfolio.highlights.map(row=><li key={row.label.en}>{row.label[lang]} · {row.value[lang]}</li>)}</ul></details>
     <PortfolioSection id="expertise" title={labels.expertise}>
       <ul className="portfolio-capabilities">
         {portfolio.expertise.map(row => <li key={row.id} data-entry>

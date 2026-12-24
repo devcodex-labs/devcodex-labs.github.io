@@ -3,6 +3,7 @@ import '../styles/index.css'
 import '../styles/site.css'
 import '../styles/home-showcase.css'
 import '../styles/about-portfolio.css'
+import '../styles/studio.css'
 
 export default function RootLayout({ children }: { children?: ReactNode }) {
   return <div className="site-shell">{children}</div>

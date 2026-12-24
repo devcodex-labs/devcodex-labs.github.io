@@ -1,4 +1,20 @@
-让 HTTP API 与服务端 React 页面共用路由模型的 TypeScript 框架。
+用同一套路由模型开发 HTTP API 和服务端 React 页面。
+
+## 快速开始
+
+创建项目并启动开发服务。
+
+```sh
+npx vextjs@2.2.2 create my-app
+cd my-app
+npm run dev
+```
+
+## 设计思路
+
+页面和 API 可以复用同一个服务。路由拿到数据后，再决定返回 HTML 还是 JSON。
+
+[让 HTML 与 JSON 共享同一套路由模型 ↗](/zh/blog/one-route/)
 
 ## 用途与设计边界
 
@@ -6,21 +22,7 @@
 
 ## 上手与兼容性
 
-若要在已有项目中添加 VextJS，可安装正式包。
-
-```sh
-npm install vextjs@2.1.0
-```
-
-在 Node.js `^20.19.0 || >=22.12.0` 环境下运行以下命令，可以创建使用全栈 React 和 Native 适配器的 TypeScript 新项目。
-
-```sh
-npx vextjs@2.1.0 create my-app
-cd my-app
-npm run dev
-```
-
-打开 `http://localhost:3000/` 检查脚手架首页。运行时路由、水合以及静态部署应分别在实际使用环境验证。 [v2.1.0 发布版 README](https://github.com/devcodex-labs/vextjs/blob/28ec24dfed6ac02da8824e15964a36baddf2acb0/README.md) · [后续源码固定版 README](https://github.com/devcodex-labs/vextjs/blob/6a20c5ffee65078bc5c496d827a8fe0320481a74/README.md)
+在 Node.js 24.22.2 下验证。打开 `http://localhost:3000/` 查看首页。已有项目可执行 `npm install vextjs@2.2.2`。
 
 ## 公开贡献记录
 

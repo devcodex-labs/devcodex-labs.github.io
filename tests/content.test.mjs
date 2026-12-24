@@ -225,7 +225,7 @@ test('an unapproved portfolio fails the public compiler and is confined to priva
   for (const route of ['/about/','/zh/about/']) {
     assert.deepEqual(service.page(route).view.portfolio,portfolio)
     assert.deepEqual(service.page(route).view.founder,founder)
-    assert.equal(service.page(route).title,founder.name)
+    assert.equal(service.page(route).title,route.startsWith('/zh/') ? '关于我' : 'About me')
     assert.equal(service.page(route).description,portfolio.headline[route.startsWith('/zh/') ? 'zh-CN' : 'en'])
   }
   for (const route of ['/','/zh/','/projects/fixture/','/blog/']) {
@@ -386,4 +386,60 @@ test('GitHub sync only requests approved public repositories and paginates relea
     [] : { ...info,updated_at:'not-a-date' }) }),/metadata timestamp/)
   await assert.rejects(fetchPublicMetadata([project],{ request:async path=>Response.json(path.includes('/releases') ?
     [{ draft:false,prerelease:false,tag_name:'v1',html_url:url+'/releases/tag/v2',published_at:info.updated_at }] : info) }),/Release URL/)
+})
+
+test('studio selections stay stable and preserve the rest of the project catalog',async()=>{
+  const { selected, preferred, opening } = await import('../src/frontend/features/studio.ts')
+  const entries = ['extra',...opening.slice().reverse()].map(id=>({ id,maturity:'released' }))
+  assert.deepEqual(preferred(entries).map(item=>item.id),[...opening,'extra'])
+  assert.deepEqual(selected(entries).map(item=>item.id),['vextjs','codex-bridge','monsqlize'])
+  entries.find(item=>item.id==='vextjs').maturity='preview'
+  assert.deepEqual(selected(entries).map(item=>item.id),['codex-bridge','monsqlize'])
+})
+
+test('article topic shortcuts are language independent and allow multiple topics',async()=>{
+  const { articleTopics }=await import('../src/services/content.ts')
+  assert.deepEqual(articleTopics(['vextjs','monsqlize','vextjs']),['node','database'])
+  assert.deepEqual(articleTopics(['codex-bridge']),['ai'])
+  assert.deepEqual(articleTopics([]),[])
+})
+
+test('daily posts change latest links and discovery without changing the hero or projects',async t=>{
+  const {content,post,build}=await fixture(t)
+  await post('older',{featured:true})
+  const before=await build()
+  await post('daily',{publishedAt:'2026-01-11',title:'新文章'})
+  const one=await build()
+  assert.equal(one.pages.find(p=>p.path==='/zh/blog/daily/').alternate,undefined)
+  await post('daily',{lang:'en',publishedAt:'2026-01-11',title:'Daily',translationOf:{id:'daily',lang:'zh-CN'}})
+  await post('older',{updatedAt:'2026-01-12',featured:true})
+  const after=await build()
+  assert.deepEqual(before.pages.filter(p=>p.kind==='home'),after.pages.filter(p=>p.kind==='home'))
+  assert.deepEqual(before.projects,after.projects)
+  const files=discovery(after,true)
+  for(const [lang,prefix] of [['zh-CN','zh/'],['en','']]){
+    assert.equal(searchContent(after.search[lang].filter(x=>x.kind==='post'))[0].id,'daily')
+    assert.match(files.get(prefix+'rss.xml'),/blog\/daily\//)
+    assert.ok(files.get('sitemap.xml').includes('/'+prefix+'blog/daily/'))
+  }
+  await post('another',{publishedAt:'2026-01-11'})
+  assert.deepEqual(searchContent((await build()).search['zh-CN']).slice(0,2).map(x=>x.id),['another','daily'])
+  for(const id of ['daily','another']) await rm(join(content,'posts',id),{recursive:true})
+  await post('older',{featured:true})
+  assert.deepEqual((await build()).pages,before.pages)
+})
+
+test('studio inventory excludes unrelated files and fails closed on missing or invalid artwork',async t=>{
+  const {studioFiles}=await import('../scripts/studio-assets.mjs')
+  const {cp}=await import('node:fs/promises')
+  const root=await mkdtemp(join(tmpdir(),'studio-'))
+  t.after(()=>rm(root,{recursive:true,force:true}))
+  const dir=join(root,'assets/studio')
+  await cp(new URL('../assets/studio/',import.meta.url),dir,{recursive:true})
+  await writeFile(join(dir,'unlisted.webp'),'not published')
+  assert.equal((await studioFiles(root)).has('assets/studio/unlisted.webp'),false)
+  await writeFile(join(dir,'desk.webp'),'broken')
+  await assert.rejects(studioFiles(root),/desk.webp/)
+  await rm(join(dir,'desk.webp'))
+  await assert.rejects(studioFiles(root),/ENOENT/)
 })
