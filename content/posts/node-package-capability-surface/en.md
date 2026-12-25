@@ -21,29 +21,49 @@ The published Commflow 0.0.2 release is a concrete case. npm associates it with 
 
 Node's `exports` map identifies the public package entry point and subpaths. It can route different loading conditions to different files. Reading the source shows how the library is organized. npm delivers only the packaged files, and Node resolves an import against the public export map. If declaration files and runtime files come from different builds, type checking may pass while execution fails on a missing export. A file included in the package can also be private to its implementation. Depending on its filesystem path makes compatibility difficult for the maintainer to see and preserve.
 
-**Figure 1 · From a named capability to an executable path.** Conceptual flow. A consumer checks the installable version, public entry point, exported symbol, and minimal behavior.
+**Figure 1 · Three levels of evidence.** Conceptual diagram. A design describes intent, a manifest exposes metadata, and a published interface still needs an executable consumer check.
 
 ~~~mermaid
 flowchart TD
-  accTitle: From capability description to consumer behavior
-  accDescr: Resolve the installed public entry point, then verify the symbol and run a minimal supported example.
-  A["Capability in documentation"] --> B["Identify version and package"]
-  B --> C{"Public entry resolves?"}
-  C -->|"No"| D["Record as planned or unavailable"]
-  C -->|"Yes"| E["Verify symbol export"]
-  E --> F["Run minimal consumer example"]
+  accTitle: Planned, described, and executable capabilities
+  accDescr: A roadmap states intent and the installed manifest describes channels. Proving an RPC client is available requires importing a public interface and executing a consumer example.
+  A["Roadmap: planned RPC"] --> B["Manifest: channel data"]
+  B --> C{"RPC import works?"}
+  C -->|"No"| D["Description only"]
+  C -->|"Yes"| E["Run behavior check"]
 ~~~
 
-This small consumer uses the published Commflow 0.0.2 package and makes no network request. A CI check can also assert that the root is missing a proposed runtime export. The deliberate negative subpath import below pins what is outside that release. When an RPC client ships, change the expected boundary together with the first runnable public example.
+Copy this example into a shell with Node.js 24.22.2. It installs the published `commflow@0.0.2` in a new directory. The probe only reads that installation. Its positive checks establish the version and channel list. Its two negative checks cover a missing root symbol and a subpath rejected by the exports map.
 
-~~~javascript
+~~~bash
+cd "$(mktemp -d)"
+npm init -y >/dev/null
+npm install --ignore-scripts --no-audit --no-fund commflow@0.0.2
+node --input-type=module <<'JS'
 import assert from 'node:assert/strict';
-import createManifest, { COMMFLOW_CHANNELS } from 'commflow';
+import manifest, * as commflow from 'commflow';
+import pkg from 'commflow/package.json' with { type: 'json' };
 
-assert.deepEqual(createManifest().channels, COMMFLOW_CHANNELS);
-await assert.rejects(import('commflow/rpc'), {
-  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'
-});
+assert.equal(pkg.version, '0.0.2');
+assert.equal('createCommflowRpcClient' in commflow, false);
+const channels = ['request', 'sse', 'rpc', 'socket'];
+assert.deepEqual(manifest().channels, channels);
+
+const code = await import('commflow/rpc').then(
+  () => 'imported',
+  error => error.code
+);
+assert.equal(code, 'ERR_PACKAGE_PATH_NOT_EXPORTED');
+console.log(pkg.version, channels.join(','));
+console.log(code);
+JS
+~~~
+
+The follow-up produced the following output, excluding install logs. The missing root symbol is checked by an assertion.
+
+~~~text
+0.0.2 request,sse,rpc,socket
+ERR_PACKAGE_PATH_NOT_EXPORTED
 ~~~
 
 Run source-level tests for fast feedback on behavior. Then run a package consumer test in an empty folder that installs the actual archive, imports its public interface under a supported Node version, and checks an observable result. For TypeScript support, compile positive and expected-failure cases with a genuine consumer configuration. When more than one module system is promised, test the promised modes individually. A recent Node version being able to require one ESM file does not broaden a published compatibility contract. Commflow's public packed-consumer script demonstrates an offline install in a temporary consumer directory followed by checks of default and named exports and package metadata. A test for a planned-but-unavailable export checks a different property from an archive digest used to identify a release.
@@ -56,7 +76,16 @@ On December 25, 2026, a separate consumer directory checked the npm 0.0.2 packag
 
 ### Make the failure point to the next check
 
-In a clean consumer, report the installed version and the resolved entry. If the module cannot be found, start with the install, lockfile, and working directory. A subpath outside the export map sends you to the public entry map and the installed version. Finding a similarly named source file seldom changes that contract. If the module loads but lacks the function, check whether declarations and runtime files came from the same build. If the function is callable but produces a surprising result, reduce it to the smallest behavior probe. This order helps a documentation maintainer and an automated consumer give the next step based on the actual failure.
+Have the consumer report its installed version and loading conditions, then investigate the first failure. The observed subpath error is printed above. A missing module commonly produces `ERR_MODULE_NOT_FOUND`.
+
+| First failure | Where to look |
+| --- | --- |
+| Module missing | Check the module named in the error, install location, missing dependency, or absent packaged export target. |
+| Root loads but lacks the function | Compare runtime exports with declarations. Type checking may only establish that declarations exist. |
+| Subpath not exported | Check the installed `exports` map and loading conditions. A similarly named source file does not change the public entry. |
+| Import and call work, result differs | Assert a minimal versioned behavior to isolate the implementation or documentation mismatch. |
+
+A tool host can tie its verified capability list to the installed version and actual load conditions, then repeat a probe when they change. Failure of an optional import can lead to a smaller available feature set or a clear version requirement. A mandatory interface can fail explicitly at startup. A generic “module missing” message hides which fixing action is needed.
 
 Keep a counterexample around an upgrade or downgrade. An example might run in a future package while a consumer still pins the previous one. Assert a real result with the new version and check that the old-version error points to the version or entry rather than failing later in application logic. For conditional exports, also exercise an unsupported loading condition and verify that supported consumers resolve the intended file. A positive assertion for a promised symbol and a focused negative case for a tempting roadmap path are often more actionable than a snapshot of every export.
 

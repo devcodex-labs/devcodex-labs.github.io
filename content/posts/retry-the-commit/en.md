@@ -19,21 +19,18 @@ There are three possible units of retry: the transaction body, the commit comman
 
 ## Pick the unit based on where the failure occurred
 
-In the monSQLize 4.0.1 source from December 19, 2026, the transaction manager handles retryable transient transaction failures and the commit implementation separately recognizes `UnknownTransactionCommitResult`. The MongoDB driver uses labels to communicate those semantics. An outer exception can wrap the original error, so the implementation walks its `cause` chain. The unknown-commit label takes precedence over a transient signal when the manager decides whether it can replay the business callback. For applications that use the MongoDB driver directly, responsibilities differ between its Convenient Transaction API and the lower-level Core API. Check the retry budget and error propagation contract for the API in use.
+In the monSQLize 4.0.1 source from December 19, 2026, the transaction manager handles retryable transient transaction failures and the commit implementation separately recognizes `UnknownTransactionCommitResult`. The MongoDB driver uses labels to communicate those semantics. An outer exception can wrap the original error, so the implementation walks its `cause` chain. The unknown-commit label takes precedence over a transient signal when the manager decides whether it can replay the business callback. A commit error classified as transient without the unknown-commit label can still lead to a body retry. Exhausting that budget reports the failure. For applications that use the MongoDB driver directly, responsibilities differ between its Convenient Transaction API and the lower-level Core API. Check the retry budget and error propagation contract for the API in use.
 
-**Figure 1 · Where execution continues.** A conceptual flow. A commit retry concerns the same transaction. Exhausting that retry budget moves the caller to reconciliation.
+**Figure 1 · The body and commit have separate retry decisions.** Conceptual flow. The diagram shows the continuations. Retry only with budget left. Return a confirmed outcome and exit on a definitive rejection or error.
 
 ~~~mermaid
 flowchart TD
-  accTitle: Transaction-body and commit retry paths
-  accDescr: A transient transaction error can start a new attempt. An unknown commit retries commit only, then moves to lookup by operation ID if unresolved.
-  A{"Body outcome?"} -->|"Transient"| C["New attempt"]
-  C --> A
-  A -->|"Done"| B{"Commit outcome?"}
-  B -->|"Known success"| D["Return"]
-  B -->|"Unknown"| E["Retry commit"]
-  E --> B
-  E -->|"Exhausted"| F["Look up operation"]
+  accTitle: Exit conditions for transaction retries
+  accDescr: Retry the body only for a retryable error with budget left. Return on confirmed commit. Retry an unknown commit, then look up the operation when its budget runs out. Exit on a definitive error.
+  A["Run body"] -->|"Done"| B["Commit"]
+  A -->|"Transient"| A
+  B -->|"Unknown"| C["Retry commit"]
+  C -->|"Unresolved"| D["Look up ID"]
 ~~~
 
 A transient error while reading contended stock can justify running the callback again. The second attempt must read the inventory and decide how much is available in its own transaction. A number calculated under the first attempt has no authority in the second. If the callback also sends email, charges an external account, or publishes to a broker, those effects survive outside MongoDB. An alternative is to persist the operation record and an event to be sent in the same database transaction, then have a separate dispatcher deliver the event. Consumers still need a stable event key to tolerate repeat delivery. An outbox adds dispatch state, backlog handling, and retention. A small synchronous service can start with operation IDs and durable results, adding a dispatcher when it has external effects to deliver.
@@ -61,6 +58,17 @@ flowchart TD
 ## Assert different counts for different failures
 
 Public 4.0.1 tests use session doubles to make three discriminating assertions. A wrapped transient error invokes the callback twice. A wrapped unknown commit result invokes the callback once and commit twice. When commit keeps returning an unknown outcome, the marked cache entry is invalidated and the transaction does not record a successful rollback. The pinned tests document these cases. On December 25, 2026, I also ran controlled session doubles against the released 4.0.1 package on Node.js 24.22.2. They reproduced the two callback/commit cases and the unresolved outcome after three commit attempts, with no abort and the marked cache entry removed. Production behavior under replica-set failover, the selected write concern, and visibility under the application's read settings calls for a separate integration exercise.
+
+Reduce the inventory case to one SKU. Operation `R-17` asks for three units from an initial stock of ten. The decrement and operation record share a transaction. The following outcomes are application acceptance criteria. The counts and cache behavior above came from session doubles. The stock figures below are teaching inputs.
+
+| Interruption | Expected reservation outcome |
+| --- | --- |
+| First body read fails transiently. Another request leaves two units. | The second callback reads two and refuses `R-17`. No decrement for this operation. |
+| The first commit response is lost after the write succeeds. | One decrement leaves seven. Report pending until lookup of `R-17` can return the original result. |
+| The request is invalid, or stock is definitively insufficient. | End the attempt and report the rejection. A validation error consumes no retry budget. |
+| The caller submits `R-17` again and asks for four units. | Reject the input mismatch. Stock stays at seven. |
+
+A business refusal can abort the callback or be returned as an explicit rejection result. In the latter case, the wrapper can commit successfully even though the service made no reservation. Keep the transaction outcome separate from the application outcome in metrics and responses. Give a definitive refusal immediately, while an unresolved commit transfers responsibility to reconciliation.
 
 For the teaching service, place a transient failure before the transaction body writes, then change the fixture's stock and check that the new attempt reads the new value. In a second test, discard the response after a successful commit and issue both a status lookup and a repeat under the original operation ID. Assert one operation record and one change in reserved inventory. If there is a notification, add a failure point between delivery and recording dispatch progress, then verify what the consumer does with a duplicate. A green return value says little about these differences. Count business callbacks, commit calls, and persisted effects independently.
 

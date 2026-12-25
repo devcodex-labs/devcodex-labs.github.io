@@ -21,20 +21,14 @@ The public monSQLize 4.0.1 project uses MongoDB as its production runtime. This 
 
 Order one has `A/done` and `B/open`. Order two has two `A/open` lines and one `B/open`. In MongoDB, separate dotted predicates for `lines.sku = A` and `lines.state = open` match order one: the database can find the two facts in different elements. `$elemMatch` binds the two predicates to a single element. The outer query can use that to select eligible orders. An `arrayFilters` expression still has to say which elements to change inside each selected order. Either half of the operation can encode the wrong predicate independently.
 
-**Figure 1 · The two fields stay the same, but the binding changes.** Conceptual diagram. Order one distributes the conditions between lines. In order two, each of the first two lines meets both conditions.
+**Table 1 · Both complete line arrays.** Cells list `sku/state` in index order. These are fixture inputs and the results read back locally after the update.
 
-~~~mermaid
-flowchart TD
-  accTitle: A counterexample for same-element matching
-  accDescr: Order one matches separate predicates and fails the same-element predicate. Order two has two matching A lines.
-  A["Order 1"] --> B["A done + B open"]
-  B --> C["Separate: hit"]
-  C --> D["Same line: skip"]
-  D ~~~ E["Order 2"]
-  E --> F["A open twice"]
-  F --> G["Same line: hit"]
-  G --> H["Change two lines"]
-~~~
+| ID | Before | Read back on both stores |
+| --- | --- | --- |
+| 1 | `A/done`, `B/open` | `A/done`, `B/open` |
+| 2 | `A/open`, `A/open`, `B/open` | `A/held`, `A/held`, `B/open` |
+
+The separate dotted predicates select `[1, 2]` in MongoDB. Binding the predicates to one element leaves only `[2]` for MongoDB `$elemMatch` and PostgreSQL `@>`. MongoDB reports one modified document. Reading the array back identifies the two changed lines. Assert selection and the final array independently to catch an update that qualifies the correct order but rewrites the wrong lines.
 
 In MongoDB 8.0, the following update targets a known order ID. `$[line]` applies to every element that matches the array filter. The reported modification count counts documents. Read the resulting array to determine how many lines changed.
 
@@ -65,13 +59,19 @@ RETURNING doc;
 
 An ordinal path passed directly to `jsonb_set` makes sense when the requirement is positional, such as changing the first display slot. For order lines with business identities, an index found by a client may refer to a different line by the time it writes. Recompute from the row being updated, or verify the prior view with a version condition. Another trap is the `create_if_missing` argument: earlier path steps still have to exist. Applying `{lines,0,state}` to an empty document leaves it empty. Decide explicitly what happens to missing paths, empty arrays, SQL NULL, JSON null, and scalar values. The example's eligibility predicate filters documents without the desired element. A general-purpose transformation still needs a shape policy.
 
+### Decide what to do with each input shape
+
+A follow-up check ran `doc @> '{"lines":[{"sku":"A","state":"open"}]}'` on five shapes in the same PGlite 0.6.4 environment. `{}`, `{"lines":[]}`, `{"lines":null}`, and `{"lines":7}` returned `false`. SQL `NULL` returned SQL `NULL`. Those outcomes all filter out a row in a `WHERE` clause, but they describe different inputs. SQL `NULL` is an additional expression fixture. The example's table can still declare `doc NOT NULL`.
+
+A migration can skip a valid array with no matching lines, flag a field with the wrong type, and create missing paths only where product rules permit. `jsonb_array_elements` expects an array. Code that generalizes the example to transform every document should enforce that type at the transformation and explicitly handle an empty array. `jsonb_agg` over zero rows yields SQL `NULL`, so it will not construct an empty array by itself. The MongoDB example likewise qualifies eligible documents before updating them. Both are bounded writes against a known shape. A backfill for malformed records needs a separate shape policy.
+
 ## Index the predicate and test the write independently
 
 PostgreSQL GIN can support containment queries. The default `jsonb_ops` class supports a broader operator set, while `jsonb_path_ops` supports containment and specified JSONPath operators. Choose based on the actual predicates. If the common query targets `doc -> 'lines'`, consider an index on that expression. MongoDB multikey indexes index array elements. Under the right conditions, `$elemMatch` lets the planner combine applicable bounds. Indexes help find candidates. The update still evaluates its element predicate, and the JSONB aggregation still needs its order clause. Query plans, index maintenance cost, and write amplification deserve measurements on the actual workload.
 
-On December 25, 2026, the same fixture ran on PGlite 0.6.4 with a PostgreSQL 19.0 engine and on a local MongoDB 8.0.16 server. The separate MongoDB predicates selected both orders, the bound predicate selected only order two, and the update modified one document. Both databases produced `held, held, open` on the second order, and PostgreSQL left the missing-parent fixture unchanged. These are semantic checks of small fixtures. They did not cover concurrent writes, index selection, or latency. During a migration, capture full before-and-after arrays on both stores and add fixtures for the supported shapes and failure cases.
+On December 25, 2026, the same fixture ran on PGlite 0.6.4 with its embedded PostgreSQL 19.0 engine and on a local MongoDB 8.0.16 server. The PostgreSQL side ran in-process without a standalone PostgreSQL server. The separate MongoDB predicates selected both orders, the bound predicate selected only order two, and the update modified one document. Both databases produced `held, held, open` on the second order, and PostgreSQL left the missing-parent fixture unchanged. These are semantic checks of small fixtures. They did not cover concurrent writes, index selection, or latency. During a migration, capture full before-and-after arrays on both stores and add fixtures for the supported shapes and failure cases.
 
-**Figure 2 · Both stores make two decisions.** Conceptual diagram. Document eligibility narrows the candidates; the transform still has to express the element predicate.
+**Figure 1 · Both stores make two decisions.** Conceptual diagram. Document eligibility narrows the candidates. The transform still has to express the element predicate.
 
 ~~~mermaid
 flowchart TD

@@ -37,21 +37,33 @@ flowchart TD
 
 This also explains the reverse observation: a downstream root ratio of zero can still record a span whose upstream parent was sampled. A fixture supplied a fixed valid trace ID and two remote parent contexts differing in the sampled flag. Root ratios of both zero and one recorded and sampled the child with the sampled parent, and neither recorded the unsampled parent's child. Removing the parent made the two root decisions differ. The December 25, 2026 check invoked the sampler directly under Node.js 24.22.2 using `@opentelemetry/sdk-trace-base@2.12.2`. It tests that decision matrix. It does not exercise instrumentation, a network hop, batched export, the Collector, or storage.
 
+| Incoming parent context | Root ratio 0 | Root ratio 1 |
+| --- | --- | --- |
+| No valid parent | Drop | Record and sample |
+| Sampled remote parent | Record and sample | Record and sample |
+| Unsampled remote parent | Drop | Drop |
+
+The follow-up manually started two `reserve` spans with the same SDK. Only the remote parent's sampled flag differed. Both children kept the remote trace ID. The sampled child reached an in-memory exporter with its own span ID and the expected parent span ID. The unsampled child still had context that can be propagated, even though `isRecording()` was false and the exporter never saw it. Finding an ID in propagated context is insufficient evidence of a stored span.
+
+There is a third SDK decision: record without sampling. A separate fixture forced `RECORD`, verified that `isRecording()` was true and the sampled flag was unset, then observed zero entries in the in-memory exporter attached to `SimpleSpanProcessor`. That deliberately configured behavior differs from the defaults in the parent matrix. Even when a span is recorded and sampled, an in-memory flush can only establish receipt by a local exporter. It does not exercise the production Collector or backend.
+
 ## An error-based policy needs spans that survive long enough
 
 Head sampling happens at span start with the available context and attributes. It reduces what the process generates and sends. An error or long latency that becomes known only at the end cannot change a span that was discarded early. Tail sampling delays the decision until the Collector has received enough spans to evaluate evidence such as errors, duration, or selected attributes. Those spans have to reach the Collector in the first place. The spans of one trace also need to reach the decision-making instance. Account for the decision window, out-of-order arrivals, capacity, restarts, and late spans. A tail policy intended to keep errors can still miss one when the error-bearing span arrives after the decision.
 
-**Figure 2 · What a Collector can see.** Conceptual diagram. Later policy can only evaluate spans recorded and exported by their source.
+**Figure 2 · The path from a recorded span to the backend.** Conceptual flow. The SDK decision and export path can be examined before looking at the Collector's retention policy.
 
 ~~~mermaid
 flowchart TD
-  accTitle: Visibility across head and tail sampling
-  accDescr: The SDK decides whether to record and export. Retained spans reach the Collector, which groups traces and applies policy.
-  A["SDK starts span"] --> B{"Retained at head?"}
-  B -->|"No"| C["Span absent downstream"]
-  B -->|"Yes"| D["Export to Collector"]
-  D --> E["Group spans by trace"]
-  E --> F["Select by error or latency policy"]
+  accTitle: SDK sampling, export, and Collector selection
+  accDescr: Check whether the span was recorded and sampled, then verify export and receipt. Received spans can be grouped by trace and evaluated by tail policy.
+  A["Span ends"] --> B{"Recorded and sampled?"}
+  B -->|"No"| C["Check sampling"]
+  B -->|"Yes"| D["Check export"]
+  D -->|"Received"| E["Group by trace"]
+  D -->|"Missing"| F["Check pipeline"]
+  E --> G["Collector tail policy"]
+  C ~~~ D
 ~~~
 
 Investigate a missing segment with counterexamples. Send a request with a sampled remote parent and inspect the inbound and downstream trace IDs and parent-span links. Send the same request with an unsampled parent, asserting that work still happens and telemetry follows policy. If every service starts a new trace, isolate the propagation failure. If spans exist locally and fail to arrive at the Collector, investigate the exporter, queue, and receiver. Use request metrics with suitable coverage for error rates and latency budgets. They have their own collection policy. If error investigation needs end-of-request facts, test tail sampling end to end under a data rate and retention policy you can afford.

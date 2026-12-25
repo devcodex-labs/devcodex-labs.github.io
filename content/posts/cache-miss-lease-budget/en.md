@@ -44,9 +44,24 @@ The owner reads the cache again to account for a value filled since its initial 
 
 A caller without a lease first waits for a cached value, then tries once more to acquire a lease. If it still cannot, the default fallback invokes the loader and returns its result without writing the cache. `onLeaseTimeout: "throw"` fails instead. Direct loading helps when cache coordination is slow, but a cohort of callers whose waits expire together may hit the origin at once. If origin capacity is scarce, failing or degrading within a fixed budget can control the queue. Track expired waits, direct loads, origin traffic, and request latency independently. A useful-looking aggregate hit ratio can hide a short flood of fallback reads.
 
+### Follow one catalog key through the wait budget
+
+Take `catalog:summer:zh` and a teaching timeline. Instance A misses and acquires a 100 ms lease at 0 ms. Instance B arrives at 10 ms and gives polling a 40 ms budget. If A fills at 30 ms, B can return the value on its next check, with one origin load across both calls. If A will only fill at 70 ms, B can run out of polling time at about 50 ms while A's lease is still valid. A second acquisition can fail. The default lets B load directly without filling the cache. `throw` lets B exit and gives the application a chance to serve a previous value. The timeline omits cache I/O and scheduling. `waitForOwnerMs` budgets polling. It cannot cancel backend I/O already in flight or bound a fallback load.
+
+| Workload | Policy to consider | Cost |
+| --- | --- | --- |
+| Catalog allows brief staleness | Serve old data and coalesce refresh | Bound staleness and handle refresh errors |
+| Fresh reads, origin has headroom | Limited wait and capped fallback | Reserve origin capacity for fallback |
+| Origin near saturation | Fail or degrade within budget | More visible failures or missing data |
+| Older writes must never win | Atomic version check at the destination | Write condition and conflict handling |
+
+Renewal establishes ownership at the moment it occurs. This implementation's `cache.set` consumes no monotonic fencing token, so the storage operation cannot order writers by lease generation. The final row requires a separate write contract when correctness depends on that ordering. An ordinary catalog read-through can use the lease to reduce repeated computation.
+
 ## Change ownership deliberately in the test
 
 On December 25, 2026, a Node.js 24.22.2 fixture drove the released cache-hub 2.2.5 `readThroughWithLease` with deterministic cache and lease doubles. A successful renewal permitted one fill. When renewal returned false, the caller still got the catalog value, there were zero cache writes, and cleanup invoked release once. When neither acquisition succeeded, the default returned the result of a direct load without a cache write, while the explicit throw policy rejected. The fixture establishes branch behavior and write counts with synthetic inputs. It does not measure Redis RTT, several processes contending for the same origin, or failover. The repository's read-through and Redis lease tests offer further cases for an integration test.
+
+A follow-up fixture paused the first loader while a second call with the same key entered the same Node.js module. Both got `catalog`, with one acquisition, one load, and one fill. A lease double that threw confirmed two more outcomes: a cache hit never called it, while its acquisition failure on a miss reached the caller. The local coalescing check offers no multi-process exclusion guarantee.
 
 **Figure 2 · The result and the fill follow separate decisions.** Conceptual flow. A successful load can serve its caller even if it no longer qualifies to populate the shared cache.
 

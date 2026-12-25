@@ -61,19 +61,33 @@ Let the policy owner manage caches. If the host retains compiled schemas elsewhe
 
 On December 25, 2026, a fixture using the released 3.0.5 asserted true, false, and true for the example above. Replacing only A's rule made it reject the old `A-12` code while B still accepted 12. Calling compile after disposal produced a disposed-runtime error. The repository's isolation tests also give two instances distinct meanings for one name while the global registry holds a third, Boolean meaning. For a host-level test, reverse startup order, prime both caches, and pause an asynchronous operation holding the prior instance as you switch. Then verify that new requests use the new policy and the retired instance is eventually unreferenced. The local fixture checks instance behavior. Production reload memory and execution security of third-party plugins were outside its scope.
 
+A follow-up interleaving fixture used the same released package. Request A1 captured the old instance and paused on a promise before validation. The host changed the reference used for new work, then released A1. A moved from `A-digits` to `NEW-digits`, while application B still required a number. The reference swap is teaching host code. The library owns each instance's validation.
+
+| Request and input | Local observation |
+| --- | --- |
+| Old A request, holding generation one, gets `A-12` | Accepted |
+| New A request uses generation two with `A-12`, then `NEW-12` | Rejected, then accepted |
+| B disables coercion and gets string `"12"`, then number `12` | Rejected, then accepted |
+| Old request creates an error with `zh-CN` and then checks the default | Override is `zh-CN`. Default stays `en-US`. |
+
+One counterexample hands the schema object compiled by A's first generation to the second runtime. That object still carries the old pattern, so `A-12` passed. If the host caches compilation outside the runtime, include the policy generation in the cache identity or hold the compiled object together with its owning instance. A rule name and the current runtime reference cannot establish which definition an older request used.
+
 ### Decide when a running operation can change policy
 
 An import job that needs one consistent rule set can acquire a policy generation at startup and keep it for the whole batch. If the first attempt passed under one rule and a replay fails solely because policy changed mid-flight, the outcome is difficult to explain. Where the old rule must be withdrawn immediately, pause pending work and explicitly decide what to revalidate. Where older work can complete, record its policy generation with the result. The business rule selects the rollover behavior. The runtime supplies an object that can own a generation.
 
-**Figure 2 · Handing traffic from one policy generation to the next.** Conceptual flow. Existing work holds its original instance until it completes.
+**Figure 2 · A policy rollover has two lifetimes.** Conceptual diagram. New work follows the switched reference. Old work keeps its captured one until it drains.
 
 ~~~mermaid
 flowchart TD
-  accTitle: Rolling over validation runtime policy
-  accDescr: A new instance passes checks and takes new work. The previous instance is disposed only after existing operations drain.
-  A["Old instance serves existing work"] --> D["Existing work drains"]
-  B["New instance passes fixtures"] --> C["New work uses new instance"]
-  D --> E["Dispose old instance"]
+  accTitle: Runtime references during validation policy rollover
+  accDescr: Check the new instance before switching the default reference. New requests use the new instance. Existing operations keep the old one, which is disposed only after they drain.
+  A["New checks pass"] --> B["Switch reference"]
+  B --> C["New work: new policy"]
+  B --> D["Old work: old policy"]
+  D --> E["Old work drains"]
+  E --> F["Dispose old runtime"]
+  C ~~~ E
 ~~~
 
 In reports and batch releases, record both the policy identity and the actual validation outcome. Identity alone proves nothing about an input. A common weak fixture first coerces its values and then checks that both runtimes return success. Coercion can hide the very policy difference the test is meant to surface. Use crossed valid and invalid inputs, explicitly assert the parsed type where applicable, and verify that errors come from the intended rule and message provider. Follow a request using the default locale with one that supplies an override, then check the default again. This probes both policy and request-local behavior without replicating an entire host process.

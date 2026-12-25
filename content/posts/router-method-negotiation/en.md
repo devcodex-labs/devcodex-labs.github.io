@@ -21,18 +21,19 @@ Use route-core 0.0.8 to examine a narrow question: how do a candidate handler, a
 
 This release checks the bucket for the requested method first. Within a method it prioritizes static paths, pattern segments, plain parameters, then wildcards. `ANY` is a fallback when a concrete method has no match. The sample's GET matches its static route ahead of `/reports/:id`. The POST bucket has no static registration, so the parameter route handles it. If `latest` is a reserved identifier in the product, express that reservation in the route table or domain constraints. Conversely, an adapter that globally selects a path before inspecting its method can produce a different POST response from the same declarations. Treat that as an explicit compatibility decision during migration.
 
-**Figure 1 · Lookup precedes the HTTP response.** Conceptual flow. Only after a handler miss does the adapter need the set of methods that match the path.
+**Figure 1 · The host turns matcher results into HTTP decisions.** Teaching diagram. Each step only runs if the previous one has not sent a response. The measurements below cover the resulting responses.
 
 ~~~mermaid
 flowchart TD
-  accTitle: From method and path to an HTTP response
-  accDescr: First find a handler by method, with ANY as a fallback. If none matches, query the path for available methods and choose 405 or 404.
-  A["Method and path"] --> B{"Route?"}
-  B -->|"Yes"| C["Dispatch"]
-  B -->|"No"| D{"Path?"}
-  D -->|"Yes"| E["405 + Allow"]
-  D -->|"No"| F["404"]
-  C ~~~ E
+  accTitle: Method negotiation in the teaching host
+  accDescr: Reject an unimplemented method with 501. Try a concrete method and then ANY. On a miss try automatic HEAD, then query path methods for 404, automatic OPTIONS, or 405.
+  A["Method support"] -->|"Implemented"| B["Concrete, then ANY"]
+  A -->|"No"| X["501"]
+  B -->|"Miss"| C["Try auto HEAD"]
+  C -->|"Still a miss"| D["Look up path methods"]
+  D -->|"None"| E["404"]
+  D -->|"Available"| F["Auto OPTIONS or 405"]
+  X ~~~ C
 ~~~
 
 The teaching snippet uses the public 0.0.8 API and leaves out the HTTP host. `allowed` provides the methods matching the path. For a supported method disallowed on an existing target, RFC 9110 requires `Allow` on a 405 response. Host-provided automatic methods and resource policy can also affect what belongs in that header. Methods unimplemented by the server as a whole have a separate 501 meaning. A route miss describes the outcome of this lookup.
@@ -64,7 +65,24 @@ An API can also define which resources are visible outside a given authorization
 
 At the adapter boundary, resolve a pathname once with the chosen platform parser and pass it to `find` and, on a miss, `allowed`. For diagnostics, record the route template and HTTP method. Raw paths and query values tend to create high-cardinality labels. A template groups comparable requests, and recording the actual and allowed methods makes a migration-related spike in 405 responses easier to interpret.
 
-On December 25, 2026, a Node.js 24.22.2 fixture ran this route table against the published route-core 0.0.8 package. GET selected index 1, POST selected index 2, DELETE found no handler, the path query returned GET and POST, and the unrelated path returned `null`. These checks exercised the matcher. An HTTP server was outside the fixture, so HEAD, OPTIONS, response headers, and middleware order are cases to test in the chosen framework. The public routing tests cover more registration and query combinations. During migration, use the same method matrix against the old and new adapters before changing handler logic. Decide which observed differences are compatible at the HTTP boundary.
+### Connect lookup to a loopback HTTP response
+
+The first check used the three registrations above with Node.js 24.22.2 and route-core 0.0.8. The follow-up added `ANY /status` and exercised a teaching Node HTTP host listening on loopback. It first checks which methods the server implements. In `find`, the library tries the concrete method before ANY. On a miss, HEAD can use the GET handler and send only headers. For remaining requests, no path methods means 404. On a known path, the host handles OPTIONS with 204 when no handler matched, while other disallowed methods get 405. In this fixture, the 204 and 405 share an `Allow` set that includes the host's automatic HEAD and OPTIONS.
+
+Rows that list only a method use `/reports/latest`.
+
+| Loopback request | Observed response |
+| --- | --- |
+| `GET` | 200 · static handler 1 |
+| `POST` | 200 · parameter handler 2 |
+| `HEAD` | 200 · handler 1 · zero body bytes |
+| `OPTIONS` | 204 · `Allow: GET, HEAD, OPTIONS, POST` |
+| `DELETE` | 405 · same `Allow` set |
+| `GET /missing` | 404 |
+| `PUT /status` | 200 · ANY handler 3 |
+| `TRACE` | 501 · unimplemented by this host |
+
+In this fixture, concrete or ANY matches take precedence over automatic handling. If a service wants its generic OPTIONS or HEAD handler to win before ANY, encode and test that order with overlapping registrations. The results establish the behavior of this host plus the matcher. Middleware order, framework defaults, and CORS preflight still need checks against the adapter that will ship.
 
 - [route-core 0.0.8 routing and precedence documentation](https://github.com/devcodex-labs/route-core/blob/7430650677a661ffc64bfd4e6f9cb97f62bfe2bc/README.md)
 - [Public router tests](https://github.com/devcodex-labs/route-core/blob/7430650677a661ffc64bfd4e6f9cb97f62bfe2bc/test/router.test.mjs)

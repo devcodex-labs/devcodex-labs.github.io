@@ -45,7 +45,26 @@ This interface lets the application direct errors to the right people or policie
 
 In a synthetic expenses workflow, assume the application owns a currency directory and a rule for the smallest currency unit. Validate field types and supported currency codes deterministically before reconciling totals and line items. Representing amounts as integer minor units is one option. The application's model still has to define rounding when parsing the source amount. For missing fields, link the reviewer to the relevant field or page when the origin is available, and flag unknown positions for review. A convincing object whose total balances can still contain two offsetting recognition errors. A total check alone cannot replace field-level validation.
 
-An import key can combine the stable document ID, its revision, and the extraction policy version. Define when a human correction creates a new business revision. A replacement supplier document should keep its predecessor's outcome inspectable. A new model or prompt can run alongside the old one on a known corpus before becoming the default. If part of a batch fails, resubmit only the eligible files and join results by the application's stable ID. The input index supplied by the runtime is local to the call and can change when retrying a subset. Serial processing inside each call also leaves global concurrency up to the application. Use a queue or concurrency budget when several users submit batches.
+Extraction candidates and ledger entries need distinct identities. A candidate key can combine document ID, document revision, and extraction policy version so different models can be compared. The ledger should enforce a unique business identity such as the expense claim or purchase order. A model upgrade or replacement upload does not authorize another booking. For an already imported record, use an explicit correction linked to the earlier entry. Before import, bind human approval to the document and candidate revision so it cannot silently transfer to new inputs. A replacement supplier document should keep its predecessor's outcome inspectable. A new model or prompt can run alongside the old one on a known corpus before becoming the default. If part of a batch fails, resubmit only the eligible files and join results by the application's stable ID. The input index supplied by the runtime is local to the call and can change when retrying a subset. Serial processing inside each call also leaves global concurrency up to the application. Use a queue or concurrency budget when several users submit batches.
+
+**Figure 2 · Application states for one document.** Teaching state diagram. A parsed object can need review or become eligible. It reaches imported only after storage confirms the write.
+
+~~~mermaid
+stateDiagram-v2
+  accTitle: Application states of an extracted document
+  accDescr: Validation may send the parsed object to review. A validated original or approved correction is ready to import. Only confirmation from storage marks it imported.
+  state "Parsed" as Parsed
+  state "Review" as Review
+  state "Ready" as Ready
+  state "Imported" as Stored
+  [*] --> Parsed
+  Parsed --> Review: Rule fails
+  Parsed --> Ready: Passes
+  Review --> Ready: Edit passes
+  Ready --> Stored: Write confirmed
+~~~
+
+When an import times out, query its outcome under the business identity. If it remains uncertain, leave it ready with the last known error and reconcile. Retrying under a fresh extraction-version key would sidestep the identity meant to prevent duplicate booking. A batch dashboard should represent a mix of imported, needs review, and technical failures. One rejected item should not require replaying confirmed imports.
 
 ### Measure the fields that create review work
 
@@ -57,7 +76,16 @@ Make review state explicit. A readable object rejected by business rules can be 
 
 The pinned repository tests deliberately ask for a field and return an object that lacks it. The runtime still reports successful object parsing. Another test puts a network error in the middle of a batch and checks that the third item completes and retains its identity. On December 25, 2026, all 44 tests from that source revision passed under Node.js 24.22.2. They cover controlled doubles and local HTTP paths. There was no live Mistral recognition run. Estimating recognition accuracy requires a fixed public or authorized corpus and field-level rates for omissions, errors, and manual repairs.
 
-A useful negative case might have a plausible supplier name and total but no currency, or a line whose minus sign was lost. Verify the runtime result, the business rejection reason, and what remains in the store. Then simulate a human correction and repeat submission to check that the business result is recorded only once. Risk, review capacity, and traceability decide whether to reject strictly, hold for review, or import a safe subset. Start by giving the first wrongly accepted document a test that explains why it should fail.
+The follow-up used the pinned source's internal adapter test entry point and four synthetic responses. It sent no document. Each outcome gives the observed parse result, then the teaching validator’s decision. The validator accepts CNY, requires integer minor units, and reconciles line amounts. A total of 12,500 means 125 yuan. D2 returned `STRUCTURED_OUTPUT_INVALID_JSON`.
+
+| Input | Observed outcome |
+| --- | --- |
+| D1, total 12,500 with lines 11,000 and 1,500 | Parsed. Eligible to import. |
+| D2, truncated JSON | Invalid JSON. No object to validate. |
+| D3, currency and two lines but no total | Parsed. Review missing total. |
+| D4, total 12,500 with lines 11,000 and −1,500 | Parsed. Review the sum of 9,500. |
+
+D1 satisfies the teaching rules. Two incorrect lines can still cancel each other out, so independently compare sampled fields with the source document. For D3 and D4, record the failing field and candidate identity. After a human correction, repeat the submission under the same booking identity and assert a single ledger result. That persistence test belongs in the integrating application. The four-response fixture exercised extraction and rule checking.
 
 - [Extraction Runtime 1.0.2 API and scope](https://github.com/devcodex-labs/extraction-runtime/blob/7a182483282fcf2df36cd0f78b778fdcd9e1e58f/README.md)
 - [Item processing and parsing implementation](https://github.com/devcodex-labs/extraction-runtime/blob/7a182483282fcf2df36cd0f78b778fdcd9e1e58f/src/structured/runtime.ts)
