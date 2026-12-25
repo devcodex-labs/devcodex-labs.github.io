@@ -1,132 +1,211 @@
-main .scene.about{min-height:39.5cqw}
-main .scene.about .intro{width:41%}
-main .scene.about .intro p{font-size:clamp(17px,1.64cqw,21px);line-height:1.77;margin:1.4em 0}
-main .scene.about .intro p+p{margin-top:-.65em}
-main .scene.about .art{width:60%;right:-2%}
-main .scene.about .actions{gap:2em}
-.subnav{border-block:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.35em;padding:1.18em 0;font-size:clamp(15px,1.48cqw,19px)}
-.subnav a,.rlinks a,.see,.rband a{color:var(--text);text-decoration:none}
-.subnav a:hover,.rband a:hover{color:var(--accent2)}
-.subnav a:first-child:before{content:"";display:inline-block;width:.42em;height:.42em;background:var(--red);border-radius:50%;margin:0 .55em .13em 0}
-.rband{display:grid;grid-template-columns:24.4% minmax(0,1fr);border-bottom:1px solid var(--rule);padding:clamp(32px,3.4cqw,48px) 0;scroll-margin:12px}
-.rband:last-child{border:none}
-.rl{padding-right:2.6cqw}
-.rband h2{font-size:clamp(24px,2.34cqw,31px);letter-spacing:-.035em;text-wrap:balance}
-.rr{max-width:100%;min-width:0}
-.rband h3{font-size:clamp(19px,1.87cqw,25px);letter-spacing:-.018em;line-height:1.4}
-.rband p{font-size:clamp(16px,1.55cqw,20px);line-height:1.85;text-wrap:pretty}
-.rband p+p{margin-top:.9em}
-:lang(en) .rband p{line-height:1.65}
-.rl .see{border-bottom:1px solid var(--muted);display:inline-block;margin-top:1.1em;line-height:1.7;font-size:clamp(15px,1.36cqw,18px)}
-.rband img{display:block;mix-blend-mode:multiply;filter:contrast(1.11);height:auto;max-width:100%}
-[data-theme=dark] .rband img{mix-blend-mode:screen;filter:contrast(1.15) invert(1) hue-rotate(180deg)}
-.rl .toolsketch{width:91%;margin:34px 0 0 -3%}
-.featuretitle{display:flex;align-items:center;gap:15px}
-.featuretitle img{width:40px}
-.featuretitle h3{font-size:clamp(24px,2.34cqw,31px);letter-spacing:-.03em}
-.chron{list-style:none;padding:0;margin:26px 0 16px;position:relative}
-.chron li{position:relative;display:grid;grid-template-columns:9.3cqw 1fr;gap:12px;padding:0 0 20px 24px}
-.chron li:last-child{padding-bottom:0}
-.chron li:not(:last-child):before{position:absolute;content:"";width:1px;top:15px;bottom:-15px;left:4px;background:var(--line)}
-.chron li:after{content:"";position:absolute;left:0;top:12px;background:var(--bg);width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--red);border-radius:100%}
-.chron li:last-child:after{background:var(--red)}
-.rband .period{font-size:clamp(15px,1.45cqw,19px);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);line-height:1.87}
-.chron .period{color:var(--accent2);font-weight:600}
-.rband p.caption{color:var(--muted);font-size:clamp(15px,1.36cqw,17px);line-height:1.7}
-.caption a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-.rlinks{display:flex;flex-wrap:wrap;gap:8px 25px;margin-top:14px;align-items:center}
-.rlinks a{display:inline-block;font-size:clamp(15px,1.33cqw,17px);font-weight:500;border-bottom:1px solid var(--line);line-height:1.68;white-space:nowrap}
-.ritem,.careerline{display:grid;grid-template-columns:5.2cqw minmax(0,1fr);border-top:1px solid var(--line);margin-top:26px;padding-top:26px}
-.ritem p,.casegrid p,.careerline p{margin-top:7px}
-.rico img,.rico svg{width:34px;height:32px;object-fit:contain;display:block;margin-top:2px}
-.careerline{grid-template-columns:15cqw 1fr;margin-top:17px;padding-top:17px}
-.careerline:first-child{border:none;margin:0;padding:0}
-.careerline h3,.casegrid h3{font-size:clamp(18px,1.72cqw,23px)}
-.careerline p,.casegrid p{font-size:clamp(16px,1.45cqw,19px);line-height:1.76}
-.casegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.casegrid article{padding-inline:2cqw;border-left:1px solid var(--line)}
-.casegrid article:first-child{padding-left:0;border:none}
-.casegrid article:last-child{padding-right:0}
-.casegrid h3{text-wrap:balance}
-.ruleline b{color:var(--text);font-weight:650}
-.ruleline{padding-left:1.25em;position:relative}
-.ruleline:before{content:'';width:.57em;height:2px;background:var(--red);position:absolute;left:0;top:.88em}
-.explore{display:grid;grid-template-columns:1fr 28%;align-items:center;gap:3cqw}
-.rcontact{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
-.rcontact .rlinks{margin:0;flex-shrink:0}
-main:has(.founder-journey)+footer.journal{margin-top:0!important}
-@media(max-width:1040px){
- .rband{grid-template-columns:25% 1fr}
- .rband h2{font-size:22px}
- .casegrid{display:block}
- .casegrid article,.casegrid article:first-child{border:0;padding:0}
- .casegrid article+article{margin-top:20px}
- .chron li{grid-template-columns:91px 1fr}
- .ritem{grid-template-columns:52px 1fr}
- .careerline{grid-template-columns:138px 1fr}
- .subnav{justify-content:start;gap:.7em 1.4em}
+/* About page only, including the shared masthead on this route. */
+:where(.folio) .chron { list-style:none; padding:0; margin:26px 0 16px; position:relative }
+:where(.folio) .chron li { position:relative; display:grid; grid-template-columns:9.3cqw 1fr; gap:12px; padding:0 0 20px 24px }
+:where(.folio) .chron li:last-child { padding-bottom:0 }
+:where(.folio) .chron li:not(:last-child):before { position:absolute; content:""; width:1px; top:15px; bottom:-15px; left:4px; background:var(--line) }
+:where(.folio) .chron li:after { content:""; position:absolute; left:0; top:12px; background:var(--bg); width:9px; height:9px; box-sizing:border-box; border:1.5px solid var(--red); border-radius:100% }
+:where(.folio) .chron li:last-child:after { background:var(--red) }
+:where(.folio) .chron .period { color:var(--accent2); font-weight:600 }
+:where(.folio) .caption a { text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:4px }
+:where(.folio) .rlinks { display:flex; flex-wrap:wrap; gap:8px 25px; margin-top:14px; align-items:center }
+:where(.folio) .rlinks a { display:inline-block; font-size:clamp(15px,1.33cqw,17px); font-weight:500; border-bottom:1px solid var(--line); line-height:1.68; white-space:nowrap }
+:where(.folio) .careerline { display:grid; grid-template-columns:5.2cqw minmax(0,1fr); border-top:1px solid var(--line); margin-top:26px; padding-top:26px }
+:where(.folio) .casegrid p, :where(.folio) .careerline p { margin-top:7px }
+:where(.folio) .careerline { grid-template-columns:15cqw 1fr; margin-top:17px; padding-top:17px }
+:where(.folio) .careerline:first-child { border:none; margin:0; padding:0 }
+:where(.folio) .careerline h3, :where(.folio) .casegrid h3 { font-size:clamp(18px,1.72cqw,23px) }
+:where(.folio) .careerline p, :where(.folio) .casegrid p { font-size:clamp(16px,1.45cqw,19px); line-height:1.76 }
+:where(.folio) .casegrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+:where(.folio) .casegrid article { padding-inline:2cqw; border-left:1px solid var(--line) }
+:where(.folio) .casegrid article:first-child { padding-left:0; border:none }
+:where(.folio) .casegrid article:last-child { padding-right:0 }
+:where(.folio) .casegrid h3 { text-wrap:balance }
+:where(.folio) .ruleline b { color:var(--text); font-weight:650 }
+:where(.folio) .ruleline { padding-left:1.25em; position:relative }
+:where(.folio) .ruleline:before { content:''; width:.57em; height:2px; background:var(--red); position:absolute; left:0; top:.88em }
+@media(max-width:1040px) {
+:where(.folio) .casegrid { display:block }
+:where(.folio) .casegrid article, :where(.folio) .casegrid article:first-child { border:0; padding:0 }
+:where(.folio) .casegrid article+article { margin-top:20px }
 }
-@media(max-width:850px){
- .rband{grid-template-columns:1fr;gap:25px}
- .rl{display:flex;align-items:baseline;justify-content:space-between;padding:0;gap:10px}
- .rl .see{margin:0;flex-shrink:0}
- .rl .toolsketch{display:none}
- .rband h2{font-size:25px}
- main .scene.about .art{width:55%;right:-3%}
- main .scene.about .intro{width:49%}
+@media(max-width:767px) {
+:where(.folio) .rlinks { gap:9px 19px }
+:where(.folio) .rlinks a { font-size:14px; line-height:1.8 }
+:where(.folio) .chron { margin:16px 0 }
+:where(.folio) .chron li:after { top:10px }
+:where(.folio) .careerline { gap:2px }
 }
-@media(max-width:767px){
- main .scene.about .intro{width:100%;padding:30px 0 .3em}
- main .scene.about .intro p{margin:1.1em 0}
- main .scene.about .intro p+p{margin-top:-.35em}
- main .scene.about .art{width:min(95%,420px);margin:9px auto 19px}
- .rband{gap:18px;padding:27px 0}
- .subnav{display:none}
- .journey{border-top:1px solid var(--rule)}
- .rband h2{font-size:24px}
- .rband h3{font-size:19px}
- .featuretitle img,.rico img,.rico svg{width:27px;height:24px;margin:0}
- .featuretitle,.ritem{gap:10px}
- .ritem{grid-template-columns:27px minmax(0,1fr);margin-top:21px;padding-top:21px}
- .ritem>div:last-child{display:contents}
- .ritem p,.ritem .rlinks{grid-column:1/-1;margin:0}
- .rlinks{gap:9px 19px}
- .rlinks a{font-size:14px;line-height:1.8}
- .rband p{line-height:1.76}
- .chron{margin:16px 0}
- .chron li{grid-template-columns:1fr;gap:3px;padding:0 0 14px 20px}
- .chron li:after{top:10px}
- .careerline{grid-template-columns:1fr;gap:2px}
- .careerline p{margin-top:4px}
- .rcontact{display:grid;gap:13px}
- .explore{display:block}
- .explore img{width:54%;max-width:230px;margin:14px auto 0}
- .rband h2{text-wrap:initial}
- .rl{flex-wrap:wrap}
+:where(.folio) .tool-name { white-space:nowrap }
+:where(.folio) .chron li p { line-height:1.78 }
+:root:has(main.folio) { --bg:#fcf9f4; --sheet:#f6f2ea; --shade:#ded8cf; --warm:#f8ddcf; --line:#d7d1c7; --rule:#a9a59f; --text:#20201e; --body:#41403e; --muted:#67635e; --accent2:#ad401e; --red:#df4b23 }
+:root:has(main.folio)[data-theme=dark] { --bg:#1d1c1a; --sheet:#24221f; --warm:#502e22; --shade:#403c37; --red:#ff8058; --accent2:#ff906a; --rule:#77746e; --line:#474540; --body:#e5ded6; --text:#fff9ed; --muted:#c1bbb2 }
+:where(html:has(main.folio)) body { background:var(--bg); color:var(--text); font-family:var(--font-ui) }
+:where(html:has(main.folio)) .site-shell { width:min(87%,1216px) }
+:where(html:has(main.folio)) .site-header { height:clamp(70px,6.7cqw,82px) }
+:where(html:has(main.folio)) .site-header .brand { font-size:clamp(21px,2.08cqw,27px); gap:8px }
+:where(html:has(main.folio)) .site-header .site-nav, :where(html:has(main.folio)) .header-controls { font-size:17px }
+:where(html:has(main.folio)) .site-header .site-nav { gap:3.15cqw }
+.folio a { text-decoration:none; transition:color .18s }
+.folio a:hover, .folio a:hover h3, :where(.folio) summary:hover { color:var(--accent2) }
+.folio h1, .folio h2, .folio h3, .folio p, .folio figure { margin:0 }
+.folio h2 { font-size:clamp(28px,3.08cqw,40px); line-height:1.35; text-wrap:balance; letter-spacing:-.045em }
+.folio h3 { font-size:clamp(20px,2cqw,25px); letter-spacing:-.035em; line-height:1.45 }
+.folio p { line-height:1.88; font-size:clamp(16px,1.5cqw,18.5px); color:var(--body); text-wrap:pretty }
+:lang(en) .folio p { line-height:1.63 }
+.folio img { display:block; max-width:100%; mix-blend-mode:multiply }
+[data-theme=dark] .folio img { mix-blend-mode:screen; filter:invert(1) hue-rotate(180deg) contrast(1.15) }
+:where(.folio) .cover { display:flex; align-items:center; position:relative; min-height:43cqw; padding:5cqw 0 4.7cqw }
+:where(.folio) .bio { position:relative; width:43%; z-index:1 }
+:where(.folio) .byline, :where(.folio) .tag, :where(.folio) .figtitle, :where(.folio) .meta { display:flex; align-items:center; gap:13px; letter-spacing:.055em; font-size:15px; color:var(--accent2); line-height:1.55; font-weight:600 }
+:where(.folio) .byline b { display:block; width:33px; height:2px; background:var(--red) }
+:where(.folio) .cover h1 { font-size:clamp(68px,8.25cqw,108px); font-weight:700; line-height:1.07; letter-spacing:-.078em; margin:1.15cqw 0 1.5cqw -0.055em }
+:where(.folio) .cover h1::after { content:"."; color:var(--red) }
+:where(.folio) .cover h2 { font-weight:600; font-size:clamp(19px,2cqw,26px); letter-spacing:-.035em }
+:where(.folio) .cover p { font-size:clamp(17px,1.63cqw,20px); max-width:24em; margin:1.45cqw 0 0; line-height:1.83 }
+:where(.folio) .windowart { position:absolute; right:-3.3%; width:60.8% }
+:where(.folio) .windowart img { width:100% }
+:where(.folio) .cta, :where(.folio) .titlepair { display:flex; gap:2em; align-items:baseline; flex-wrap:wrap }
+:where(.folio) .cta { margin-top:2.25cqw }
+.folio a.ink { display:inline-block; line-height:1.8; border-bottom:1.5px solid; font-weight:600; font-size:clamp(15px,1.52cqw,18px) }
+:where(.folio) .years { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--rule); padding:2.3cqw 0 2.5cqw }
+:where(.folio) .years a { display:grid; gap:5px; padding-left:3.15cqw; position:relative }
+:where(.folio) .years a+a { border-left:1px solid var(--line) }
+:where(.folio) .years a:first-child { padding-left:0 }
+:where(.folio) .years b { font-size:clamp(26px,2.95cqw,38px); letter-spacing:-.055em; line-height:1.15; display:flex; align-items:center; gap:11px; font-weight:600 }
+:where(.folio) .years b:before { content:''; width:7px; height:7px; border-radius:50%; background:var(--red) }
+:where(.folio) .years span { font-size:clamp(15px,1.45cqw,18px); color:var(--body) }
+:where(.folio) .chapter, :where(.folio) .ending { padding:4.4cqw 0 4.7cqw }
+:where(.folio) .chapter { border-bottom:1px solid var(--rule) }
+:where(.folio) .tag { margin-bottom:1.45cqw; letter-spacing:.065em }
+:where(.folio) .tag i, :where(.folio) .meta, :where(.folio) .figtitle, :where(.folio) .history summary span { font:500 14px/1.5 'JetBrains Mono',monospace; letter-spacing:.03em }
+:where(.folio) .tag i { display:flex; align-items:center; gap:13px }
+:where(.folio) .tag i:after { content:''; height:1px; background:var(--red); width:36px }
+:where(.folio) .lead { display:grid; grid-template-columns:1.02fr .98fr; gap:5.3cqw; align-items:center }
+:where(.folio) .lead h2 { margin-bottom:1.7cqw }
+:where(.folio) .lead p+p { margin-top:.87em }
+:where(.folio) .lead figure, :where(.folio) .experiments .print { background:var(--sheet); border:1px solid var(--line) }
+:where(.folio) .lead figure { background-image:radial-gradient(circle,var(--line) .73px,transparent 1px); background-size:15px 15px; padding:2cqw 1cqw 2.4cqw }
+:where(.folio) .figtitle { margin-inline:1.3cqw; justify-content:space-between; color:var(--muted); font-size:12px; letter-spacing:.09em }
+:where(.folio) .lead figure svg { display:block; width:100%; margin:1.6cqw 0 1cqw }
+:where(.folio) .legend { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center }
+:where(.folio) .legend a { font-size:clamp(17px,1.7cqw,22px); letter-spacing:-.04em; font-weight:650 }
+:where(.folio) .legend small { display:block; font-size:clamp(13px,1.16cqw,15px); margin-top:3px; color:var(--muted); font-weight:400; letter-spacing:.01em }
+.folio details { border-block:1px solid var(--line); margin-top:2.65cqw }
+.folio summary { list-style:none; font-size:clamp(16px,1.47cqw,18px); display:flex; align-items:center; gap:1.15em; padding:1.35em 0; font-weight:550 }
+.folio summary::-webkit-details-marker { display:none }
+.folio summary:after { content:'+'; margin-left:auto; color:var(--accent2); font:400 1.55em/1 var(--font-ui) }
+.folio [open]>summary:after { content:'−' }
+:where(.folio) .history summary span { color:var(--muted) }
+:where(.folio) .more { padding-bottom:2em; max-width:930px }
+:where(.folio) .more p+p { margin-top:.7em }
+:where(.folio) .chron .period { min-width:105px }
+.folio .chron li { grid-template-columns:minmax(118px,10cqw) 1fr }
+:where(.folio) .caption { font-size:16px }
+:where(.folio) .titlepair { justify-content:space-between; margin-bottom:2.45cqw }
+:where(.folio) .work { display:grid; grid-template-columns:5% 23% 1fr auto; gap:2.25cqw; padding:2.1cqw 0; align-items:center; border-top:1px solid var(--line) }
+:where(.folio) .work img { max-width:84%; max-height:4cqw; justify-self:center }
+:where(.folio) .work h3 { font-size:clamp(23px,2.45cqw,32px); font-weight:650; letter-spacing:-.045em }
+:where(.folio) .work span { font-size:25px }
+:where(.folio) .work p { max-width:34em }
+:where(.folio) .notes, :where(.folio) .experiments { display:grid; grid-template-columns:1fr 1fr; column-gap:5cqw }
+:where(.folio) .notes details { margin:0; border-bottom:0 }
+:where(.folio) .notes { border-bottom:1px solid var(--line) }
+:where(.folio) .notes summary { padding:1.15em 0 }
+:where(.folio) .experiments { margin-top:2.6cqw; column-gap:4cqw }
+:where(.folio) .experiments article { min-width:0; scroll-margin-top:32px }
+:where(.folio) .experiments svg { width:100%; display:block; margin-bottom:2.1cqw }
+:where(.folio) .experiments h3 { margin:.45em 0 .5em; font-size:clamp(22px,2.2cqw,29px) }
+:where(.folio) .experiments .meta { font-size:13px; letter-spacing:.08em }
+.folio .rlinks a { white-space:normal; overflow-wrap:anywhere }
+:where(.folio) .split { display:grid; grid-template-columns:32% 1fr; gap:3.5cqw }
+:where(.folio) .split img { width:80%; margin:4cqw 0 0 -3% }
+:where(.folio) .split .careerline { grid-template-columns:14cqw 1fr }
+.folio .careerline h3, .folio .casegrid h3 { font-size:clamp(19px,1.85cqw,23px) }
+.folio .careerline p, .folio .casegrid p { font-size:clamp(16px,1.48cqw,18px); margin-top:.4em; line-height:1.75 }
+.folio .period { font-size:clamp(15px,1.4cqw,17px); color:var(--muted); font-variant-numeric:tabular-nums; line-height:1.85 }
+:where(.folio) .ending { display:grid; grid-template-columns:1fr 28%; gap:6%; align-items:center }
+:where(.folio) .ending p { margin-top:1.25em; max-width:37em }
+main.folio:has(.founder-journey)+footer.journal { margin-top:0 }
+@media(max-width:1020px) {
+:where(html:has(main.folio)) .site-shell { width:90% }
+:where(.folio) .cover h1 { font-size:7.9cqw }
+:where(.folio) .cover p { font-size:16px }
+:where(.folio) .cover h2 { font-size:19px }
+:where(.folio) .lead { gap:3cqw }
+:where(.folio) .lead h2 { font-size:26px }
+:where(.folio) .years a { padding-left:1.7cqw; padding-right:1cqw }
+:where(.folio) .years span { font-size:14px }
+:where(.folio) .work { grid-template-columns:6% 26% 1fr auto }
+:where(.folio) .work h3 { font-size:22px }
+:where(.folio) .split { grid-template-columns:26% 1fr }
+:where(.folio) .split .careerline { grid-template-columns:130px 1fr }
 }
-.mpath{display:none}
-.chron li p{line-height:1.78}
-@media(max-width:767px){
- .mpath{display:block;border-top:1px solid var(--rule);font-size:16px}
- .mpath summary{padding:14px 0;display:flex;justify-content:space-between;align-items:center}
- .mpath summary:after{content:"＋";color:var(--accent2)}
- .mpath[open] summary:after{content:"−"}
- .mpath nav{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding-bottom:14px}
- .mpath a{padding:8px 0;color:var(--body);text-decoration:none}
+@media(max-width:767px) {
+:where(html:has(main.folio)) .site-shell { width:89% }
+:where(html:has(main.folio)) .site-header { height:65px }
+:where(html:has(main.folio)) .site-header .brand { font-size:20px }
+:where(html:has(main.folio)) .header-controls { font-size:15px }
+:where(.folio) .cover { display:block; padding:38px 0 16px }
+:where(.folio) .bio { width:100% }
+:where(.folio) .cover h1 { font-size:clamp(55px,16.8cqw,85px); margin:11px 0 14px -.04em }
+:where(.folio) .byline, :where(.folio) .tag { font-size:14px }
+:where(.folio) .cover h2 { font-size:20px }
+:where(.folio) .cover p { margin-top:14px; font-size:17px; max-width:36em }
+:where(.folio) .cta { margin-top:18px; gap:1.5em }
+:where(.folio) .windowart { width:min(100%,510px); position:static; margin:12px auto 1px }
+:where(.folio) .years { grid-template-columns:1fr 1fr; gap:22px 0; padding:23px 0 }
+:where(.folio) .years a { padding-left:4cqw }
+:where(.folio) .years a:nth-child(odd) { border:0; padding-left:0 }
+:where(.folio) .years span { font-size:14px }
+:where(.folio) .chapter, :where(.folio) .ending { padding:36px 0 }
+:where(.folio) .tag { margin-bottom:15px }
+:where(.folio) .tag i { font-size:13px }
+.folio h2:not(.cover h2) { font-size:clamp(23px,6.75cqw,30px); letter-spacing:-.04em }
+:where(.folio) .lead, :where(.folio) .split, :where(.folio) .ending, :where(.folio) .experiments, :where(.folio) .notes { display:block }
+:where(.folio) .lead h2 { margin-bottom:17px }
+:where(.folio) .lead figure { margin-top:23px; padding:17px 8px 20px }
+:where(.folio) .figtitle { font-size:10px }
+:where(.folio) .lead figure svg { margin:16px 0 9px }
+:where(.folio) .legend a { font-size:16px }
+:where(.folio) .legend small { font-size:12px }
+.folio details { margin-top:24px }
+.folio summary { font-size:16px; gap:9px; padding:17px 0 }
+:where(.folio) .history summary span { font-size:12px }
+.folio .chron li { grid-template-columns:1fr; gap:5px }
+:where(.folio) .titlepair { margin-bottom:19px; gap:12px 25px }
+:where(.folio) .work { grid-template-columns:31px 1fr auto; padding:19px 0; gap:9px 12px }
+:where(.folio) .work img { max-height:29px; max-width:100% }
+:where(.folio) .work p { grid-column:1/-1; grid-row:2 }
+:where(.folio) .work h3 { font-size:23px }
+:where(.folio) .work span { font-size:22px }
+:where(.folio) .notes details { margin:0 }
+:where(.folio) .experiments { margin-top:21px }
+:where(.folio) .experiments svg { margin-bottom:18px }
+:where(.folio) .experiments article+article { margin-top:32px }
+:where(.folio) .experiments h3 { font-size:22px }
+:where(.folio) .split img { display:none }
+:where(.folio) .split .careerline { grid-template-columns:1fr }
+:where(.folio) .split>div+div { margin-top:22px }
+:where(.folio) .ending img { max-width:60%; margin:15px auto 0 }
 }
-.journey h3{margin:1.25em 0 .5em}
-.journey .rr>p:last-child{font-weight:600;color:var(--text)}
-.rlead{margin-top:1em}
-.featuretitle img{flex:none}
-.chron{margin-top:1.4em}
-.chron li{grid-template-columns:minmax(110px,10.3cqw) minmax(0,1fr)}
-.chron .period{font-size:clamp(15px,1.35cqw,18px)}
-@media(max-width:767px){
-.chron li{grid-template-columns:minmax(0,1fr)}
-.opensource .featuretitle h3{font-size:clamp(18px,5.1vw,23px);text-wrap:balance}
-.opensource .featuretitle{align-items:baseline}
-.opensource .featuretitle img{width:23px;height:auto;align-self:start;margin-top:3px}
+@media(max-width:370px) {
+:where(.folio) .years span { font-size:13px }
+:where(.folio) .history summary span { display:none }
+:where(.folio) .bio .cta { gap:18px }
+:where(html:has(main.folio)) .site-header .brand { font-size:17px }
+:where(.folio) .byline { font-size:13px }
 }
-.founder-journey .ritem {scroll-margin-top:12px}
-.founder-journey .rlinks a {white-space:normal;overflow-wrap:anywhere}
-.founder-journey .ritem:focus:not(:focus-visible),.rband:focus:not(:focus-visible){outline:none}
+.folio img { filter:contrast(1.12) }
+:where(.folio) .windowart { mask-image:linear-gradient(to right,transparent,#000 6%,#000 92%,transparent),linear-gradient(transparent,#000 8%,#000 92%,transparent); mask-composite:intersect }
+:where(.folio) .cover h1 { letter-spacing:-.062em }
+:where(.folio) .byline { letter-spacing:.045em }
+:lang(zh) .folio .bio p { max-width:25em }
+@media(max-width:767px) {
+:where(.folio) .years span { letter-spacing:-.015em }
+:where(.folio) .cover p { line-height:1.78 }
+:where(.folio) .history summary { flex-wrap:wrap }
+:where(.folio) .years a { align-content:start }
+}
+:where(.folio) .windowart { mix-blend-mode:multiply }
+[data-theme=dark] .folio .windowart { mix-blend-mode:screen }
+:where(.folio) .bio p { text-wrap:balance }

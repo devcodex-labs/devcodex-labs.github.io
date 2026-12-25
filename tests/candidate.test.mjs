@@ -109,14 +109,23 @@ test('both About pages include the founder story, experiments and working local 
     const html = await readFile(join(root,fileFor(prefix+'about/')),'utf8')
     const story = html.match(/<article class="founder-journey"[\s\S]*?<\/main>/)?.[0]
     assert(story)
-    assert.equal((story.match(/<section class="rband /g) ?? []).length, 7)
+    assert.equal((story.match(/<section /g) ?? []).length, 6)
+    for (const section of ['story','work','experiments','career','practice','now','contact','principles']) {
+      assert(story.includes('id="'+section+'"'),section)
+    }
+    const timeline = story.match(/<nav class="years"[\s\S]*?<\/nav>/)?.[0]
+    assert(timeline?.includes('<a href="#experiments"><b>2023</b><span>' +
+      (prefix === '/' ? 'Explored generative AI' : '开始探索 AIGC') + '</span>'))
+    assert.equal((story.match(/<a class="work"/g) ?? []).length,3)
+    assert(story.includes('<details class="history">'))
+    assert(story.includes('Rocky Shi'))
     for (const repo of ['train-your-own-voice','train-your-own-voice-model','fooocus','fooocus_models','jupyter','nodecloud']) {
       assert(story.includes('href="https://huggingface.co/shihuojian/'+repo+'"'))
     }
     for (const word of ['Clouds_CMS','ndcc_routes','NodeStack','VextJS','Fooocus','JupyterLab',
-        prefix === '/' ? 'Training a voice model' : '声音模型训练']) assert(story.includes(word),word)
+        prefix === '/' ? 'separated vocals' : '分离人声']) assert(story.includes(word),word)
     for (const [,href] of story.matchAll(/href="([^"]+)"/g)) {
-      if (href.startsWith('#')) assert(story.includes('id="'+href.slice(1)+'"'),href)
+      if (href.startsWith('#')) assert(html.includes('id="'+href.slice(1)+'"'),href)
       if (href.startsWith('/')) {
         assert.equal(href.startsWith('/zh/'),prefix === '/zh/',href)
         assert((await get(href)).ok,href)

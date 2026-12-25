@@ -10,12 +10,12 @@
   "portfolio": {
     "visibility": "public",
     "headline": {
-      "en": "I build Node.js frameworks and AI developer tools. My goal is to turn proven engineering practices into reusable infrastructure.",
-      "zh-CN": "我写 Node.js 框架，也做 AI 开发工具。我希望把成熟的工程实践转化为可复用的基础设施。"
+      "en": "I created VextJS, a Node.js framework, and Codex Bridge, an AI developer tool. I turn proven engineering practices into reusable infrastructure.",
+      "zh-CN": "我开发了 Node.js 框架 VextJS 和 AI 开发工具 Codex Bridge。我希望把成熟的工程实践转化为可复用的基础设施。"
     },
     "profile": {
-      "en": "I’m Rocky, an open-source developer, software architect and founder of DevCodex Labs.",
-      "zh-CN": "我是 Rocky，开源开发者、软件架构师，也是 DevCodex Labs 的创始人。"
+      "en": "Software architect & open-source developer",
+      "zh-CN": "软件架构师　/　开源开发者"
     },
     "highlights": [
       {
@@ -634,31 +634,19 @@
         {
           "en": "In 2017, I tried building a drag-and-drop site editor, wrote a React admin template and extended ThinkJS 3 with a CMS API. In 2018, I built backend APIs with hapi. A year later, I put the backend logic I kept reusing into hapi-think. That gave me a head start on the next project.",
           "zh-CN": "2017 年，我试过拖拽建站，写过 React 后台模板，也在 ThinkJS 3 上扩展过 CMS 接口。2018 年，我用 hapi 封装后端接口，第二年又把常用的后端逻辑整理成 hapi-think。下一个项目开工时，总算有了一套能接着用的代码。"
-        },
-        {
-          "en": "When I started a software company in 2019, we had a small team. Templates only got us so far. Every client needed changes to the admin panel, APIs and permissions. Even a new form field could leave the frontend developer waiting on an API change and the client waiting on both of us.",
-          "zh-CN": "2019 年创业以后，我才发现，团队人手有限，光有模板还不够。每来一个客户，后台、接口和权限都要再改一遍。比如，给表单加一个字段，前端得等后端改接口，业务同事又得等前端改页面。"
-        },
-        {
-          "en": "What if frontend developers and business users could configure fields, endpoints and access rules themselves? We could spend more time on what made each client’s product different and deliver it faster at a lower cost.",
-          "zh-CN": "如果能让前端和业务同事自己配置字段、接口和访问权限，我们就能少花时间做重复工作，更快、更省钱地交付项目，也有精力把每个客户真正需要的功能做好。"
-        },
-        {
-          "en": "That question led me to build NodeCloud, a low-code backend platform.",
-          "zh-CN": "这就是我做 NodeCloud 低代码后端平台的初衷。"
         }
       ],
       "question": {
-        "en": "Why build a low-code backend?",
-        "zh-CN": "为什么要做一个低代码后端平台？"
+        "en": "Why build my own full-stack framework?",
+        "zh-CN": "为什么自己写一个全栈框架？"
       },
       "feature": {
-        "en": "From NodeCloud to ndsk to VextJS",
-        "zh-CN": "从 NodeCloud 到 ndsk，再到 VextJS"
+        "en": "Then I wanted route changes to go live the moment someone clicked Save. Getting Next.js and hapi to agree on routing and form submissions took work, and performance was a problem. I built ndsk so pages and APIs could share the same routing model. In 2025, I rewrote it as VextJS.",
+        "zh-CN": "后来我想让新路由一保存就生效。那时用 Next.js 和 hapi，路由更新、表单提交和性能都让我费了不少心思。我索性自己写了 ndsk，把页面渲染和接口处理放在一起设计。2025 年重写它时，我给它取了个新名字，VextJS。"
       },
       "lead": {
-        "en": "I started with a small question. How much code should we have to change to add a field? That led to a harder one. Once someone saves a setting in the admin panel, how does a running service pick it up right away?",
-        "zh-CN": "我最初想解决的是，给后台加一个字段，能不能少改几处代码？做着做着，另一个问题冒了出来。后台已经改好了，正在运行的服务怎么才能马上用上新配置？"
+        "en": "When I ran a small software company, even adding a form field meant waiting for changes to the API and the page. I built NodeCloud so frontend developers and business users could configure fields, endpoints and permissions themselves.",
+        "zh-CN": "创业时，客户想给表单加一个字段，往往要等后端改接口、前端改页面，小团队的时间就花在这些来回上。我做 NodeCloud，是想让前端和业务同事自己就能配置字段、接口和权限。"
       },
       "history": [
         {
@@ -793,8 +781,8 @@
         {
           "id": "train-your-own-voice",
           "title": {
-            "en": "Training a voice model with Node.js",
-            "zh-CN": "用 Node.js 串起声音模型训练"
+            "en": "train-your-own-voice",
+            "zh-CN": "train-your-own-voice"
           },
           "body": {
             "en": "In October and November 2023, I used Node.js to coordinate the steps in train-your-own-voice. After an upload, the service separated vocals, extracted pitch and other features, then started training. I also added a check for GPU memory errors and packaged the results for download.",
@@ -804,8 +792,8 @@
         {
           "id": "fooocus",
           "title": {
-            "en": "Running Fooocus on a new machine",
-            "zh-CN": "换一台机器，怎么跑起 Fooocus？"
+            "en": "Fooocus & JupyterLab",
+            "zh-CN": "Fooocus & JupyterLab"
           },
           "body": {
             "en": "In March 2024, I experimented with image generation in Fooocus. I wrote a startup script that checked the model directory and downloaded only the missing files for tasks such as inpainting and upscaling. I also packaged JupyterLab in Docker so I could reuse the same notebook environment.",
@@ -815,18 +803,76 @@
       ],
       "now": [
         {
-          "en": "I’m turning recurring decisions from code reviews into reusable skills for development tools.",
-          "zh-CN": "我在尝试把一次次代码复审中反复出现的判断，整理成可以复用的开发技能。"
+          "en": "When does past experience still apply?",
+          "zh-CN": "换个项目，过去的经验还管用吗？"
         },
         {
-          "en": "The question I keep coming back to is how a tool can tell whether an old lesson still applies in a new project.",
-          "zh-CN": "我最想弄清楚的是，换一个项目后，工具怎么判断一条旧经验还适不适用？"
+          "en": "I’m turning recurring code review decisions into reusable skills. The hard part is teaching a tool to recognize when an old lesson no longer fits.",
+          "zh-CN": "我在尝试把代码复审中反复用到的判断整理成开发技能。最难的部分，是让工具知道一条经验在什么情况下应该放下。"
         }
       ],
       "contact": {
         "en": "Using one of my projects or taking a different approach? I’d love to hear from you.",
         "zh-CN": "在用我的项目，或有不同的设计思路？欢迎来聊聊。"
-      }
+      },
+      "selected": [
+        {
+          "project": "vextjs",
+          "summary": {
+            "en": "An API returning JSON and a server-rendered React page can share the same business logic.",
+            "zh-CN": "同一份业务逻辑，既能给接口返回 JSON，也能给服务端渲染的 React 页面使用。"
+          }
+        },
+        {
+          "project": "monsqlize",
+          "summary": {
+            "en": "Keep native MongoDB queries and reuse connection management, transactions and caching across projects.",
+            "zh-CN": "保留 MongoDB 原生查询的写法，让连接管理、事务和缓存可以跨项目复用。"
+          }
+        },
+        {
+          "project": "codex-bridge",
+          "summary": {
+            "en": "Discuss a change in ChatGPT, run it with Codex locally, and bring the changes and test results back into the conversation.",
+            "zh-CN": "在 ChatGPT 里讨论方案，交给本机的 Codex 执行，再把改动和验证结果带回对话。"
+          }
+        }
+      ],
+      "milestones": [
+        {
+          "year": 2015,
+          "label": {
+            "en": "Built websites for clients",
+            "zh-CN": "开始交付企业网站"
+          },
+          "target": "career"
+        },
+        {
+          "year": 2019,
+          "label": {
+            "en": "Founded a software company",
+            "zh-CN": "创业，带团队做产品"
+          },
+          "target": "story"
+        },
+        {
+          "year": 2023,
+          "label": {
+            "en": "Explored generative AI",
+            "zh-CN": "开始探索 AIGC"
+          },
+          "target": "experiments"
+        },
+        {
+          "year": 2025,
+          "label": {
+            "en": "Rewrote ndsk as VextJS",
+            "zh-CN": "推出全栈框架 VextJS"
+          },
+          "target": "framework"
+        }
+      ],
+      "displayName": "Rocky Shi"
     }
   }
 }

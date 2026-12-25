@@ -88,7 +88,7 @@ export default function SitePageView({ locale, title, description, summary, path
         </details>
       </div>
     </header>
-    <main id="main" tabIndex={-1}>
+    <main id="main" tabIndex={-1} className={kind === "about" && view?.portfolio?.story ? "folio" : undefined}>
       {home ? <Home title={title} zh={zh} projects={projects} posts={posts}/> : catalog && view ? <>
         {isArchive ? <><a className="crumb" href={route('/blog/')}>← {t('All articles','全部文章')}</a><h1>{title}</h1></> :
         <section className={'scene list-scene '+kind}>

@@ -12,7 +12,10 @@ const integer = { type: 'integer', minimum: 0 }
 const optionalDate = { ...text, pattern: '^\\d{4}-\\d{2}-\\d{2}$' }
 const year = { type: 'integer', minimum: 1000, maximum: 9999 }
 const story = obj({
-  journey: list(localized, 3), question: localized, feature: localized, lead: localized,
+  displayName: text,
+  milestones: list(obj({ year, label: localized, target: { enum: ['career','story','experiments','framework'] } }), 4),
+  selected: list(obj({ project: id, summary: localized }), 1),
+  journey: list(localized, 2), question: localized, feature: localized, lead: localized,
   history: list(obj({ period: localized, body: localized }), 1), caption: localized,
   topics: list(obj({ title: localized, body: localized, projects: list(id, 1) }), 1),
   experiments: list(obj({ id: { enum: ['train-your-own-voice','fooocus'] }, title: localized, body: localized }), 1),

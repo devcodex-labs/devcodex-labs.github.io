@@ -42,6 +42,9 @@ export interface Founder {
 }
 type Bilingual = Record<'en' | 'zh-CN', string>
 export interface FounderStory {
+  displayName: string
+  milestones: { year: number; label: Bilingual; target: 'career' | 'story' | 'experiments' | 'framework' }[]
+  selected: { project: string; summary: Bilingual }[]
   journey: Bilingual[]
   question: Bilingual
   feature: Bilingual

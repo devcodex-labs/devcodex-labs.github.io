@@ -62,6 +62,9 @@ function checkPortfolio(portfolio, projects) {
   }
   if (portfolio.story) {
     unique(portfolio.story.experiments.map(row => row.id), 'experiment ID')
+    unique(portfolio.story.milestones.map(row => row.year), 'milestone year')
+    unique(portfolio.story.selected.map(row => row.project), 'featured project')
+    for (const row of portfolio.story.selected) requireRef(bilingualProjects, row.project, 'portfolio bilingual project')
     for (const topic of portfolio.story.topics) {
       for (const id of topic.projects) requireRef(bilingualProjects, id, 'portfolio bilingual project')
     }
@@ -219,7 +222,7 @@ export async function compileContent({ content = join(root,'content'), assetsRoo
     ]) {
       const profile = kind === 'about' && founder?.portfolio
       if (profile) {
-        add(kind,url,localized(lang,en,zh),profile.headline[lang],{ seoTitle: founder.name + (profile.story ? localized(lang,' · Open source and career',' · 开源与职业经历') : localized(lang,' · Career and technical portfolio',' · 职业履历与技术作品')) })
+        add(kind,url,profile.story?.displayName ?? localized(lang,en,zh),profile.headline[lang],{ seoTitle: (profile.story?.displayName ?? founder.name) + (profile.story ? localized(lang,' · Open source and career',' · 开源与职业经历') : localized(lang,' · Career and technical portfolio',' · 职业履历与技术作品')) })
       } else {
         add(kind,url,localized(lang,en,zh),site.summary[lang])
       }
