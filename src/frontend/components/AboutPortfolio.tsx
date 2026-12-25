@@ -1,3 +1,4 @@
+import FounderJourney from './FounderJourney.js'
 import { Art } from './Studio.js'
 
 import { useEffect, useRef, type ReactNode } from 'react'
@@ -34,6 +35,7 @@ export default function AboutPortfolio({ title, founder, portfolio, projects, la
     target.scrollIntoView({ behavior: 'instant', block: 'start' })
   }, [])
   const t = (en: string, zh: string) => lang === 'en' ? en : zh
+  if (portfolio.story) return <FounderJourney {...{title, founder, portfolio, projects, lang}} story={portfolio.story} />
   const prefix = t('', '/zh')
   const github = 'https://github.com/' + founder.github
   const projectById = new Map(projects.map(project => [project.id, project]))

@@ -103,3 +103,24 @@ test('studio keeps the selected projects and the daily feed separate',async()=>{
     assert.deepEqual([...html.matchAll(/class="row note-row" href="([^"]+)"/g)].map(x=>x[1]),latest.map(x=>x.path))
   }
 })
+
+test('both About pages include the founder story, experiments and working local destinations', async () => {
+  for (const prefix of ['/','/zh/']) {
+    const html = await readFile(join(root,fileFor(prefix+'about/')),'utf8')
+    const story = html.match(/<article class="founder-journey"[\s\S]*?<\/main>/)?.[0]
+    assert(story)
+    assert.equal((story.match(/<section class="rband /g) ?? []).length, 7)
+    for (const repo of ['train-your-own-voice','train-your-own-voice-model','fooocus','fooocus_models','jupyter','nodecloud']) {
+      assert(story.includes('href="https://huggingface.co/shihuojian/'+repo+'"'))
+    }
+    for (const word of ['Clouds_CMS','ndcc_routes','NodeStack','VextJS','Fooocus','JupyterLab',
+        prefix === '/' ? 'Training a voice model' : '声音模型训练']) assert(story.includes(word),word)
+    for (const [,href] of story.matchAll(/href="([^"]+)"/g)) {
+      if (href.startsWith('#')) assert(story.includes('id="'+href.slice(1)+'"'),href)
+      if (href.startsWith('/')) {
+        assert.equal(href.startsWith('/zh/'),prefix === '/zh/',href)
+        assert((await get(href)).ok,href)
+      }
+    }
+  }
+})

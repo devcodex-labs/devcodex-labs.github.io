@@ -10,12 +10,12 @@
   "portfolio": {
     "visibility": "public",
     "headline": {
-      "en": "Node.js application architecture, AI Agent systems and AI-native delivery",
-      "zh-CN": "Node.js 应用架构、AI Agent 系统与 AI Native 研发工程化"
+      "en": "I build Node.js frameworks and AI developer tools. My goal is to turn proven engineering practices into reusable infrastructure.",
+      "zh-CN": "我写 Node.js 框架，也做 AI 开发工具。我希望把成熟的工程实践转化为可复用的基础设施。"
     },
     "profile": {
-      "en": "I started in enterprise web development and IT operations, then led engineering in digital media. I founded a technology company, where I led software product architecture and explored generative AI. At DevCodex Labs, I now build Node.js and Agent infrastructure and workflows for verifiable software delivery.",
-      "zh-CN": "从企业 Web 开发和信息化运维起步，我曾负责新媒体企业研发，后来创办科技公司，统筹软件产品架构并探索生成式 AI 应用。现在，我在 DevCodex Labs 建设 Node.js 与 Agent 基础设施，以及可验证的软件交付流程。"
+      "en": "I’m Rocky, an open-source developer, software architect and founder of DevCodex Labs.",
+      "zh-CN": "我是 Rocky，开源开发者、软件架构师，也是 DevCodex Labs 的创始人。"
     },
     "highlights": [
       {
@@ -45,12 +45,12 @@
         "start": 2025,
         "end": null,
         "role": {
-          "en": "AI applications and commercial backend engineering",
-          "zh-CN": "AI 应用与商业系统服务端研发"
+          "en": "AI applications and commercial systems",
+          "zh-CN": "AI 应用与商业系统"
         },
         "context": {
-          "en": "Document processing alongside transaction and account services",
-          "zh-CN": "文档处理与交易、账户业务并行"
+          "en": "I integrate document recognition, extraction and translation services and work on payments, subscriptions and account entitlements.",
+          "zh-CN": "接入文档识别、结构化提取与翻译服务，参与支付、订阅和账户权益研发。"
         },
         "responsibility": {
           "en": "Developed services for OCR, structured extraction, multilingual translation and chat. Also worked on payment, subscriptions, account credits and entitlements.",
@@ -71,11 +71,11 @@
         "end": 2025,
         "role": {
           "en": "Node.js transaction systems",
-          "zh-CN": "Node.js 商业交易系统研发"
+          "zh-CN": "Node.js 交易系统"
         },
         "context": {
-          "en": "Funding, orders, campaigns and operations",
-          "zh-CN": "资金、订单、活动及运营业务"
+          "en": "I built deposit and payout integrations across providers and worked on reconciling and recovering orders.",
+          "zh-CN": "开发多渠道充值与代付服务，处理订单状态核对和异常恢复。"
         },
         "responsibility": {
           "en": "Led core development and stability work for multi-channel deposits and payouts. Also analyzed conversion across first deposits, repeat deposits and spending.",
@@ -95,12 +95,12 @@
         "start": 2019,
         "end": 2024,
         "role": {
-          "en": "Technology company founder and engineering lead",
+          "en": "Founder and technical lead",
           "zh-CN": "科技公司创始人 · 技术负责人"
         },
         "context": {
-          "en": "Software product architecture, enterprise digitalization, and generative AI (AIGC) engineering",
-          "zh-CN": "软件产品架构、企业数字化与 AIGC 应用工程化"
+          "en": "I led product architecture and delivery, designed and built the NodeCloud low-code backend with my team and explored generative AI for media production.",
+          "zh-CN": "负责产品架构和项目交付，主导低代码后端平台 NodeCloud 的设计与研发，探索生成式 AI 在内容生产中的应用。"
         },
         "responsibility": {
           "en": "Led technical planning, product architecture and full-stack delivery for enterprise applications, client projects and digital media operations tools, including mini programs and H5 sites.",
@@ -120,12 +120,12 @@
         "start": 2016,
         "end": 2019,
         "role": {
-          "en": "Technical lead in digital media",
+          "en": "Engineering lead in digital media",
           "zh-CN": "新媒体企业技术负责人"
         },
         "context": {
-          "en": "Publishing tools and audience operations",
-          "zh-CN": "内容发布工具与用户运营"
+          "en": "I led a team building content management, publishing and audience growth tools.",
+          "zh-CN": "带团队开发内容管理、公众号运营和用户增长工具。"
         },
         "responsibility": {
           "en": "Coordinated engineering and made architecture decisions for WeChat integrations, publishing tools, CMS, growth and ad operations. Delivered mini programs, H5 sites and internal management systems.",
@@ -145,12 +145,12 @@
         "start": 2015,
         "end": 2016,
         "role": {
-          "en": "Enterprise application development and IT enablement",
-          "zh-CN": "企业应用研发与 IT 信息化建设"
+          "en": "Enterprise applications and IT",
+          "zh-CN": "企业应用研发与信息化建设"
         },
         "context": {
-          "en": "Enterprise web systems, financial information systems, and IT infrastructure",
-          "zh-CN": "企业 Web 系统、财务信息系统与 IT 基础设施"
+          "en": "I built websites with PHP and MySQL and maintained financial systems and servers.",
+          "zh-CN": "从 PHP、MySQL 和企业网站起步，兼顾财务系统与服务器运维。"
         },
         "responsibility": {
           "en": "Built company and client websites with PHP and MySQL, covering requirements, feature design, data modeling, admin development, API integration, testing, launch and maintenance.",
@@ -271,12 +271,12 @@
       {
         "id": "payments",
         "title": {
-          "en": "Multi-channel payment center",
-          "zh-CN": "多渠道支付中心"
+          "en": "When a payment callback is late",
+          "zh-CN": "支付回调迟迟没到"
         },
         "problem": {
-          "en": "Providers report the same transaction through different signatures, status codes and callback timings. Operations must recover transactions whose final state is unclear.",
-          "zh-CN": "不同渠道的签名、状态码与回调时序各异，运营仍需处理结果不明的订单。"
+          "en": "A missing callback leaves the outcome unknown. I query the provider and check the amount and status before updating the order. Duplicate notifications take effect only once.",
+          "zh-CN": "渠道没有及时回调，订单结果仍然未知。我先向渠道查单，核对金额和状态，再决定是否更新订单。重复到达的通知只处理一次。"
         },
         "responsibility": {
           "en": "Led the core deposit and payout integrations, routing work and reliability improvements.",
@@ -317,12 +317,12 @@
       {
         "id": "document-ai",
         "title": {
-          "en": "AI document processing and applications",
-          "zh-CN": "AI 文档处理与智能应用"
+          "en": "Finding the step that failed",
+          "zh-CN": "文档处理在哪一步失败了"
         },
         "problem": {
-          "en": "Images and documents need to become structured business data. OCR, extraction and translation have different inputs and failure modes.",
-          "zh-CN": "业务需要从图片与文档得到结构化数据，而 OCR、提取与翻译的输入和失败方式各不相同。"
+          "en": "Recognition, extraction and translation can fail for different reasons. I track each step of a background job so a retry can pick up where the work stopped.",
+          "zh-CN": "识别、提取和翻译各有不同的失败原因。我把耗时步骤放进异步任务，记下每一步的状态，让重试能从出错的地方开始。"
         },
         "responsibility": {
           "en": "Developed OCR, extraction, translation and conversation services and integrated them with existing business workflows.",
@@ -340,12 +340,12 @@
       {
         "id": "media-operations",
         "title": {
-          "en": "Digital publishing and operations systems",
-          "zh-CN": "新媒体内容与运营系统"
+          "en": "Keeping a page responsive during a batch job",
+          "zh-CN": "批量任务拖慢了页面"
         },
         "problem": {
-          "en": "Publishing and audience tools had to handle inbound activity and large background jobs without blocking day-to-day operational work.",
-          "zh-CN": "内容发布和用户运营工具同时处理用户请求与批量后台任务，日常操作不能被长作业拖住。"
+          "en": "For a publishing tool, I moved bulk collection into a queue. People could keep working as soon as they submitted a job while workers processed it in batches.",
+          "zh-CN": "做新媒体运营工具时，我把批量采集放进后台队列。用户提交任务后就可以继续操作，后台再分批处理。"
         },
         "responsibility": {
           "en": "Led technical delivery across WeChat integrations, CMS, growth tools and the supporting services.",
@@ -592,60 +592,241 @@
     ],
     "principles": [
       {
-        "id": "contracts",
+        "id": "reuse",
         "title": {
-          "en": "Start with the contract",
-          "zh-CN": "契约先行"
+          "en": "Use it before extracting it.",
+          "zh-CN": "先用起来，再提炼共性。"
         },
         "description": {
-          "en": "Make inputs, outputs, failure states and ownership explicit before connecting services or tools.",
-          "zh-CN": "在接通服务或工具之前，明确输入、输出、失败状态及其责任边界。"
+          "en": "I look for a second project that can use the same rules before turning them into a component.",
+          "zh-CN": "换一个项目还能沿用同一套规则，我才考虑把它做成组件。"
         }
       },
       {
-        "id": "native-semantics",
+        "id": "transparency",
         "title": {
-          "en": "Preserve native semantics",
-          "zh-CN": "保留原生语义"
+          "en": "Keep the underlying behavior visible.",
+          "zh-CN": "让使用者看得懂底层行为。"
         },
         "description": {
-          "en": "Wrap infrastructure where it reduces repetition while keeping the underlying query and transaction behavior understandable.",
-          "zh-CN": "用封装减少重复，保留底层查询和事务行为的可理解性。"
+          "en": "Even with a cache in place, I want to know what a query read and when a change will appear.",
+          "zh-CN": "即使加了缓存，也应该能说清一条查询读到了什么、修改后多久生效。"
         }
       },
       {
-        "id": "reusable-boundaries",
+        "id": "handover",
         "title": {
-          "en": "Extract capabilities at stable boundaries",
-          "zh-CN": "沿稳定边界沉淀复用能力"
+          "en": "Make handoffs easy to check.",
+          "zh-CN": "让下一位接手的人能复查。"
         },
         "description": {
-          "en": "Make a capability reusable where its responsibilities and constraints can travel with it.",
-          "zh-CN": "当职责和约束能随能力一起迁移时，再将其提炼为通用组件。"
-        }
-      },
-      {
-        "id": "recoverable",
-        "title": {
-          "en": "Make work traceable and recoverable",
-          "zh-CN": "让任务可追溯、可恢复"
-        },
-        "description": {
-          "en": "Keep state, approval and verification records with the task so another session can reconstruct what happened and continue.",
-          "zh-CN": "让状态、审批与验证记录随任务保留，换一个会话也能还原经过并继续工作。"
-        }
-      },
-      {
-        "id": "delivery-evidence",
-        "title": {
-          "en": "Choose for the business and verify with evidence",
-          "zh-CN": "以业务价值选型，用真实证据验证"
-        },
-        "description": {
-          "en": "Start with the delivery problem. Validate tradeoffs with tests, public artifacts or concrete reproduction steps suited to the claim.",
-          "zh-CN": "从交付问题出发，按主张选择测试、公开产物或可重复的步骤来验证取舍。"
+          "en": "I leave a record of changes, tests and open questions, even if the next person to pick up the work is me tomorrow.",
+          "zh-CN": "交付时留下改动、测试结果和未解决的问题，哪怕下一位接手的人就是明天的自己。"
         }
       }
-    ]
+    ],
+    "story": {
+      "journey": [
+        {
+          "en": "I started building websites for clients in 2015. I wrote the code, deployed it and handled backups. Later, I led a team building publishing tools, campaign sites and mini programs. The products changed, but much of the work stayed the same.",
+          "zh-CN": "2015 年，我开始给客户建网站，从写代码到部署、备份都自己做。后来带团队做新媒体工具，项目从网站变成了内容后台、活动系统和小程序，很多工作却在重复。"
+        },
+        {
+          "en": "In 2017, I tried building a drag-and-drop site editor, wrote a React admin template and extended ThinkJS 3 with a CMS API. In 2018, I built backend APIs with hapi. A year later, I put the backend logic I kept reusing into hapi-think. That gave me a head start on the next project.",
+          "zh-CN": "2017 年，我试过拖拽建站，写过 React 后台模板，也在 ThinkJS 3 上扩展过 CMS 接口。2018 年，我用 hapi 封装后端接口，第二年又把常用的后端逻辑整理成 hapi-think。下一个项目开工时，总算有了一套能接着用的代码。"
+        },
+        {
+          "en": "When I started a software company in 2019, we had a small team. Templates only got us so far. Every client needed changes to the admin panel, APIs and permissions. Even a new form field could leave the frontend developer waiting on an API change and the client waiting on both of us.",
+          "zh-CN": "2019 年创业以后，我才发现，团队人手有限，光有模板还不够。每来一个客户，后台、接口和权限都要再改一遍。比如，给表单加一个字段，前端得等后端改接口，业务同事又得等前端改页面。"
+        },
+        {
+          "en": "What if frontend developers and business users could configure fields, endpoints and access rules themselves? We could spend more time on what made each client’s product different and deliver it faster at a lower cost.",
+          "zh-CN": "如果能让前端和业务同事自己配置字段、接口和访问权限，我们就能少花时间做重复工作，更快、更省钱地交付项目，也有精力把每个客户真正需要的功能做好。"
+        },
+        {
+          "en": "That question led me to build NodeCloud, a low-code backend platform.",
+          "zh-CN": "这就是我做 NodeCloud 低代码后端平台的初衷。"
+        }
+      ],
+      "question": {
+        "en": "Why build a low-code backend?",
+        "zh-CN": "为什么要做一个低代码后端平台？"
+      },
+      "feature": {
+        "en": "From NodeCloud to ndsk to VextJS",
+        "zh-CN": "从 NodeCloud 到 ndsk，再到 VextJS"
+      },
+      "lead": {
+        "en": "I started with a small question. How much code should we have to change to add a field? That led to a harder one. Once someone saves a setting in the admin panel, how does a running service pick it up right away?",
+        "zh-CN": "我最初想解决的是，给后台加一个字段，能不能少改几处代码？做着做着，另一个问题冒了出来。后台已经改好了，正在运行的服务怎么才能马上用上新配置？"
+      },
+      "history": [
+        {
+          "period": {
+            "en": "2020–2021",
+            "zh-CN": "2020–2021"
+          },
+          "body": {
+            "en": "I started Clouds_CMS in 2020. By 2021, I was using Next.js for pages and hapi for backend requests. I kept that pairing when I built NodeCloud.",
+            "zh-CN": "2020 年，我开始做 Clouds_CMS。到 2021 年，我用 Next.js 写页面，用 hapi 处理后端请求。后来做 NodeCloud 时，我沿用了这套组合。"
+          }
+        },
+        {
+          "period": {
+            "en": "Spring 2024",
+            "zh-CN": "2024 上半年"
+          },
+          "body": {
+            "en": "I wanted to edit a route in the admin panel, hit save and use it immediately. Getting Next.js and hapi to agree on route updates and form POSTs took repeated work. Performance was also an issue for this application. I began thinking about building a full-stack framework of my own.",
+            "zh-CN": "我想在后台改一条路由，保存后就能用。为了让 Next.js 和 hapi 配合好，我得反复处理路由更新、表单提交和 POST 数据传递。再加上当时的性能问题，我开始考虑自己写一个全栈框架。"
+          }
+        },
+        {
+          "period": {
+            "en": "May 2024",
+            "zh-CN": "2024.05"
+          },
+          "body": {
+            "en": "I published ndcc_routes so routes could change without restarting the server. Next, I wanted to design page rendering and API handling together.",
+            "zh-CN": "我把动态路由单独做成了 ndcc_routes。改路由不用再重启服务。接下来，我想把页面渲染和接口处理放在一起设计。"
+          }
+        },
+        {
+          "period": {
+            "en": "Jul 2024",
+            "zh-CN": "2024.07"
+          },
+          "body": {
+            "en": "I released NodeStack (ndsk) on npm. I kept hapi and used React for rendering. In September I submitted ndsk to the hapi plugin directory. The listing was merged the following July.",
+            "zh-CN": "我在 npm 上发布了 NodeStack（ndsk），保留 hapi，用 React 渲染页面。那年 9 月，我向 hapi 开发者网站提交了收录申请。次年 7 月，ndsk 进入了插件目录。"
+          }
+        },
+        {
+          "period": {
+            "en": "2025",
+            "zh-CN": "2025"
+          },
+          "body": {
+            "en": "While maintaining ndsk, I began a rewrite that became VextJS. An endpoint returning JSON and a server-rendered React page can share a routing model and call the same business logic.",
+            "zh-CN": "我在维护 ndsk 的同时重写了框架，取名 VextJS。一个返回 JSON 的接口和一个由服务端渲染的 React 页面，可以共用一套路由，调用同一份业务逻辑。"
+          }
+        },
+        {
+          "period": {
+            "en": "2026",
+            "zh-CN": "2026"
+          },
+          "body": {
+            "en": "I still work through questions like this one. Should plugins get a ready event when the routes directory is empty? I decided to emit it after every successful scan, so a plugin can tell an empty result from a scan that hasn’t finished.",
+            "zh-CN": "最近，一个空的路由目录又让我琢磨了一番。没找到路由，要通知插件吗？我决定只要扫描成功就通知。这样，插件就能分清「没有路由」和「还没扫完」。"
+          }
+        }
+      ],
+      "caption": {
+        "en": "I published 118 versions of @ndsk/ndsk between July 2024 and September 2025. The project is archived. Development continues in VextJS.",
+        "zh-CN": "从 2024 年 7 月到 2025 年 9 月，@ndsk/ndsk 共发布了 118 个版本。ndsk 已归档，后续开发在 VextJS 继续。"
+      },
+      "topics": [
+        {
+          "title": {
+            "en": "Data access and validation",
+            "zh-CN": "数据访问与校验"
+          },
+          "body": {
+            "en": "I once built an adapter that translated MongoDB queries into SQL. With monSQLize, I kept MongoDB’s native query syntax and moved connection, transaction and cache management into the library. I use schema-dsl to share field rules across entry points.",
+            "zh-CN": "我做过把 MongoDB 查询转换成 SQL 的适配器。在 monSQLize 里，我选择保留 MongoDB 原生查询方式，把连接、事务和缓存交给库管理。字段规则则可以用 schema-dsl 单独定义，给不同入口复用。"
+          },
+          "projects": [
+            "monsqlize",
+            "schema-dsl",
+            "cachehub"
+          ]
+        },
+        {
+          "title": {
+            "en": "Standalone components",
+            "zh-CN": "可以单独使用的组件"
+          },
+          "body": {
+            "en": "Why switch frameworks just to add rate limiting? I maintain rate limiting and authorization as separate components. For configuration and tracing, VextJS projects can opt into Nacos and OpenTelemetry.",
+            "zh-CN": "如果一个项目只需要限流，为什么要让它换掉整个框架？我把限流和权限校验拆成独立组件。需要配置管理和链路追踪时，VextJS 也可以按需接入 Nacos 和 OpenTelemetry。"
+          },
+          "projects": [
+            "permission-core",
+            "flex-rate-limit",
+            "nacos",
+            "opentelemetry"
+          ]
+        },
+        {
+          "title": {
+            "en": "AI-assisted development",
+            "zh-CN": "AI 辅助研发"
+          },
+          "body": {
+            "en": "I often discuss a change in ChatGPT and work on the code locally. When I start a new session, how do I know what changed and which tests passed? DevCodex keeps the task context. Codex Bridge connects the conversation to Codex on my machine and brings the results back.",
+            "zh-CN": "我经常在 ChatGPT 里讨论方案，回到本机改代码。换个会话，怎么知道上次改了什么、哪些测试通过了？我用 DevCodex 保留任务上下文，用 Codex Bridge 把对话接到本机的 Codex，再把执行结果带回来。"
+          },
+          "projects": [
+            "devcodex",
+            "codex-bridge",
+            "task-lifecycle"
+          ]
+        },
+        {
+          "title": {
+            "en": "Agents and knowledge retrieval",
+            "zh-CN": "Agent 与知识检索"
+          },
+          "body": {
+            "en": "What did the user already specify, and what should the agent ask next? I use Intent Runtime to clarify missing details and Capability Graph to discover available tools. I’m still exploring what to keep from a document and how to retrieve it when it matters.",
+            "zh-CN": "一句需求里，哪些信息已经说清楚了，哪些还需要追问？我用 Intent Runtime 处理需要追问的细节，用 Capability Graph 找出可用的工具。至于文档里哪些信息值得长期保留、以后又该怎么找回来，我还在探索。"
+          },
+          "projects": [
+            "intent-runtime",
+            "capability-graph",
+            "extraction-runtime"
+          ]
+        }
+      ],
+      "experiments": [
+        {
+          "id": "train-your-own-voice",
+          "title": {
+            "en": "Training a voice model with Node.js",
+            "zh-CN": "用 Node.js 串起声音模型训练"
+          },
+          "body": {
+            "en": "In October and November 2023, I used Node.js to coordinate the steps in train-your-own-voice. After an upload, the service separated vocals, extracted pitch and other features, then started training. I also added a check for GPU memory errors and packaged the results for download.",
+            "zh-CN": "2023 年 10 月到 11 月，我在 train-your-own-voice 里用 Node.js 调度训练任务。上传一段音频后，服务会分离人声、提取音高和其他特征，再启动训练。我还加了显存不足的判断，把训练结果打包，方便下载。"
+          }
+        },
+        {
+          "id": "fooocus",
+          "title": {
+            "en": "Running Fooocus on a new machine",
+            "zh-CN": "换一台机器，怎么跑起 Fooocus？"
+          },
+          "body": {
+            "en": "In March 2024, I experimented with image generation in Fooocus. I wrote a startup script that checked the model directory and downloaded only the missing files for tasks such as inpainting and upscaling. I also packaged JupyterLab in Docker so I could reuse the same notebook environment.",
+            "zh-CN": "2024 年 3 月，我用 Fooocus 尝试图像生成。局部重绘、图片放大各有要用的模型，换台机器就得重新整理。我写了启动脚本，先检查目录，只下载缺少的文件。同一时期，我也用 Docker 封装了 JupyterLab，方便复用实验环境。"
+          }
+        }
+      ],
+      "now": [
+        {
+          "en": "I’m turning recurring decisions from code reviews into reusable skills for development tools.",
+          "zh-CN": "我在尝试把一次次代码复审中反复出现的判断，整理成可以复用的开发技能。"
+        },
+        {
+          "en": "The question I keep coming back to is how a tool can tell whether an old lesson still applies in a new project.",
+          "zh-CN": "我最想弄清楚的是，换一个项目后，工具怎么判断一条旧经验还适不适用？"
+        }
+      ],
+      "contact": {
+        "en": "Using one of my projects or taking a different approach? I’d love to hear from you.",
+        "zh-CN": "在用我的项目，或有不同的设计思路？欢迎来聊聊。"
+      }
+    }
   }
 }

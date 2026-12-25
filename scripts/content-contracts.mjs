@@ -11,7 +11,14 @@ const flags = { type: 'boolean' }
 const integer = { type: 'integer', minimum: 0 }
 const optionalDate = { ...text, pattern: '^\\d{4}-\\d{2}-\\d{2}$' }
 const year = { type: 'integer', minimum: 1000, maximum: 9999 }
-const portfolio = obj({
+const story = obj({
+  journey: list(localized, 3), question: localized, feature: localized, lead: localized,
+  history: list(obj({ period: localized, body: localized }), 1), caption: localized,
+  topics: list(obj({ title: localized, body: localized, projects: list(id, 1) }), 1),
+  experiments: list(obj({ id: { enum: ['train-your-own-voice','fooocus'] }, title: localized, body: localized }), 1),
+  now: list(localized, 1), contact: localized,
+})
+const portfolioFields = {
   visibility: { enum: ['review','public'] },
   headline: localized,
   profile: localized,
@@ -25,7 +32,8 @@ const portfolio = obj({
     evidence: list(obj({ kind: { enum: ['implementation', 'contribution', 'release'] }, label: localized, url }), 1),
   }), 1),
   principles: list(obj({ id, title: localized, description: localized }), 1),
-})
+}
+const portfolio = obj({ ...portfolioFields, story }, Object.keys(portfolioFields))
 
 export const contracts = {
   site: obj({
