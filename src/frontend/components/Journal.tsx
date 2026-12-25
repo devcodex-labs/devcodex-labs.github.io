@@ -27,7 +27,7 @@ export function Glyph({name}:{name:'git'|'x'|'rss'|'up'|'code'}) {
 const footerGroups=[
   ['Apps & data','应用与数据',['VextJS','monSQLize','schema-dsl','cacheHub','route-core']],
   ['Components','工程组件',['permission-core','flex-rate-limit','Nacos','OpenTelemetry','response-cache-kit']],
-  ['AI & agents','AI 与 Agent',['Codex Bridge','DevCodex','Task Lifecycle','Capability Graph','Intent Runtime']]
+  ['AI & workflows','AI 与工作流',['FlowKit','DevCodex','Codex Bridge','Intent Runtime','Capability Graph']]
 ] as const
 export function SiteFooter({zh}:{zh:boolean}){
   const prefix=zh?'/zh':''

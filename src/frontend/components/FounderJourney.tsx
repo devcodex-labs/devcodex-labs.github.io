@@ -1,4 +1,6 @@
-import { useEffect } from 'react'
+import { ProjectIcon } from './Studio.js'
+import { WorkflowDiagram } from './WorkflowDiagram.js'
+import { Fragment, useEffect } from 'react'
 import type { CatalogItem, Founder, FounderStory, Portfolio } from '../../types/site.js'
 import { ExperimentDrawing, FrameworkDrawing } from './FounderArt.js'
 
@@ -15,7 +17,7 @@ const resources = {
   fooocus: ['fooocus', 'fooocus_models', 'jupyter'],
 }
 const aliases = new Map(Object.entries({
-  experience: 'career', expertise: 'work', cases: 'practice', journey: 'story', opensource: 'work',
+  now: 'building', experience: 'career', expertise: 'work', cases: 'practice', journey: 'story', opensource: 'work',
 }))
 
 function followFragment() {
@@ -28,16 +30,12 @@ function followFragment() {
   if (details || aliases.has(id) || !window.scrollY) target.scrollIntoView({behavior:'instant'})
 }
 
-function sketch(name: string, eager = false) {
-  const aspectRatio = name === 'window' ? '830/524' : name === 'tools' ? '735/368' : name === 'drawing' ? '829/500' : undefined
-  return <img src={'/assets/studio/'+name+'.webp'} alt="" style={{aspectRatio}} loading={eager ? 'eager' : 'lazy'}/>
-}
-
 export default function FounderJourney({lang, portfolio, story, founder, projects}: Props) {
   const t = (en: string, zh: string) => lang === 'en' ? en : zh
   const root = t('/', '/zh/')
   const byId = new Map(projects.map(p => [p.id, p]))
-  const [before, after] = story.caption[lang].split('@ndsk/ndsk')
+  const personal = t('Open source & independent work','开源与独立研发')
+  const professional = t('Professional work','职业与创业')
   const social = <>
     <a className="ink" href={'https://github.com/'+founder.github}>GitHub ↗</a>
     <a className="ink" href="https://x.com/rockyshi_93">X ↗</a>
@@ -56,21 +54,47 @@ export default function FounderJourney({lang, portfolio, story, founder, project
         <div className="byline"><b/>{t('Founder of DevCodex Labs','DevCodex Labs 创始人')}</div>
         <h1 id="portfolio-name">{story.displayName}</h1>
         <h2>{portfolio.profile[lang]}</h2>
-        <p>{portfolio.headline[lang].split(/(AI 开发工具 Codex Bridge。)/).map((part,i) =>
-          i % 2 ? <span className="tool-name" key={i}>{part}</span> : part)}</p>
-        <div className="cta"><a className="ink" href="#story">{t('The VextJS story ↓','VextJS 的故事 ↓')}</a>{social}</div>
+        <p>{portfolio.headline[lang]}</p>
+        <div className="cta">
+          <a className="ink" href="#building">{t('Current work ↓','当前研发 ↓')}</a>
+          <a className="ink" href="#story">{t('My story ↓','研发历程 ↓')}</a>{social}
+        </div>
       </div>
-      <div className="windowart">{sketch('window',true)}</div>
+      <div className="windowart"><img src="/assets/studio/window.webp" alt="" style={{aspectRatio:"830/524"}} loading="eager"/></div>
     </header>
     <nav className="years" aria-label={t('Milestones','关键年份')}>
-      {story.milestones.map(row => <a key={row.year} href={'#'+row.target}><b>{row.year}</b><span>{row.label[lang]}</span></a>)}
+      {story.milestones.map(row => <a key={row.year} className={row.target==='ai-2026' ? 'year26' : undefined} href={'#'+row.target}><b>{row.year}</b><span>{row.label[lang]}</span></a>)}
     </nav>
-    <section className="chapter" id="story">
-      {tag('01',t('Behind the framework','框架背后的故事'))}
-      <div className="lead">
-        <div id="case-nodecloud"><h2>{story.question[lang]}</h2><p>{story.lead[lang]}</p><p>{story.feature[lang]}</p></div>
+    <section className="chapter" id="building">
+      {tag('01',t('Currently building','当前重点研发'))}
+      <div className="fk-show">
+        <div>
+          <h2>FlowKit <small>{t('V2 in redesign','V2 重构中')}</small></h2>
+          {story.focus.map(row => <p key={row.en}>{row[lang]}</p>)}
+          <a className="ink" href={root+'projects/flowkit/'}>{t('Explore the redesign →','查看研发方向 →')}</a>
+        </div>
+        <WorkflowDiagram zh={lang==='zh-CN'} scenario="release"/>
+      </div>
+    </section>
+    <section className="chapter" id="work">
+      {tag('02',t('Published open-source projects','已发布的开源项目'))}
+      <div className="titlepair"><h2>{t('Selected projects','代表作品')}</h2>
+        <a className="ink" href={root+'projects/'}>{t('All projects →','全部项目 →')}</a>
+      </div>
+      <div className="works">{story.selected.map(row => {
+        const project = byId.get(row.project)
+        return project && <a className="work" id={row.project} key={row.project} href={project.path}>
+          <ProjectIcon id={row.project}/><h3>{project.title}</h3><p>{row.summary[lang]}</p><span>↗</span>
+        </a>
+      })}</div>
+    </section>
+    <section className="chapter stories" id="story">
+      {tag('03',t('Behind the projects','研发历程'))}
+      <h2>{t('The stories behind my work','框架、AI 与我的研发历程')}</h2>
+      <div className="lead story-part">
+        <div id="case-nodecloud"><h3>{story.question[lang]}</h3><p>{story.lead[lang]}</p><p>{story.feature[lang]}</p></div>
         <figure id="framework">
-          <figcaption className="figtitle">FIG. 01 <span>FRAMEWORK EVOLUTION</span></figcaption>
+          <figcaption className="figtitle">FIG. 02 <span>FRAMEWORK EVOLUTION</span></figcaption>
           <FrameworkDrawing/>
           <div className="legend">
             <a href="https://huggingface.co/shihuojian/nodecloud">NodeCloud<small>{t('Low-code platform','低代码平台')}</small></a>
@@ -80,13 +104,9 @@ export default function FounderJourney({lang, portfolio, story, founder, project
         </figure>
       </div>
       <details className="history">
-        <summary>{t('Read the development history','展开完整研发历程')} <span>2015 — 2026</span></summary>
+        <summary>{t('Early work and framework history','展开早期项目与框架演进')}<span>2015 — 2026</span></summary>
         <div className="more">
           {story.journey.map(row => <p key={row.en}>{row[lang]}</p>)}
-          <ol className="chron">{story.history.map(row => <li key={row.period.en}>
-            <span className="period">{row.period[lang]}</span><p>{row.body[lang]}</p>
-          </li>)}</ol>
-          <p className="caption">{before}<a href="https://www.npmjs.com/package/@ndsk/ndsk">@ndsk/ndsk</a>{after}</p>
           <div className="rlinks">
             <a href="https://gitee.com/shihuojian/projects?state=public">{t('Early projects','早期项目')} ↗</a>
             <a href="https://huggingface.co/shihuojian/nodecloud">NodeCloud ↗</a>
@@ -97,71 +117,73 @@ export default function FounderJourney({lang, portfolio, story, founder, project
           </div>
         </div>
       </details>
-    </section>
-    <section className="chapter" id="work">
-      {tag('02',t('Open source','开源与独立研发'))}
-      <div className="titlepair"><h2>{t('Selected projects','代表作品')}</h2>
-        <a className="ink" href={root+'projects/'}>{t('All projects →','全部项目 →')}</a>
+      <div id="experiments" className="story-part">
+        <h3>{t('My first AI services','我第一次把 AI 做成服务')}</h3>
+        <p>{story.servicesIntro[lang]}</p>
+        <div className="experiments">{story.experiments.map(row =>
+          <article id={row.id} key={row.id}>
+            <ExperimentDrawing audio={row.id === 'train-your-own-voice'}/>
+            <div className="meta">{row.id === 'fooocus' ? '2024.03　/　IMAGE' : '2023.10　/　AUDIO'}</div>
+            <h3>{row.title[lang]}</h3>
+            <div className="seq">{row.steps.map((label,i) => <Fragment key={label.en}>
+              {i>0 && <b aria-hidden="true">→</b>}<span>{label[lang]}</span>
+            </Fragment>)}</div>
+            <p>{row.body[lang]}</p>
+            <div className="rlinks">{resources[row.id].map(repo => <a key={repo} href={'https://huggingface.co/shihuojian/'+repo}>
+              {repo === 'fooocus' ? 'Fooocus' : repo === 'jupyter' ? 'JupyterLab' : repo} ↗</a>)}</div>
+          </article>
+        )}</div>
       </div>
-      <div className="works">{story.selected.map(row => {
-        const project = byId.get(row.project)
-        return project && <a className="work" key={row.project} href={project.path}>
-          {sketch(row.project)}<h3>{project.title}</h3><p>{row.summary[lang]}</p><span>↗</span>
-        </a>
-      })}</div>
-      <div className="notes">{story.topics.map(topic =>
-        <details key={topic.title.en} id={topic.projects[0]}>
-          <summary>{topic.title[lang]}</summary>
-          <div className="more"><p>{topic.body[lang]}</p><div className="rlinks">
-            {topic.projects.map(key => {
-              const project = byId.get(key)
-              return project && <a href={project.path} key={key}>{project.title} ↗</a>
-            })}
-          </div></div>
-        </details>
-      )}</div>
+      <div className="story-part" id="ai-2026">
+        <h3>{t('2026 · Bringing AI into software engineering','2026 年，当 AI 开始参与软件研发')}</h3>
+        <p>{story.timelineIntro[lang]}</p>
+        <div className="steps">{story.timeline.map(row => {
+          const project = byId.get(row.project)
+          return project && <div key={row.project}><time>{row.date[lang]}</time>
+            <div><a href={project.path}>{project.title} ↗</a></div><p>{row.body[lang]}</p>
+          </div>
+        })}</div>
+      </div>
     </section>
-    <section className="chapter" id="experiments">
-      {tag('03',t('Generative AI experiments','生成式 AI 探索'))}
-      <h2>{t('Voice and image experiments','从声音到图像')}</h2>
-      <div className="experiments">{story.experiments.map(row =>
-        <article id={row.id} key={row.id}>
-          <ExperimentDrawing audio={row.id === 'train-your-own-voice'}/>
-          <div className="meta">{row.id === 'fooocus' ? '2024.03　/　IMAGE' : '2023.10　/　AUDIO'}</div>
-          <h3>{row.title[lang]}</h3><p>{row.body[lang]}</p>
-          <div className="rlinks">{resources[row.id].map(repo => <a key={repo} href={'https://huggingface.co/shihuojian/'+repo}>
-            {repo === 'fooocus' ? 'Fooocus' : repo === 'jupyter' ? 'JupyterLab' : repo} ↗</a>)}</div>
-        </article>
-      )}</div>
-    </section>
-    <section className="chapter split" id="career">
-      <div>{tag('04',t('Career','职业与创业经历'))}<h2>{t('My background','一路走来')}</h2>{sketch('tools')}</div>
-      <div>{portfolio.experience.map(row => <div className="careerline" key={row.id}>
-        <span className="period">{row.start}{row.end ? '–'+row.end : t('–present',' 至今')}</span>
-        <div><h3>{row.role[lang]}</h3><p>{row.context[lang]}</p></div>
-      </div>)}</div>
+    <section className="chapter" id="career">
+      {tag('04','2015 — 2026')}
+      <h2>{t('Independent work and career','独立研发与职业经历')}</h2>
+      <div className="tracks">
+        <div className="track-label"><b>{t('Years','时间')}</b><b>{personal}</b><b>{professional}</b></div>
+        {story.tracks.map(row => <div className="track" key={row.period}>
+          <b>{row.period}</b>
+          {[row.personal,row.career].map((entry,i) => <div key={i}>
+            <small>{i===0 ? personal : professional}</small>
+            <h3>{entry.title[lang]}</h3><p>{entry.body[lang]}</p>
+          </div>)}
+        </div>)}
+      </div>
     </section>
     <section className="chapter" id="practice">
       {tag('05',t('Engineering practice','工程实践'))}
-      <div className="titlepair"><h2>{t('How I approach problems','工程中的取舍')}</h2>
-        <a className="ink" href={root+'blog/'}>{t('Articles →','工程笔记 →')}</a>
+      <div className="titlepair"><h2>{t('Engineering principles','我的工程理念')}</h2>
+        <a className="ink" href={root+'blog/'}>{t('Engineering notes →','工程笔记 →')}</a>
       </div>
-      <div className="casegrid">{['payments','media-operations','document-ai'].map(id => {
-        const row = portfolio.cases.find(item => item.id === id)
-        return row && <article key={id} id={'case-'+id}><h3>{row.title[lang]}</h3><p>{row.problem[lang]}</p></article>
-      })}</div>
-      <details id="principles"><summary>{t('Three principles I work by','我坚持的三条工程原则')}</summary>
-        <div className="more">{portfolio.principles.map(row =>
-          <p key={row.id} className="ruleline"><b>{row.title[lang]}</b> {row.description[lang]}</p>)}</div>
+      <div className="casegrid" id="principles">{portfolio.principles.map(row =>
+        <article key={row.id}><h3>{row.title[lang]}</h3><p>{row.description[lang]}</p></article>
+      )}</div>
+      <details><summary>{t('Three decisions from real projects','三个真实的工程取舍')}</summary>
+        <div className="casegrid">{['payments','media-operations','document-ai'].map(id => {
+          const row = portfolio.cases.find(item => item.id === id)
+          return row && <article key={id} id={'case-'+id}><h3>{row.title[lang]}</h3><p>{row.problem[lang]}</p></article>
+        })}</div>
       </details>
     </section>
-    <section className="ending" id="now">
-      <div>{tag('06',t('What’s next','正在探索'))}
-        <h2>{story.now[0]?.[lang]}</h2>
-        {story.now.slice(1).map(row => <p key={row.en}>{row[lang]}</p>)}
-        <div className="cta" id="contact">{social}<a className="ink" href="#top">{t('Back to top ↑','回到顶部 ↑')}</a></div>
-      </div>
-      {sketch('drawing')}
+    <section className="chapter proof" id="community">
+      {tag('06',t('Open source contributions','开源贡献'))}
+      <h2>{t('Open source and contributions','开源历程与社区贡献')}</h2>
+      <div className="evidence">{story.records.map(record =>
+        <a href={record.url} key={record.url}>
+          <b>{record.title[lang]} <em>{record.note[lang]}</em></b>
+          <p>{record.body[lang]}</p><span>{record.link[lang]}</span>
+        </a>
+      )}</div>
+      <div className="cta" id="contact">{social}<a className="ink" href="#top">{t('Back to top ↑','回到顶部 ↑')}</a></div>
     </section>
   </article>
 }

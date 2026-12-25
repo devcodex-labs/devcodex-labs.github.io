@@ -1,0 +1,276 @@
+/* Featured projects, founder timeline and project examples. */
+:where(.project-feature) .spec [hidden] { display:none!important }
+.folio .years { grid-template-columns:repeat(4,1fr) 1.2fr }
+.folio .years a { padding-left:2cqw; align-content:start }
+.folio .years a:first-child { padding:0 }
+.folio .years span { font-size:clamp(15px,1.36cqw,17px) }
+.folio .year26 b, .folio .year26 span { color:var(--accent2) }
+.folio .year26 b:after { content:'↓'; font-size:.56em }
+.folio .bio .cta { gap:1.7em }
+.folio .chapter { padding:3.8cqw 0 4cqw }
+.folio :is(.chapter,figure,.work) { scroll-margin-top:14px }
+.folio .experiments p+p { margin-top:.65em }
+:where(.project-feature) .spec { background:var(--sheet); border:1px solid var(--line) }
+:where(.project-feature) .spec { padding:2.4cqw }
+:where(.project-feature) .spec-head { display:flex; align-items:center; gap:14px }
+:where(.project-feature) .spec-head small { color:var(--muted); font-size:14px; margin-left:auto }
+:where(.project-feature) .spec-head strong { font-size:clamp(21px,2.2cqw,29px); letter-spacing:-.05em }
+:where(.project-feature) .spec-head img { width:37px; height:33px }
+:where(.project-feature) .switches { display:flex; gap:1.6em; margin-top:23px; border-bottom:1px solid var(--line) }
+:where(.project-feature) .switches button { font-size:16px; background:transparent; border:0; border-bottom:2px solid transparent; padding:0 0 .7em; cursor:pointer; color:var(--muted) }
+:where(.project-feature) .switches [aria-pressed=true] { border-color:var(--red); color:var(--text); font-weight:620 }
+:where(.project-feature) .sample blockquote { margin:1.4em 0 1.25em; color:var(--text); font-size:clamp(18px,1.8cqw,24px); font-weight:600; line-height:1.6; letter-spacing:-.025em }
+:where(.project-feature) .sample dl, :where(.project-feature) .sample dd { margin:0 }
+:where(.project-feature) .sample dl div { display:grid; grid-template-columns:23% 1fr; gap:10px; font-size:clamp(15px,1.42cqw,17px); padding:9px 0; border-top:1px solid var(--line); line-height:1.55 }
+:where(.project-feature) .sample dl div:last-child { padding-bottom:0 }
+:where(.project-feature) .sample dt { color:var(--muted) }
+:where(.project-feature) .sample dl div:nth-child(2) dd { color:var(--accent2); font-weight:600 }
+:lang(en) .sample dl div { grid-template-columns:31% 1fr }
+:where(.folio) .steps { display:grid; grid-template-columns:repeat(4,1fr) }
+:where(.folio) .steps>div { position:relative; border-top:1px solid var(--line); padding:19px 1.3cqw 0 0 }
+:where(.folio) .steps>div:before { content:''; position:absolute; background:var(--red); width:9px; height:9px; border-radius:50%; left:0; top:-5px }
+:where(.folio) .steps time, :where(.folio) .track>b, :where(.folio) .seq, :where(.folio) .evidence em { color:var(--accent2); font:500 15px/1.55 'JetBrains Mono',var(--font-ui) }
+:where(.folio) .steps a { font-size:clamp(17px,1.54cqw,20px); font-weight:620; display:block; line-height:1.63; letter-spacing:-.025em }
+:where(.folio) .steps>div>div { margin:8px 0 }
+.folio .steps p, .folio .track p, .folio .experiments p, .folio .evidence p { font-size:clamp(16px,1.4cqw,18px); line-height:1.78 }
+:where(.folio) .seq { font:550 clamp(14px,1.28cqw,16px)/1.6 var(--font-ui); display:flex; flex-wrap:wrap; gap:.3em .5em; align-items:center; border-block:1px solid var(--line); padding:12px 0; margin:15px 0 }
+:where(.folio) .seq b { font-size:14px; color:var(--muted) }
+:where(.folio) .tracks { margin-top:2.5cqw }
+:where(.folio) .track, :where(.folio) .track-label { display:grid; grid-template-columns:14% 43% 35%; column-gap:4%; padding:2.1cqw 0; border-top:1px solid var(--line) }
+:where(.folio) .track-label { font-size:17px; padding:0 0 1.4cqw; color:var(--muted); border:0 }
+:where(.folio) .track-label b:nth-child(2) { color:var(--accent2) }
+:where(.folio) .track>b { font-size:clamp(16px,1.5cqw,19px) }
+:where(.folio) .track>div>small { display:none }
+:where(.folio) .track:last-child { padding-bottom:0 }
+.folio .track h3 { font-size:clamp(19px,1.8cqw,23px); margin-bottom:.38em }
+.folio .track>div:last-child p { color:var(--muted) }
+:where(.folio) .evidence { display:grid; grid-template-columns:repeat(3,1fr); margin-top:2.6cqw }
+:where(.folio) .evidence a { display:flex; flex-direction:column; align-items:flex-start; padding:0 2.2cqw; border-left:1px solid var(--line) }
+:where(.folio) .evidence a:first-child { padding-left:0; border:0 }
+:where(.folio) .evidence b { font-size:clamp(21px,2cqw,26px); letter-spacing:-.03em }
+:where(.folio) .evidence em { font-size:.85em }
+:where(.folio) .evidence span { border-bottom:1px solid; font-size:16px; line-height:1.75 }
+:where(.folio) .evidence p { margin:10px 0 1em; flex:1 }
+.journal .triptych.showcase { grid-template-columns:1fr 1fr; gap:0 }
+.journal .triptych.showcase>div:nth-child(odd) { border-left:0; padding-left:0; padding-right:3.2cqw }
+.journal .triptych.showcase>div:nth-child(even) { padding-left:3.2cqw }
+.journal .triptych.showcase>div:nth-child(-n+2) { padding-bottom:26px }
+.journal .triptych.showcase>div:nth-child(n+3) { padding-top:26px; border-top:1px solid var(--line) }
+
+@media(max-width:1050px) {
+  .folio .bio .cta { gap:1em }
+  :where(.folio) .steps { grid-template-columns:1fr 1fr; gap:24px 18px }
+  .folio .years span { font-size:14px }
+  :where(.folio) .track, :where(.folio) .track-label { grid-template-columns:15% 42% 37%; column-gap:3% }
+}
+
+@media(max-width:767px) {
+  .folio .years { grid-template-columns:repeat(2,1fr) }
+  .folio .years a { padding-left:4cqw }
+  .folio .years a:nth-child(odd) { padding-left:0 }
+  .folio .years .year26 { grid-column:1/-1; display:flex; align-items:center; gap:5cqw; border-top:1px solid var(--line); padding-top:18px }
+  .folio .year26 b:after { display:none }
+  .folio .year26:after { content:'↓'; margin-left:auto; color:var(--accent2) }
+  .folio .year26 span { font-weight:600; font-size:15px }
+  .folio .bio .cta { gap:10px 17px }
+  .folio .cta a.ink { font-size:15px }
+  .folio .chapter { padding:34px 0 }
+  :where(.folio) .evidence, :where(.folio) .track { display:block }
+  :where(.project-feature) .spec { margin-top:24px; padding:19px }
+  :where(.project-feature) .spec-head { gap:9px }
+  :where(.project-feature) .spec-head img { width:30px; height:28px }
+  :where(.project-feature) .spec-head small { font-size:12px }
+  :where(.project-feature) .switches { margin-top:19px }
+  :where(.project-feature) .switches button { font-size:15px }
+  :where(.project-feature) .sample blockquote { margin:1.1em 0 }
+  :where(.folio) .steps { display:block }
+  :where(.folio) .steps>div { border-top:0; border-left:1px solid var(--line); padding:0 0 18px 20px; margin-left:4px }
+  :where(.folio) .steps>div:before { top:7px; left:-5px }
+  :where(.folio) .steps>div>div { margin:2px 0 4px }
+  :where(.folio) .steps>div:last-child { padding-bottom:0; border-left-color:transparent }
+  :where(.folio) .track, :where(.folio) .evidence a { border:0; border-top:1px solid var(--line); padding:20px 0 }
+  :where(.folio) .track-label { display:none }
+  :where(.folio) .tracks, :where(.folio) .evidence { margin-top:17px }
+  :where(.folio) .track>div>small { display:block; color:var(--muted); margin:15px 0 3px; font-size:14px }
+  :where(.folio) .track>div:nth-child(2)>small { color:var(--accent2) }
+  :where(.folio) .track>b { font:650 22px/1.4 var(--font-ui); color:var(--text) }
+  :where(.folio) .evidence a:first-child { padding-top:0 }
+  :where(.folio) .evidence a:last-child { padding-bottom:0 }
+  .journal .triptych.showcase>div:nth-child(n) { padding:18px 0 }
+}
+
+@media(max-width:470px) {
+  :where(.project-feature) .spec { padding:16px }
+  :where(.project-feature) .spec-head small { font-size:12px }
+  :where(.project-feature) .switches { gap:14px }
+}
+
+@media(max-width:370px) {
+  .folio .years span { font-size:13px }
+  .folio .bio .cta a.ink { font-size:14px }
+  .folio .bio .cta { gap:8px 13px }
+  :where(.project-feature) .spec-head strong { font-size:19px }
+}
+.micro, .phase, .diagram figcaption { font:550 14px/1.55 'JetBrains Mono',var(--font-ui); letter-spacing:.035em; color:var(--accent2) }
+.phase { margin-top:21px }
+.research .micro { margin-bottom:12px }
+.research .ideas .go { display:inline-block; margin-top:18px }
+.research .ideas>div p { max-width:32em }
+.journal .triptych .active-project h3 small, .fk-show h2 small { font:500 14px/1.6 var(--font-ui); letter-spacing:.005em; color:var(--accent2); vertical-align:middle; white-space:nowrap }
+.fk-show h2 small:before, .active-project small:before { content:''; width:6px; height:6px; display:inline-block; background:var(--red); border-radius:50%; vertical-align:middle; margin:0 .5em 2px 0 }
+.journal .triptych .fork { width:42px; text-align:center; color:var(--accent2); font-size:34px; line-height:1 }
+.journal .triptych h3 { flex-wrap:wrap }
+.folio .fk-show { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center }
+.fk-show h2 { display:flex; align-items:center; gap:18px }
+.folio .fk-show p { margin:.8em 0 }
+.folio .fk-show a { margin-top:.4em }
+.diagram,  .folio .diagram { display:block; border:1px solid var(--line); background:radial-gradient(var(--line) .72px,transparent .9px) 0 0/15px 15px,var(--sheet); padding:22px 24px 18px; color:var(--text); margin:0 }
+.diagram figcaption { font-weight:500; font-size:13px; color:var(--muted); letter-spacing:.035em }
+.diagram figcaption b { color:var(--accent2); font-weight:500 }
+.diagram svg { width:100%; display:block; margin:3% 0 }
+.diagram p, .folio .diagram p, .project-feature .diagram p { margin:0; font-size:15px; line-height:1.65; color:var(--muted); text-align:center }
+.folio .work svg { max-width:82%; justify-self:center }
+.folio .story-part { margin-top:2.4cqw; scroll-margin-top:15px }
+.folio .story-part+.story-part { border-top:1px solid var(--line); padding-top:3cqw; margin-top:3cqw }
+.folio .story-part h3 { font-size:clamp(22px,2.05cqw,28px); margin-bottom:.7em; letter-spacing:-.035em }
+.folio .story-part>p { max-width:53em }
+.folio .experiments .meta { margin-bottom:10px }
+.folio .experiments h3 { font-size:clamp(20px,1.85cqw,25px) }
+.folio .steps { margin-top:2.7em }
+:where(.folio) .steps time { font-size:14px; letter-spacing:-.025em }
+.folio .steps a { border:0; font-size:clamp(17px,1.46cqw,20px) }
+.folio .steps a:hover, .project-feature a:hover { color:var(--accent2) }
+.folio .evidence { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.folio .evidence a:last-child { padding-right:0 }
+.folio .evidence a { padding-inline:1.65cqw }
+.folio .evidence a:first-child { padding-left:0 }
+.folio .evidence b { font-size:clamp(18px,1.7cqw,22px) }
+.folio .evidence p { margin:.9em 0 1.4em }
+.folio #contact { margin-top:3cqw }
+.folio #contact a:last-child { margin-left:auto }
+.folio #practice details .casegrid { margin-bottom:28px }
+.folio #community { border:0 }
+.folio .chapter { padding-block:3.5cqw }
+.folio .track { padding-block:1.7cqw }
+.folio .track:last-child { padding-bottom:0 }
+.project-feature { color:var(--body); font-size:18px; line-height:1.75 }
+.project-feature .micro { margin-bottom:13px }
+.project-feature .micro+h2 { margin-top:0 }
+.project-feature .diagram { margin:28px 0 23px; padding:26px 28px }
+.project-feature .diagram svg { max-width:550px; margin:16px auto }
+.project-feature .spec { margin:24px 0 12px; padding:26px 32px }
+.project-feature .fine { font-size:14px; display:block; color:var(--muted); line-height:1.7 }
+.project-feature .spec-head strong, :where(.project-feature) .stages h3 { color:var(--text) }
+.project-feature .sample dl div { font-size:17px }
+:where(.project-feature) .detail-text { padding-bottom:10px }
+.project-feature .stages>div { display:grid; grid-template-columns:52px 1fr; border-top:1px solid var(--line); padding:22px 0 }
+:where(.project-feature) .stages>div>b { font:500 15px/2 'JetBrains Mono',monospace; color:var(--accent2) }
+:where(.project-feature) .stages h3 { font-size:21px; line-height:1.5; letter-spacing:-.028em; margin:0 0 6px }
+:where(.project-feature) .stages p { margin:0; font-size:17px; line-height:1.8 }
+.project-feature .stages>div:last-child { border-bottom:1px solid var(--line) }
+:where(.project-feature) .measures { display:grid; grid-template-columns:repeat(3,1fr); padding:26px 0; border-block:1px solid var(--line); margin:26px 0 20px; font-size:15px }
+:where(.project-feature) .measures>div { padding:0 10px 0 23px; border-left:1px solid var(--line) }
+:where(.project-feature) .measures>div:first-child { padding-left:0; border:0 }
+:where(.project-feature) .measures b { display:block; font-size:36px; line-height:1.15; letter-spacing:-.06em; color:var(--accent2); margin-bottom:6px }
+:where(.project-feature) .related-r4 a { font-size:17px; font-weight:600; display:inline-block; color:var(--text); border-bottom:1px solid var(--rule) }
+:where(.project-feature) .related-r4 { margin:25px 0 }
+
+@media(max-width:1050px) {
+  .folio .fk-show { gap:3% }
+  .folio .evidence { grid-template-columns:1fr 1fr; row-gap:30px }
+  .folio .evidence a:nth-child(3) { border:0; padding-left:0 }
+  .folio .cover p { max-width:95% }
+  .folio .track { padding-block:22px }
+}
+
+@media(max-width:767px) {
+  .folio .fk-show { display:block }
+  .folio .chapter { padding-block:31px }
+  .folio .cover p { max-width:100% }
+  .diagram, .folio .diagram, .project-feature .diagram { margin:22px 0 0; padding:14px 10px }
+  .diagram figcaption { font-size:11px }
+  .diagram p, .folio .diagram p, .project-feature .diagram p { font-size:14px; padding-inline:3px }
+  .project-feature .diagram { margin-bottom:20px }
+  .folio .story-part { margin-top:24px }
+  .folio .story-part+.story-part { margin-top:27px; padding-top:25px }
+  .folio .experiments .meta { margin-top:18px }
+  .folio .steps { margin-top:24px }
+  .folio .steps>div { padding-bottom:22px }
+  .folio .evidence a { padding:18px 0 }
+  .folio .evidence a:nth-child(3) { border-top:1px solid var(--line) }
+  .folio .evidence p { margin:.35em 0 .5em }
+  .folio .evidence span { font-size:15px }
+  .folio .track { padding-block:19px }
+  .folio #contact { margin-top:20px }
+  .journal .triptych .fork { width:33px; font-size:29px }
+  .project-feature, :where(.project-feature) .stages p { font-size:16px }
+  .project-feature .micro { font-size:12px }
+  .project-feature .stages>div { grid-template-columns:33px 1fr; padding:18px 0 }
+  :where(.project-feature) .stages h3 { font-size:19px }
+  .project-feature .spec { padding:16px; margin-top:18px }
+  .project-feature .sample dl div { font-size:15px }
+  :where(.project-feature) .measures { font-size:13px; padding:17px 0 }
+  :where(.project-feature) .measures>div { padding:0 6px 0 11px }
+  :where(.project-feature) .measures b { font-size:29px }
+}
+
+@media(max-width:375px) {
+  .folio .work h3 { font-size:19px }
+  :where(.project-feature) .spec-head strong { font-size:17px }
+  :where(.project-feature) .spec-head img { width:24px }
+  :where(.project-feature) .spec-head { gap:6px }
+  .project-feature .spec { padding:13px }
+  .project-feature .switches button { font-size:14px }
+  .journal .triptych .active-project h3 small { font-size:12px }
+}
+.project-feature { --sheet:var(--panel) }
+.journal .triptych.showcase>div:nth-child(3), .journal .triptych.showcase>div:nth-child(4) { padding-bottom:26px }
+:where(.project-feature) .essay { display:grid; grid-template-columns:20% 77%; gap:3%; border-bottom:1px solid var(--rule); padding:3.3cqw 0 }
+:where(.project-feature) .essay:last-child { border-bottom:0; padding-bottom:1.6cqw }
+:where(.project-feature) .essay h2, .project-feature .essay .micro+h2 { font-size:clamp(21px,2.05cqw,30px); letter-spacing:-.036em; color:var(--text); margin:0; line-height:1.35; text-wrap:balance }
+:where(.project-feature) .essay .micro { letter-spacing:.01em; font-size:13px; line-height:1.6 }
+:where(.project-feature) .essay>div { min-width:0 }
+:where(.project-feature) .essay>div>p { margin:0 0 1.05em; text-wrap:pretty }
+:where(.project-feature) .essay>div>p:last-child { margin:0 }
+:where(.project-feature) .essay .stages>div:first-child { border-top:none; padding-top:0 }
+:where(.project-feature) .essay .stages>div:last-child { border:0; padding-bottom:0 }
+:where(.project-feature) .essay .measures { margin-bottom:0; border-bottom:0; padding-bottom:0 }
+:where(.project-feature) .detail-text { padding:0 }
+:where(.project-feature) .detail-text+article { border-top:1px solid var(--rule); margin-top:1.6cqw }
+.project-feature .sample blockquote { background:transparent; border:0; padding:0; line-height:1.5 }
+.project-feature .related-r4 { margin-bottom:0 }
+.project-feature .spec-head img { object-fit:contain }
+.project-feature .spec-head { align-items:center }
+.project-feature .copy-code { border:1px solid var(--line); padding:5px 10px; background:var(--bg); color:var(--text); position:relative; cursor:pointer; border-radius:4px; font-size:13px }
+.folio .years a:first-child { padding-left:0 }
+
+@media (max-width:900px) {
+  :where(.project-feature) .essay { display:block; padding:28px 0 }
+  :where(.project-feature) .essay>div+div { margin-top:18px }
+  :where(.project-feature) .essay h2, .project-feature .essay .micro+h2 { font-size:25px }
+  :where(.project-feature) .detail-text+article { margin-top:21px }
+  .project-feature .micro { margin-bottom:6px }
+}
+
+@media(max-width:767px) {
+  .journal .triptych.showcase>div:nth-child(n) { padding:19px 0 }
+  .folio .story-part .experiments .seq { margin:11px 0; padding-block:9px }
+  .folio .experiments .meta { margin:16px 0 6px }
+  .folio .experiments .rlinks { gap:6px 15px }
+  .folio .track { padding-block:15px }
+  .folio .track>div>small { margin-top:11px }
+  .folio .chapter { padding-block:28px }
+  .folio .evidence a { padding:15px 0 }
+  .folio .steps>div { padding-bottom:17px }
+  .folio .track p, .folio .evidence p { line-height:1.68 }
+  .folio .work svg { width:29px; height:28px }
+  .project-feature .spec { margin-top:17px }
+}
+.project-detail .project-feature article pre code, .project-detail .project-feature article pre { white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; max-width:100%; font-size:15px; line-height:1.72 }
+.project-detail .project-feature article .copy-code { margin:1.9rem .8rem -4.2rem 0 }
+
+@media(max-width:760px) {
+  .project-detail .project-feature article .copy-code { display:block; float:none; margin:10px 0 -1px auto; border-bottom-left-radius:0; border-bottom-right-radius:0; border-color:var(--soft); background:var(--soft); padding:6px 14px }
+  .project-detail .project-feature article .copy-code+pre { margin-top:0; padding:14px; border-top-right-radius:0 }
+  .project-detail .project-feature article pre code, .project-detail .project-feature article pre { font-size:14px }
+}

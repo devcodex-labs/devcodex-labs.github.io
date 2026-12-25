@@ -1,3 +1,4 @@
+import { ProjectOverview } from '../components/ProjectOverview.js'
 import { SiteFooter } from '../components/Journal.js'
 import { useState, type MouseEvent } from 'react'
 import EcosystemAtlas, { ProjectRelations } from '../components/EcosystemAtlas.js'
@@ -63,6 +64,9 @@ export default function SitePageView({ locale, title, description, summary, path
   const home = kind === 'home'
   const catalog = kind && ['projects','blog','category','tag','series'].includes(kind)
   const isArchive = kind === 'category' || kind === 'tag' || kind === 'series'
+  const redesign = facts?.id==='flowkit' && facts.maturity==='in-development'
+  const devcodex = facts?.id==='devcodex'
+  const enhanced = redesign || devcodex || facts?.id==='intent-runtime'
   const projectSources = facts?.sources.filter(url => url !== facts.links.repository && url !== facts.links.docs &&
     !article?.urls?.some(link => !link.image && link.url === url)) ?? []
 
@@ -133,23 +137,33 @@ export default function SitePageView({ locale, title, description, summary, path
           <div className="intro">
             <a className="crumb" href={route('/projects/')}>← {t('All projects','全部项目')}</a>
             <h1><ProjectIcon id={id}/><span className={title.length>16?"stroke long-name":"stroke"}>{title}</span></h1>
+            {redesign && <div className="phase">{t('V2 in redesign','V2 重构中')}</div>}
             {article.leadHtml && <div className="lead" dangerouslySetInnerHTML={{__html:article.leadHtml}}/>}
             <div className="actions">
-              {facts.links.docs && <a className="ink-link" href={facts.links.docs}>{t('Read docs','阅读文档')} ↗</a>}
-              <a className="ink-link" href={facts.links.repository}>GitHub ↗</a>
+              {facts.links.docs && <a className="ink-link" href={devcodex ? facts.links.repository+(zh?'/blob/main/README.zh-CN.md':'#readme') : facts.links.docs}>{redesign?t('V2 redesign plan','V2 重构计划'):t('Read docs','阅读文档')} ↗</a>}
+              <a className="ink-link" href={facts.links.repository+(redesign?'/tree/archive/v1':'')}>{redesign?t('V1 archive','V1 归档'):'GitHub'} ↗</a>
             </div>
           </div>
           <Art name="drawing"/>
         </section>
         <div className="reader project-detail">
-          <div className="reader-content">
-            <ArticleBody document={article} zh={zh} />
+          <div className={enhanced?'reader-content project-feature':'reader-content'}>
+            {enhanced && <ProjectOverview id={facts.id} zh={zh}/>}
+            {article.html && <ArticleBody document={article} zh={zh} compactCopy={enhanced} />}
             <ProjectRelations relations={view?.relations ?? []} projects={projects} zh={zh} />
           </div>
           <aside className="toc facts"><h2 id="project-facts" tabIndex={-1}>{t('Project facts','项目资料')}</h2>
-            <dl><dt>{t('Maturity','成熟度')}</dt><dd>{factLabel(facts.maturity,zh)}</dd><dt>{t('License','许可')}</dt><dd>{facts.license.spdx ?? factLabel(facts.license.kind,zh)}</dd>
+            <dl><dt>{t('Maturity','成熟度')}</dt><dd>{redesign?t('V2 in redesign','V2 重构中'):factLabel(facts.maturity,zh)}</dd><dt>{t('License','许可')}</dt><dd>{facts.license.spdx ?? factLabel(facts.license.kind,zh)}</dd>
               <dt>{t('Distribution','分发')}</dt><dd>{factLabel(facts.distribution,zh)}</dd></dl>
-            {projectSources.length > 0 && <ul>{projectSources.map(url=><li key={url}><a href={url}>{sourceLabel(url,zh)} ↗</a></li>)}</ul>}</aside>
+            {redesign ? <ul>
+              <li><a href={facts.links.docs}>{t('V2 requirements','V2 总需求')} ↗</a></li>
+              <li><a href={facts.links.repository+'/tree/archive/v1'}>{t('V1 archive','V1 归档')} ↗</a></li>
+              <li><a href={facts.sources.find(url=>url.endsWith('/LICENSE'))}>{t('V1 license','V1 许可')} ↗</a></li>
+            </ul> : devcodex ? <ul>
+              <li><a href={facts.links.repository+'/blob/main/CHANGELOG.md'}>{t('Changelog','版本变更记录')} ↗</a></li>
+              <li><a href={facts.links.repository+'/blob/main/LICENSE'}>{t('License','软件许可')} ↗</a></li>
+              <li><a href="https://www.npmjs.com/package/devcodex">npm ↗</a></li>
+            </ul> : projectSources.length > 0 && <ul>{projectSources.map(url=><li key={url}><a href={url}>{sourceLabel(url,zh)} ↗</a></li>)}</ul>}</aside>
         </div>
       </> : kind === 'about' ? <>
         {founder && view?.portfolio ? <AboutPortfolio title={title} founder={founder} portfolio={view.portfolio} projects={projects} lang={lang} organization={source} /> : founder ? <>

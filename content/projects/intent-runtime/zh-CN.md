@@ -1,8 +1,4 @@
-将自然语言请求转化为应用可审查的结构化意图。
-
-## 用途与设计边界
-
-解析器提取目标、约束与缺失信息。遇到不明确的约束时，宿主可暂停流程，把解析结果留作后续决策的输入。模型执行器由调用方提供，结构化结果本身不会执行请求中的动作。
+把自然语言请求整理成目标、限制、变更和结构化字段，供 Node.js 应用或 MCP 服务检查。
 
 ## 上手与兼容性
 
@@ -19,10 +15,10 @@ import { Intent } from '@devcodex/intent-runtime';
 // executor 由宿主配置。
 const intent = new Intent({ language: 'en', executor });
 try {
-  const result = await intent.parse({ input: 'Find invoice 42. Do not send it.' });
+  const result = await intent.parse({ input: 'Check order 000123. Do not cancel it.' });
   const { constraints: rootConstraints, intents } = result.effective;
   console.dir({ rootConstraints, intents, issues: result.issues }, { depth: null });
 } finally { await intent.dispose(); }
 ```
 
-核对查询目标，并检查根级与各意图节点上约束的 kind 和 scope。无论解析器将禁止发送记录在哪一层，宿主都须保留这项限制。具体措辞随模型变化。宿主在分派前核对歧义与业务规则，并单独判断授权。
+请检查查询目标和禁止取消的约束。限制可能出现在根级或单条意图上。应用需要在调用工具前检查这两个位置，并独立判断操作权限。

@@ -98,7 +98,7 @@ test('studio keeps the selected projects and the daily feed separate',async()=>{
   for(const [prefix,lang] of [['','en'],['zh/','zh-CN']]){
     const html=await readFile(join(root,prefix,'index.html'),'utf8')
     const selected=[...html.matchAll(/class="row project-row" href="([^"]+)"/g)].map(x=>x[1])
-    assert.deepEqual(selected,['vextjs','monsqlize','schema-dsl','codex-bridge','devcodex','capability-graph'].map(id=>'/'+prefix+'projects/'+id+'/'))
+    assert.deepEqual(selected,['vextjs','devcodex','monsqlize','intent-runtime','codex-bridge'].map(id=>'/'+prefix+'projects/'+id+'/'))
     const latest=manifest.search[lang].filter(item=>item.kind==='post').sort((a,b)=>b.date.localeCompare(a.date)||a.path.localeCompare(b.path,'en')).slice(0,5)
     assert.deepEqual([...html.matchAll(/class="row note-row" href="([^"]+)"/g)].map(x=>x[1]),latest.map(x=>x.path))
   }
@@ -110,20 +110,27 @@ test('both About pages include the founder story, experiments and working local 
     const story = html.match(/<article class="founder-journey"[\s\S]*?<\/main>/)?.[0]
     assert(story)
     assert.equal((story.match(/<section /g) ?? []).length, 6)
-    for (const section of ['story','work','experiments','career','practice','now','contact','principles']) {
+    for (const section of ['building','story','work','experiments','career','practice','ai-2026','contact','principles','community']) {
       assert(story.includes('id="'+section+'"'),section)
     }
     const timeline = story.match(/<nav class="years"[\s\S]*?<\/nav>/)?.[0]
     assert(timeline?.includes('<a href="#experiments"><b>2023</b><span>' +
       (prefix === '/' ? 'Explored generative AI' : '开始探索 AIGC') + '</span>'))
-    assert.equal((story.match(/<a class="work"/g) ?? []).length,3)
+    assert.equal((story.match(/<a class="work"/g) ?? []).length,5)
+    assert.match(timeline, /href="#ai-2026"><b>2026<\/b>/)
+    assert.equal((story.match(/class="track"/g) ?? []).length,5)
+    assert.equal((story.match(/<time>/g) ?? []).length,4)
+    for (const label of ['FlowKit','DevCodex','Capability Graph','Intent Runtime','Codex Bridge',prefix==='/'?'webhook':'Webhook','Node.js']) {
+      assert(story.includes(label),label)
+    }
+    assert(!story.includes('class="sample"'))
     assert(story.includes('<details class="history">'))
     assert(story.includes('Rocky Shi'))
     for (const repo of ['train-your-own-voice','train-your-own-voice-model','fooocus','fooocus_models','jupyter','nodecloud']) {
       assert(story.includes('href="https://huggingface.co/shihuojian/'+repo+'"'))
     }
     for (const word of ['Clouds_CMS','ndcc_routes','NodeStack','VextJS','Fooocus','JupyterLab',
-        prefix === '/' ? 'separated vocals' : '分离人声']) assert(story.includes(word),word)
+        prefix === '/' ? 'vocal separation' : '人声分离']) assert(story.includes(word),word)
     for (const [,href] of story.matchAll(/href="([^"]+)"/g)) {
       if (href.startsWith('#')) assert(html.includes('id="'+href.slice(1)+'"'),href)
       if (href.startsWith('/')) {
@@ -131,5 +138,25 @@ test('both About pages include the founder story, experiments and working local 
         assert((await get(href)).ok,href)
       }
     }
+  }
+})
+
+test('project spotlights keep the redesign separate from published projects', async () => {
+  if (manifest.review) return
+  for (const prefix of ['', 'zh/']) {
+    const read = async slug => readFile(join(root, prefix, 'projects', slug,'index.html'),'utf8')
+    const list = await read('')
+    assert.equal((list.match(/class="line proj"/g) ?? []).length, manifest.projects.length)
+    assert.equal((list.match(/class="band group"/g) ?? []).length,6)
+    assert(list.includes('class="active-project"'))
+    const flow = await read('flowkit')
+    assert(flow.includes('archive/v1') && flow.includes('00-refactor-requirements.md'))
+    assert(flow.includes('Codex CLI') && flow.includes(prefix?'专有许可':'Proprietary'))
+    assert(!flow.includes('npm install'))
+    const coding = await read('devcodex')
+    for (const term of ['80+','GitHub Copilot','Claude Code','Cursor','devcodex status']) assert(coding.includes(term),term)
+    const intent = await read('intent-runtime')
+    assert.equal((intent.match(/class="sample"/g) ?? []).length,2)
+    assert(intent.includes('000123') && intent.includes('schema-dsl@3.0.4'))
   }
 })

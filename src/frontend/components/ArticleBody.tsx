@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from 'react'
 import type { SitePage } from '../../types/site.js'
 
-export default function ArticleBody({ document, zh }: { document: NonNullable<SitePage['document']>; zh: boolean }) {
+export default function ArticleBody({ document, zh, compactCopy = false }: { document: NonNullable<SitePage['document']>; zh: boolean; compactCopy?: boolean }) {
   const body = useRef<HTMLElement>(null)
   const id = useId().replace(/[^a-z0-9]/gi, '')
   useEffect(() => {
@@ -10,8 +10,12 @@ export default function ArticleBody({ document, zh }: { document: NonNullable<Si
       const button = window.document.createElement('button')
       button.type = 'button'
       button.className = 'copy-code'
-      button.textContent = zh ? '复制代码' : 'Copy code'
+      const label = zh ? '复制代码' : 'Copy code'
+      button.textContent = compactCopy ? (zh ? '复制' : 'Copy') : label
+      if (compactCopy) button.setAttribute('aria-label', label)
+      button.setAttribute('aria-live', 'polite')
       button.onclick = async () => {
+        button.removeAttribute('aria-label')
         try {
           await navigator.clipboard.writeText(code.textContent ?? '')
           button.textContent = zh ? '已复制' : 'Copied'
@@ -49,6 +53,6 @@ export default function ArticleBody({ document, zh }: { document: NonNullable<Si
       controls.forEach(button => button.remove())
       element?.querySelectorAll('.article-diagram').forEach(figure => figure.remove())
     }
-  }, [document.html, id, zh])
+  }, [compactCopy, document.html, id, zh])
   return <article ref={body} dangerouslySetInnerHTML={{ __html: document.html }} />
 }

@@ -392,9 +392,9 @@ test('studio selections stay stable and preserve the rest of the project catalog
   const { selected, preferred, opening } = await import('../src/frontend/features/studio.ts')
   const entries = ['extra',...opening.slice().reverse()].map(id=>({ id,maturity:'released' }))
   assert.deepEqual(preferred(entries).map(item=>item.id),[...opening,'extra'])
-  assert.deepEqual(selected(entries).map(item=>item.id),['vextjs','monsqlize','schema-dsl','codex-bridge','devcodex','capability-graph'])
+  assert.deepEqual(selected(entries).map(item=>item.id),['vextjs','devcodex','monsqlize','intent-runtime','codex-bridge'])
   entries.find(item=>item.id==='vextjs').maturity='preview'
-  assert.deepEqual(selected(entries).map(item=>item.id),['monsqlize','schema-dsl','codex-bridge','devcodex','capability-graph'])
+  assert.deepEqual(selected(entries).map(item=>item.id),['devcodex','monsqlize','intent-runtime','codex-bridge'])
 })
 
 test('article topic shortcuts are language independent and allow multiple topics',async()=>{
@@ -450,7 +450,7 @@ test('the project directory keeps all stages, including newly published projects
   assert.equal(new Set(ids).size,ids.length)
   const catalog=['new-project',...ids].map(id=>({id}))
   const groups=groupProjects(catalog.reverse())
-  assert.equal(groups.length,6)
+  assert.equal(groups.length,7)
   assert.deepEqual(groups.flatMap(g=>g.rows.map(r=>r.id)),[...ids,'new-project'])
   assert.deepEqual(groupProjects([]),[])
 })

@@ -53,17 +53,18 @@ export function Home({title,zh,projects,posts}:{title:string;zh:boolean;projects
         {posts.slice(0,5).map(item=><Row key={item.path} item={item} zh={zh} home/>)}
       </Band>}
       <Releases zh={zh} home/>
-      <Band title={zh?'正在研究':'What I’m exploring'} style="research">
-        <div className="ideas">
-          <div>
-            <h3>{zh?'AI 协作中的任务交接':'Handoffs in AI-assisted work'}</h3>
-            <p>{zh?'换一个会话，怎样保留上一次执行的进度和证据？':'How can a new session pick up the work and verify what ran in the previous one?'}</p>
-            <h3>{zh?'Node.js 应用的热重载':'Hot reload for Node.js'}</h3>
-            <p>{zh?'改动一个文件时，怎样只重载受影响的模块？':'When a file changes, how can we reload only the modules it affects?'}</p>
+      {projects.some(p=>p.id==='flowkit' && p.maturity==='in-development') &&
+        <Band title={zh?'当前重点研发':'Currently building'} style="research">
+          <div className="ideas">
+            <div>
+              <div className="micro">FLOWKIT　/　{zh?'V2 重构中':'V2 in redesign'}</div>
+              <h3>{zh?'让工作方法可以复用':'Workflows worth repeating'}</h3>
+              <p>{zh?'一次代码发布，一篇文章上线，都有不能跳过的步骤。我正在重构 FlowKit，希望让人能先审查流程，再交给 AI 按照约定执行。':'Releasing software and publishing an article both involve steps that matter. I’m rebuilding FlowKit so people can review a workflow before an AI tool follows it.'}</p>
+              <a className="go" href={prefix+'/projects/flowkit/'}>{zh?'了解 FlowKit →':'Explore FlowKit →'}</a>
+            </div>
+            <Art name="drawing"/>
           </div>
-          <Art name="drawing"/>
-        </div>
-      </Band>
+        </Band>}
       <Band title={zh?'联系我':'Get in touch'} style="contact">
         <div className="touch"><span>{zh?'有项目想法，或在使用中遇到问题？欢迎来聊聊。':'Have an idea or a question about a project? Get in touch.'}</span>
           <a className="go" href={profile}>GitHub ↗</a><a className="go" href={social}>X ↗</a>

@@ -11,15 +11,17 @@ const flags = { type: 'boolean' }
 const integer = { type: 'integer', minimum: 0 }
 const optionalDate = { ...text, pattern: '^\\d{4}-\\d{2}-\\d{2}$' }
 const year = { type: 'integer', minimum: 1000, maximum: 9999 }
+const storyEntry = obj({ title: localized, body: localized })
 const story = obj({
   displayName: text,
-  milestones: list(obj({ year, label: localized, target: { enum: ['career','story','experiments','framework'] } }), 4),
+  milestones: list(obj({ year, label: localized, target: { enum: ['career','story','experiments','framework','ai-2026'] } }), 5),
   selected: list(obj({ project: id, summary: localized }), 1),
   journey: list(localized, 2), question: localized, feature: localized, lead: localized,
-  history: list(obj({ period: localized, body: localized }), 1), caption: localized,
-  topics: list(obj({ title: localized, body: localized, projects: list(id, 1) }), 1),
-  experiments: list(obj({ id: { enum: ['train-your-own-voice','fooocus'] }, title: localized, body: localized }), 1),
-  now: list(localized, 1), contact: localized,
+  focus: list(localized, 2), servicesIntro: localized, timelineIntro: localized,
+  timeline: list(obj({ project: id, date: localized, body: localized }), 1),
+  tracks: list(obj({ period: text, personal: storyEntry, career: storyEntry }), 1),
+  records: list(obj({ title: localized, note: localized, body: localized, link: localized, url }), 1),
+  experiments: list(obj({ id: { enum: ['train-your-own-voice','fooocus'] }, title: localized, steps: list(localized, 1), body: localized }), 1),
 })
 const portfolioFields = {
   visibility: { enum: ['review','public'] },

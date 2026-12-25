@@ -195,7 +195,7 @@ export default function Catalog({ view, zh, project, archive, onQueryChange }: {
   const searchLabel=project?t('Search projects','搜索项目'):t('Search articles','搜索文章')
   return <div className="journal">
     {project?<ProjectHighlights zh={zh} items={entries}/>:!archive && <ArticleFocus zh={zh} view={view}/>}
-    <div className={project?'pickbar':'blogbar'}>
+    <div id={project?'catalog-start':undefined} className={project?'pickbar':'blogbar'}>
       <h2>{project?t('Project directory','项目目录'):archive?t('Articles','文章'):t('All articles','全部文章')}</h2>
       {project && <div className="options21">
         {([['all',t('All','全部'),entries.length],['released',t('Released','已发布'),released],

@@ -65,9 +65,11 @@ function checkPortfolio(portfolio, projects) {
     unique(portfolio.story.milestones.map(row => row.year), 'milestone year')
     unique(portfolio.story.selected.map(row => row.project), 'featured project')
     for (const row of portfolio.story.selected) requireRef(bilingualProjects, row.project, 'portfolio bilingual project')
-    for (const topic of portfolio.story.topics) {
-      for (const id of topic.projects) requireRef(bilingualProjects, id, 'portfolio bilingual project')
-    }
+    unique(portfolio.story.timeline.map(row => row.project), 'timeline project')
+    unique(portfolio.story.tracks.map(row => row.period), 'career period')
+    unique(portfolio.story.records.map(row => row.url), 'community record')
+    for (const row of portfolio.story.timeline) requireRef(bilingualProjects, row.project, 'portfolio bilingual project')
+    requireRef(bilingualProjects, 'flowkit', 'portfolio bilingual project')
   }
   for (const entry of portfolio.expertise) {
     if (!entry.projects.length && !entry.cases.length) fail('Portfolio expertise requires a project or case: ' + entry.id)

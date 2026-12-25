@@ -1,8 +1,4 @@
-Turn a natural-language request into a structured intent for an application to inspect.
-
-## Use cases and boundaries
-
-The parser extracts goals, constraints and missing information. A host can hold a workflow when a constraint is unclear and retain the result as an input to a later decision. A selected model executor is supplied by the caller. The structured output alone does not perform the requested action.
+Turn a request into goals, constraints, changes and structured fields that a Node.js app or MCP server can inspect.
 
 ## Getting started and compatibility
 
@@ -19,10 +15,10 @@ import { Intent } from '@devcodex/intent-runtime';
 // executor is the model executor configured by the host.
 const intent = new Intent({ language: 'en', executor });
 try {
-  const result = await intent.parse({ input: 'Find invoice 42. Do not send it.' });
+  const result = await intent.parse({ input: 'Check order 000123. Do not cancel it.' });
   const { constraints: rootConstraints, intents } = result.effective;
   console.dir({ rootConstraints, intents, issues: result.issues }, { depth: null });
 } finally { await intent.dispose(); }
 ```
 
-Check for the lookup goal and inspect the constraint kind and scope at both the root and the intent nodes. For this request, the host must preserve the prohibition against sending the invoice wherever the parser records it. Model wording can vary. The host checks ambiguity and business rules and makes a separate authorization decision before dispatch.
+Check for both the lookup goal and the instruction to leave the order intact. A constraint can appear at the root or on an individual intent. The application should check both places and handle authorization separately.

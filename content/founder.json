@@ -10,8 +10,8 @@
   "portfolio": {
     "visibility": "public",
     "headline": {
-      "en": "I created VextJS, a Node.js framework, and Codex Bridge, an AI developer tool. I turn proven engineering practices into reusable infrastructure.",
-      "zh-CN": "我开发了 Node.js 框架 VextJS 和 AI 开发工具 Codex Bridge。我希望把成熟的工程实践转化为可复用的基础设施。"
+      "en": "I’ve spent over a decade building software. I’ve led teams, founded a company and kept building open-source projects along the way. From Node.js frameworks to AI tools, I turn proven practices into reusable infrastructure.",
+      "zh-CN": "我做了十多年软件研发，带过团队，也曾创业。工作之外，我一直在做开源项目。从 Node.js 框架到 AI 开发工具，我希望把成熟的工程实践转化为可复用的基础设施。"
     },
     "profile": {
       "en": "Software architect & open-source developer",
@@ -628,199 +628,99 @@
     "story": {
       "journey": [
         {
-          "en": "I started building websites for clients in 2015. I wrote the code, deployed it and handled backups. Later, I led a team building publishing tools, campaign sites and mini programs. The products changed, but much of the work stayed the same.",
-          "zh-CN": "2015 年，我开始给客户建网站，从写代码到部署、备份都自己做。后来带团队做新媒体工具，项目从网站变成了内容后台、活动系统和小程序，很多工作却在重复。"
+          "en": "I used to handle everything from building client websites to deployment and backups. As I started leading a team, I kept the site builders, admin templates and reusable endpoints we could carry into the next project.",
+          "zh-CN": "早年给客户建站，部署和备份都得自己做。后来我带团队做运营工具，从拖拽建站、后台模板到通用接口，开始把下个项目还会用到的东西单独留下来。"
         },
         {
-          "en": "In 2017, I tried building a drag-and-drop site editor, wrote a React admin template and extended ThinkJS 3 with a CMS API. In 2018, I built backend APIs with hapi. A year later, I put the backend logic I kept reusing into hapi-think. That gave me a head start on the next project.",
-          "zh-CN": "2017 年，我试过拖拽建站，写过 React 后台模板，也在 ThinkJS 3 上扩展过 CMS 接口。2018 年，我用 hapi 封装后端接口，第二年又把常用的后端逻辑整理成 hapi-think。下一个项目开工时，总算有了一套能接着用的代码。"
+          "en": "I started using Next.js for pages in Clouds_CMS. In NodeCloud, I wanted routes to go live the instant someone saved them. I extracted dynamic routing into ndcc_routes in May 2024 and published NodeStack (ndsk) on npm in July.",
+          "zh-CN": "做 Clouds_CMS 时，我开始用 Next.js 写页面。到了 NodeCloud，我希望一条路由在后台保存后立即生效。2024 年 5 月，我先把动态路由做成 ndcc_routes，7 月在 npm 上发布 NodeStack（ndsk）。"
+        },
+        {
+          "en": "Today, APIs and server-rendered pages in VextJS can share routing and business logic.",
+          "zh-CN": "今天，VextJS 的 API 和服务端渲染页面可以共用一套路由和业务逻辑。"
         }
       ],
       "question": {
-        "en": "Why build my own full-stack framework?",
+        "en": "Why build my own framework?",
         "zh-CN": "为什么自己写一个全栈框架？"
       },
       "feature": {
-        "en": "Then I wanted route changes to go live the moment someone clicked Save. Getting Next.js and hapi to agree on routing and form submissions took work, and performance was a problem. I built ndsk so pages and APIs could share the same routing model. In 2025, I rewrote it as VextJS.",
-        "zh-CN": "后来我想让新路由一保存就生效。那时用 Next.js 和 hapi，路由更新、表单提交和性能都让我费了不少心思。我索性自己写了 ndsk，把页面渲染和接口处理放在一起设计。2025 年重写它时，我给它取了个新名字，VextJS。"
+        "en": "Dynamic routes, form submissions and rendering performance kept me debugging the boundary between Next.js and my Node.js backend. I designed pages and endpoints together in ndsk. In 2025 I rewrote it as VextJS.",
+        "zh-CN": "后来，动态路由、表单提交和渲染性能让我在 Next.js 与 Node.js 后端之间反复调试。我索性把页面和接口放在一起设计，写出了 ndsk。2025 年重写框架时，我给它取了个新名字，VextJS。"
       },
       "lead": {
-        "en": "When I ran a small software company, even adding a form field meant waiting for changes to the API and the page. I built NodeCloud so frontend developers and business users could configure fields, endpoints and permissions themselves.",
-        "zh-CN": "创业时，客户想给表单加一个字段，往往要等后端改接口、前端改页面，小团队的时间就花在这些来回上。我做 NodeCloud，是想让前端和业务同事自己就能配置字段、接口和权限。"
+        "en": "When I ran a small software company, adding one form field could mean changing both an API and a page. I built NodeCloud so the team could configure fields, endpoints and permissions directly.",
+        "zh-CN": "创业时，客户想给表单加一个字段，后端得改接口，前端再改页面。我做 NodeCloud 低代码后端平台，就是想让团队能直接配置字段、接口和权限。"
       },
-      "history": [
-        {
-          "period": {
-            "en": "2020–2021",
-            "zh-CN": "2020–2021"
-          },
-          "body": {
-            "en": "I started Clouds_CMS in 2020. By 2021, I was using Next.js for pages and hapi for backend requests. I kept that pairing when I built NodeCloud.",
-            "zh-CN": "2020 年，我开始做 Clouds_CMS。到 2021 年，我用 Next.js 写页面，用 hapi 处理后端请求。后来做 NodeCloud 时，我沿用了这套组合。"
-          }
-        },
-        {
-          "period": {
-            "en": "Spring 2024",
-            "zh-CN": "2024 上半年"
-          },
-          "body": {
-            "en": "I wanted to edit a route in the admin panel, hit save and use it immediately. Getting Next.js and hapi to agree on route updates and form POSTs took repeated work. Performance was also an issue for this application. I began thinking about building a full-stack framework of my own.",
-            "zh-CN": "我想在后台改一条路由，保存后就能用。为了让 Next.js 和 hapi 配合好，我得反复处理路由更新、表单提交和 POST 数据传递。再加上当时的性能问题，我开始考虑自己写一个全栈框架。"
-          }
-        },
-        {
-          "period": {
-            "en": "May 2024",
-            "zh-CN": "2024.05"
-          },
-          "body": {
-            "en": "I published ndcc_routes so routes could change without restarting the server. Next, I wanted to design page rendering and API handling together.",
-            "zh-CN": "我把动态路由单独做成了 ndcc_routes。改路由不用再重启服务。接下来，我想把页面渲染和接口处理放在一起设计。"
-          }
-        },
-        {
-          "period": {
-            "en": "Jul 2024",
-            "zh-CN": "2024.07"
-          },
-          "body": {
-            "en": "I released NodeStack (ndsk) on npm. I kept hapi and used React for rendering. In September I submitted ndsk to the hapi plugin directory. The listing was merged the following July.",
-            "zh-CN": "我在 npm 上发布了 NodeStack（ndsk），保留 hapi，用 React 渲染页面。那年 9 月，我向 hapi 开发者网站提交了收录申请。次年 7 月，ndsk 进入了插件目录。"
-          }
-        },
-        {
-          "period": {
-            "en": "2025",
-            "zh-CN": "2025"
-          },
-          "body": {
-            "en": "While maintaining ndsk, I began a rewrite that became VextJS. An endpoint returning JSON and a server-rendered React page can share a routing model and call the same business logic.",
-            "zh-CN": "我在维护 ndsk 的同时重写了框架，取名 VextJS。一个返回 JSON 的接口和一个由服务端渲染的 React 页面，可以共用一套路由，调用同一份业务逻辑。"
-          }
-        },
-        {
-          "period": {
-            "en": "2026",
-            "zh-CN": "2026"
-          },
-          "body": {
-            "en": "I still work through questions like this one. Should plugins get a ready event when the routes directory is empty? I decided to emit it after every successful scan, so a plugin can tell an empty result from a scan that hasn’t finished.",
-            "zh-CN": "最近，一个空的路由目录又让我琢磨了一番。没找到路由，要通知插件吗？我决定只要扫描成功就通知。这样，插件就能分清「没有路由」和「还没扫完」。"
-          }
-        }
-      ],
-      "caption": {
-        "en": "I published 118 versions of @ndsk/ndsk between July 2024 and September 2025. The project is archived. Development continues in VextJS.",
-        "zh-CN": "从 2024 年 7 月到 2025 年 9 月，@ndsk/ndsk 共发布了 118 个版本。ndsk 已归档，后续开发在 VextJS 继续。"
-      },
-      "topics": [
-        {
-          "title": {
-            "en": "Data access and validation",
-            "zh-CN": "数据访问与校验"
-          },
-          "body": {
-            "en": "I once built an adapter that translated MongoDB queries into SQL. With monSQLize, I kept MongoDB’s native query syntax and moved connection, transaction and cache management into the library. I use schema-dsl to share field rules across entry points.",
-            "zh-CN": "我做过把 MongoDB 查询转换成 SQL 的适配器。在 monSQLize 里，我选择保留 MongoDB 原生查询方式，把连接、事务和缓存交给库管理。字段规则则可以用 schema-dsl 单独定义，给不同入口复用。"
-          },
-          "projects": [
-            "monsqlize",
-            "schema-dsl",
-            "cachehub"
-          ]
-        },
-        {
-          "title": {
-            "en": "Standalone components",
-            "zh-CN": "可以单独使用的组件"
-          },
-          "body": {
-            "en": "Why switch frameworks just to add rate limiting? I maintain rate limiting and authorization as separate components. For configuration and tracing, VextJS projects can opt into Nacos and OpenTelemetry.",
-            "zh-CN": "如果一个项目只需要限流，为什么要让它换掉整个框架？我把限流和权限校验拆成独立组件。需要配置管理和链路追踪时，VextJS 也可以按需接入 Nacos 和 OpenTelemetry。"
-          },
-          "projects": [
-            "permission-core",
-            "flex-rate-limit",
-            "nacos",
-            "opentelemetry"
-          ]
-        },
-        {
-          "title": {
-            "en": "AI-assisted development",
-            "zh-CN": "AI 辅助研发"
-          },
-          "body": {
-            "en": "I often discuss a change in ChatGPT and work on the code locally. When I start a new session, how do I know what changed and which tests passed? DevCodex keeps the task context. Codex Bridge connects the conversation to Codex on my machine and brings the results back.",
-            "zh-CN": "我经常在 ChatGPT 里讨论方案，回到本机改代码。换个会话，怎么知道上次改了什么、哪些测试通过了？我用 DevCodex 保留任务上下文，用 Codex Bridge 把对话接到本机的 Codex，再把执行结果带回来。"
-          },
-          "projects": [
-            "devcodex",
-            "codex-bridge",
-            "task-lifecycle"
-          ]
-        },
-        {
-          "title": {
-            "en": "Agents and knowledge retrieval",
-            "zh-CN": "Agent 与知识检索"
-          },
-          "body": {
-            "en": "What did the user already specify, and what should the agent ask next? I use Intent Runtime to clarify missing details and Capability Graph to discover available tools. I’m still exploring what to keep from a document and how to retrieve it when it matters.",
-            "zh-CN": "一句需求里，哪些信息已经说清楚了，哪些还需要追问？我用 Intent Runtime 处理需要追问的细节，用 Capability Graph 找出可用的工具。至于文档里哪些信息值得长期保留、以后又该怎么找回来，我还在探索。"
-          },
-          "projects": [
-            "intent-runtime",
-            "capability-graph",
-            "extraction-runtime"
-          ]
-        }
-      ],
       "experiments": [
         {
           "id": "train-your-own-voice",
           "title": {
-            "en": "train-your-own-voice",
-            "zh-CN": "train-your-own-voice"
+            "en": "Voice training API",
+            "zh-CN": "声音模型训练 API"
           },
+          "steps": [
+            {
+              "en": "Upload",
+              "zh-CN": "上传音频"
+            },
+            {
+              "en": "Preprocess",
+              "zh-CN": "分离与预处理"
+            },
+            {
+              "en": "Extract features",
+              "zh-CN": "特征提取"
+            },
+            {
+              "en": "Train & store",
+              "zh-CN": "训练归档"
+            }
+          ],
           "body": {
-            "en": "In October and November 2023, I used Node.js to coordinate the steps in train-your-own-voice. After an upload, the service separated vocals, extracted pitch and other features, then started training. I also added a check for GPU memory errors and packaged the results for download.",
-            "zh-CN": "2023 年 10 月到 11 月，我在 train-your-own-voice 里用 Node.js 调度训练任务。上传一段音频后，服务会分离人声、提取音高和其他特征，再启动训练。我还加了显存不足的判断，把训练结果打包，方便下载。"
+            "en": "I built a Node.js training API. After an upload, the service coordinates Python jobs for vocal separation, preprocessing, feature extraction and training. Each stage passes files through object storage before the model is archived.",
+            "zh-CN": "我用 Node.js 把声音模型训练做成 API。应用上传音频后，服务调度 Python 任务，完成人声分离、预处理、特征提取和训练。各阶段通过对象存储交接文件，最后归档模型。"
           }
         },
         {
           "id": "fooocus",
           "title": {
-            "en": "Fooocus & JupyterLab",
-            "zh-CN": "Fooocus & JupyterLab"
+            "en": "Fooocus image API",
+            "zh-CN": "Fooocus 图像生成 API"
           },
+          "steps": [
+            {
+              "en": "Submit async job",
+              "zh-CN": "提交异步请求"
+            },
+            {
+              "en": "Queue",
+              "zh-CN": "任务入队"
+            },
+            {
+              "en": "Poll or receive a callback",
+              "zh-CN": "查询进度或接收回调"
+            }
+          ],
           "body": {
-            "en": "In March 2024, I experimented with image generation in Fooocus. I wrote a startup script that checked the model directory and downloaded only the missing files for tasks such as inpainting and upscaling. I also packaged JupyterLab in Docker so I could reuse the same notebook environment.",
-            "zh-CN": "2024 年 3 月，我用 Fooocus 尝试图像生成。局部重绘、图片放大各有要用的模型，换台机器就得重新整理。我写了启动脚本，先检查目录，只下载缺少的文件。同一时期，我也用 Docker 封装了 JupyterLab，方便复用实验环境。"
+            "en": "I integrated Fooocus for text-to-image generation, upscaling, inpainting and outpainting. Callers can wait for results or get a job ID, check progress or receive image URLs and seeds via webhook.",
+            "zh-CN": "我把 Fooocus 接入应用，开放文生图、放大、局部重绘和扩图 API。调用方可以等待结果，也可以先拿到任务 ID，查询进度或通过 Webhook 接收图片地址与生成种子。"
           }
         }
       ],
-      "now": [
-        {
-          "en": "When does past experience still apply?",
-          "zh-CN": "换个项目，过去的经验还管用吗？"
-        },
-        {
-          "en": "I’m turning recurring code review decisions into reusable skills. The hard part is teaching a tool to recognize when an old lesson no longer fits.",
-          "zh-CN": "我在尝试把代码复审中反复用到的判断整理成开发技能。最难的部分，是让工具知道一条经验在什么情况下应该放下。"
-        }
-      ],
-      "contact": {
-        "en": "Using one of my projects or taking a different approach? I’d love to hear from you.",
-        "zh-CN": "在用我的项目，或有不同的设计思路？欢迎来聊聊。"
-      },
       "selected": [
         {
           "project": "vextjs",
           "summary": {
-            "en": "An API returning JSON and a server-rendered React page can share the same business logic.",
-            "zh-CN": "同一份业务逻辑，既能给接口返回 JSON，也能给服务端渲染的 React 页面使用。"
+            "en": "Build APIs and server-rendered pages with one routing model. Share business logic, validation and types across both.",
+            "zh-CN": "用同一套路由构建 API 和服务端渲染的页面，让两者共用业务逻辑、数据校验与类型定义。"
+          }
+        },
+        {
+          "project": "devcodex",
+          "summary": {
+            "en": "Give Codex, Claude Code and other coding tools a shared engineering process. Choose workflows and skills for the task and verify each acceptance criterion.",
+            "zh-CN": "让 Codex、Claude Code 等编码工具共用一套研发流程，按任务选择工作流和技能，逐项核对验收结果。"
           }
         },
         {
@@ -831,10 +731,17 @@
           }
         },
         {
+          "project": "intent-runtime",
+          "summary": {
+            "en": "Turn requests into goals, constraints, changes and open questions that applications can inspect before calling tools.",
+            "zh-CN": "将自然语言整理为目标、约束、变更与待确认的信息，让应用在调用工具前掌握完整的请求。"
+          }
+        },
+        {
           "project": "codex-bridge",
           "summary": {
-            "en": "Discuss a change in ChatGPT, run it with Codex locally, and bring the changes and test results back into the conversation.",
-            "zh-CN": "在 ChatGPT 里讨论方案，交给本机的 Codex 执行，再把改动和验证结果带回对话。"
+            "en": "Send an agreed task to Codex on a computer or server. Follow progress, resume the work and review the results in the same conversation.",
+            "zh-CN": "把对话中确认的任务交给指定电脑或服务器上的 Codex，在原对话中跟进进度、续接任务并核对结果。"
           }
         }
       ],
@@ -870,9 +777,276 @@
             "zh-CN": "推出全栈框架 VextJS"
           },
           "target": "framework"
+        },
+        {
+          "year": 2026,
+          "label": {
+            "en": "AI & workflows",
+            "zh-CN": "AI 工程与工作流"
+          },
+          "target": "ai-2026"
         }
       ],
-      "displayName": "Rocky Shi"
+      "displayName": "Rocky Shi",
+      "focus": [
+        {
+          "en": "Why should I have to explain a proven process all over again every time I ask an AI tool to follow it?",
+          "zh-CN": "一套经过反复验证的工作方法，为什么每次交给 AI，都得从头解释？"
+        },
+        {
+          "en": "I’m rebuilding FlowKit so people can describe a workflow in plain language, review its steps, dependencies and acceptance criteria, then let an AI tool run it. Next time, the same workflow can take new inputs.",
+          "zh-CN": "我正在重构 FlowKit。我的目标是让人可以用自然语言描述一套流程，先检查步骤、依赖和验收条件，再交给 AI 工具执行。下一次，换一份输入就能接着用。"
+        }
+      ],
+      "servicesIntro": {
+        "en": "When I began working with generative AI in 2023, two questions kept coming up. How do files move between training stages? How does an app know a long image job is done?",
+        "zh-CN": "2023 年开始探索 AIGC 时，我很快遇到了两个问题。训练要分好几步，文件怎么交接？一张图要等很久，应用怎么知道它画完了？"
+      },
+      "timelineIntro": {
+        "en": "When I hand work to AI, I still want to know which requirements it understood, what tools it can use and how I can tell the job is done. In 2026 I tackled those questions in separate projects.",
+        "zh-CN": "把任务交给 AI 之后，我还是想知道，它理解了哪些要求，准备调用什么工具，最后又凭什么说做完了？这一年，我把这些问题拆开来解决。"
+      },
+      "timeline": [
+        {
+          "project": "devcodex",
+          "date": {
+            "en": "2026.04　v1.0 rewrite",
+            "zh-CN": "2026.04　v1.0 重构"
+          },
+          "body": {
+            "en": "Share one development process across AI coding tools.",
+            "zh-CN": "让不同的 AI 编码工具沿用同一套研发方法。"
+          }
+        },
+        {
+          "project": "capability-graph",
+          "date": {
+            "en": "2026.09　v1.0 release",
+            "zh-CN": "2026.09　v1.0 发布"
+          },
+          "body": {
+            "en": "Discover what a tool does, when it applies and what it needs.",
+            "zh-CN": "让应用查到工具的用途、适用条件和依赖。"
+          }
+        },
+        {
+          "project": "intent-runtime",
+          "date": {
+            "en": "2026.10　v1.0 release",
+            "zh-CN": "2026.10　v1.0 发布"
+          },
+          "body": {
+            "en": "Keep the goal, limits and missing details together.",
+            "zh-CN": "保留请求中的目标、限制与还需要追问的细节。"
+          }
+        },
+        {
+          "project": "codex-bridge",
+          "date": {
+            "en": "2026.12　v1.0.1 release",
+            "zh-CN": "2026.12　v1.0.1 发布"
+          },
+          "body": {
+            "en": "Hand work from a conversation to Codex on a real device.",
+            "zh-CN": "把对话中确认的任务交给真实设备上的 Codex。"
+          }
+        }
+      ],
+      "tracks": [
+        {
+          "period": "2026",
+          "personal": {
+            "title": {
+              "en": "AI engineering and workflows",
+              "zh-CN": "AI 工程与工作流"
+            },
+            "body": {
+              "en": "I built AI engineering tools and agent components. I’m redesigning FlowKit and exploring task recovery and context management.",
+              "zh-CN": "开发 AI 工程工具和 Agent 组件，重构 FlowKit。也在探索 Agent 任务恢复和上下文管理。"
+            }
+          },
+          "career": {
+            "title": {
+              "en": "AI applications and commerce",
+              "zh-CN": "AI 应用与商业系统"
+            },
+            "body": {
+              "en": "On a product team, I integrated document recognition, extraction and translation services and worked on payments, subscriptions and account entitlements.",
+              "zh-CN": "在团队项目中，我参与文档识别、结构化提取和翻译服务的接入，以及支付、订阅和账户权益的后端开发。"
+            }
+          }
+        },
+        {
+          "period": "2025",
+          "personal": {
+            "title": {
+              "en": "Framework and data tools",
+              "zh-CN": "重写框架，补齐数据工具"
+            },
+            "body": {
+              "en": "I rewrote ndsk as VextJS and built monSQLize, schema-dsl and cacheHub for data access, validation and caching.",
+              "zh-CN": "重写 ndsk，推出 VextJS。用 monSQLize、schema-dsl 和 cacheHub 复用数据访问、校验和缓存逻辑。"
+            }
+          },
+          "career": {
+            "title": {
+              "en": "Transactions and AI products",
+              "zh-CN": "交易系统与 AI 应用"
+            },
+            "body": {
+              "en": "I worked on order reconciliation and recovery across providers, then moved into backend development for AI products.",
+              "zh-CN": "处理多渠道订单核对与异常恢复，随后参与 AI 产品的后端开发。"
+            }
+          }
+        },
+        {
+          "period": "2023–2024",
+          "personal": {
+            "title": {
+              "en": "Media APIs and ndsk",
+              "zh-CN": "声音、图像与全栈框架"
+            },
+            "body": {
+              "en": "I exposed voice training and image generation through APIs and started building ndsk.",
+              "zh-CN": "将训练和图像生成开放为 API，开始独立开发 ndsk。"
+            }
+          },
+          "career": {
+            "title": {
+              "en": "Founder and technical lead",
+              "zh-CN": "创业与产品交付"
+            },
+            "body": {
+              "en": "I led delivery and development of the NodeCloud low-code backend. In 2024, I also started working on transaction systems.",
+              "zh-CN": "带团队交付产品，主导 NodeCloud 低代码后端平台研发。2024 年也开始参与交易系统开发。"
+            }
+          }
+        },
+        {
+          "period": "2019–2022",
+          "personal": {
+            "title": {
+              "en": "Reusable APIs and platforms",
+              "zh-CN": "从通用接口到平台"
+            },
+            "body": {
+              "en": "I built reusable endpoints and Clouds_CMS, turning recurring requests into configuration.",
+              "zh-CN": "从复用后端接口，到开发 Clouds_CMS，逐步把重复需求做成配置。"
+            }
+          },
+          "career": {
+            "title": {
+              "en": "Starting a company",
+              "zh-CN": "创办科技公司"
+            },
+            "body": {
+              "en": "I founded a software company in 2019 and led a small team from architecture through delivery.",
+              "zh-CN": "2019 年创业，从产品架构到项目交付，和小团队一起解决不同客户的需求。"
+            }
+          }
+        },
+        {
+          "period": "2015–2018",
+          "personal": {
+            "title": {
+              "en": "Early reusable tools",
+              "zh-CN": "第一批可复用的工具"
+            },
+            "body": {
+              "en": "I built a drag-and-drop site builder, React admin templates and ThinkJS 3 extensions.",
+              "zh-CN": "做过拖拽建站、React 后台模板和 ThinkJS 3 接口扩展。"
+            }
+          },
+          "career": {
+            "title": {
+              "en": "From building sites to leading a team",
+              "zh-CN": "从独立交付到带团队"
+            },
+            "body": {
+              "en": "I started with corporate websites, deployments and backups, then led a team building publishing tools.",
+              "zh-CN": "从企业网站、部署和备份做起，后来带团队开发新媒体运营工具。"
+            }
+          }
+        }
+      ],
+      "records": [
+        {
+          "title": {
+            "en": "hapi.dev",
+            "zh-CN": "hapi.dev"
+          },
+          "note": {
+            "en": "#542",
+            "zh-CN": "#542"
+          },
+          "body": {
+            "en": "I submitted ndsk for the hapi developer directory in 2024. The entry was merged in 2025 under Templating.",
+            "zh-CN": "2024 年提交 ndsk 收录申请，2025 年合并到 hapi 开发者网站的模板分类。"
+          },
+          "link": {
+            "en": "View merged PR ↗",
+            "zh-CN": "查看合并记录 ↗"
+          },
+          "url": "https://github.com/hapijs/hapi.dev/pull/542"
+        },
+        {
+          "title": {
+            "en": "118",
+            "zh-CN": "118"
+          },
+          "note": {
+            "en": "versions",
+            "zh-CN": "个版本"
+          },
+          "body": {
+            "en": "From July 2024 to September 2025, I published 118 versions of @ndsk/ndsk. Development continues in VextJS.",
+            "zh-CN": "2024 年 7 月至 2025 年 9 月，@ndsk/ndsk 在 npm 上留下了 118 个版本。后续研发在 VextJS 继续。"
+          },
+          "link": {
+            "en": "Version history ↗",
+            "zh-CN": "查看版本历史 ↗"
+          },
+          "url": "https://www.npmjs.com/package/@ndsk/ndsk?activeTab=versions"
+        },
+        {
+          "title": {
+            "en": "DevCodex",
+            "zh-CN": "DevCodex"
+          },
+          "note": {
+            "en": "v1.20.7",
+            "zh-CN": "v1.20.7"
+          },
+          "body": {
+            "en": "From the v1.0 rewrite through v1.20.7, the repository documents 111 versions.",
+            "zh-CN": "从 v1.0 重构到 v1.20.7，仓库积累了 111 份版本变更记录。"
+          },
+          "link": {
+            "en": "Changelog ↗",
+            "zh-CN": "查看变更日志 ↗"
+          },
+          "url": "https://github.com/devcodex-labs/devcodex/blob/main/CHANGELOG.md"
+        },
+        {
+          "title": {
+            "en": "Intent Runtime",
+            "zh-CN": "Intent Runtime"
+          },
+          "note": {
+            "en": "v3",
+            "zh-CN": "v3"
+          },
+          "body": {
+            "en": "The first stable release shipped in October 2026, followed by 3.0.0 in December. It runs in Node.js apps and MCP servers.",
+            "zh-CN": "2026 年 10 月发布首个稳定版本，12 月发布 3.0.0。可以在 Node.js 应用和 MCP 服务中使用。"
+          },
+          "link": {
+            "en": "Release notes ↗",
+            "zh-CN": "查看发布记录 ↗"
+          },
+          "url": "https://github.com/devcodex-labs/intent-runtime/releases/tag/v3.0.0"
+        }
+      ]
     }
   }
 }

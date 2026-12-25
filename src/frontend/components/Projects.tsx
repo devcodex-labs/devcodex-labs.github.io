@@ -5,29 +5,44 @@ import { Band,arrow,organization } from './Journal.js'
 import { ProjectIcon } from './Studio.js'
 
 type Props = { items:CatalogItem[]; zh:boolean }
-const highlights=[
-  ['vextjs','Build APIs and server-rendered pages with one route model. Share definitions across validation, docs and clients.','用同一套路由构建 API 和服务端渲染页面，让校验、文档和客户端共用一份定义。'],
-  ['monsqlize','Keep native MongoDB queries while managing connections, transactions, caching and concurrency.','保留 MongoDB 原生查询语义，统一处理连接、事务、缓存与并发请求。'],
-  ['codex-bridge','Plan in ChatGPT, run tasks with Codex on your machine and bring the results back for review.','在 ChatGPT 中讨论方案，由本机 Codex 执行并带回结果，方便继续复核。']
+const highlights = [
+  ["vextjs", "Build APIs and server-rendered pages with one routing model. Share business logic, validation and types across both.", "用同一套路由构建 API 和服务端渲染的页面，让两者共用业务逻辑、数据校验与类型定义。"],
+  ["devcodex", "Give Codex, Claude Code and other coding tools a shared engineering process. Choose workflows and skills for the task and verify each acceptance criterion.", "让 Codex、Claude Code 等编码工具共用一套研发流程，按任务选择工作流和技能，逐项核对验收结果。"],
+  ["monsqlize", "Keep native MongoDB queries and reuse connection management, transactions and caching across projects.", "保留 MongoDB 原生查询的写法，让连接管理、事务和缓存可以跨项目复用。"],
+  ["intent-runtime", "Turn requests into goals, constraints, changes and open questions that applications can inspect before calling tools.", "将自然语言整理为目标、约束、变更与待确认的信息，让应用在调用工具前掌握完整的请求。"],
+  ["codex-bridge", "Send an agreed task to Codex on a computer or server. Follow progress, resume the work and review the results in the same conversation.", "把对话中确认的任务交给指定电脑或服务器上的 Codex，在原对话中跟进进度、续接任务并核对结果。"],
 ] as const
-export function ProjectHighlights({items,zh}:Props){
-  const docs={
-    vextjs:['/vextjs/'+(zh?'zh/':''),zh?'快速开始':'Quick start'],
-    monsqlize:['/monSQLize/',zh?'使用文档':'Documentation'],
-    'codex-bridge':[organization+'/codex-bridge#readme',zh?'接入指南':'Setup guide']
+export function ProjectHighlights({items,zh}:Props) {
+  const docs = {
+    vextjs: '/vextjs/'+(zh?'zh/':''),
+    devcodex: organization+'/devcodex'+(zh?'/blob/main/README.zh-CN.md':'#readme'),
+    monsqlize: '/monSQLize/',
+    'intent-runtime': '/intent-runtime/'+(zh?'zh/':''),
+    'codex-bridge': organization+'/codex-bridge#readme',
   }
+  const focus = items.find(p=>p.id==='flowkit' && p.maturity==='in-development')
   return <section className="leading">
-    <div className="headingline"><h2>{zh?'代表项目':'Selected work'}</h2><a className="go" href="#connections">{zh?'技术生态':'Ecosystem'} →</a></div>
-    <div className="triptych">{highlights.map(([id,en,cn])=>{
-      const item=items.find(p=>p.id===id && p.maturity==='released')
-      if(!item) return null
-      const [url,label]=docs[id]
-      return <div key={id}>
-        <h3><ProjectIcon id={id}/><a href={item.path}>{item.title}</a></h3>
-        <p>{zh?cn:en}</p>
-        <div><a className="go" href={url}>{label} ↗</a><a className="go" href={item.path}>{zh?'项目详情':'Project details'} →</a></div>
-      </div>
-    })}</div>
+    <div className="headingline"><h2>{zh?'代表作品':'Selected work'}</h2>
+      <a className="go" href="#catalog-start">{zh?'查看分类 ↓':'Browse categories ↓'}</a></div>
+    <div className="triptych showcase">
+      {highlights.map(([id,en,cn])=>{
+        const item=items.find(p=>p.id===id && p.maturity==='released')
+        return item && <div key={id}>
+          <h3><ProjectIcon id={id}/><a href={item.path}>{item.title}</a></h3>
+          <p>{zh?cn:en}</p>
+          <div><a className="go" href={docs[id]}>{zh?'使用文档':'Documentation'} ↗</a>
+            <a className="go" href={item.path}>{zh?'项目详情':'Project details'} →</a></div>
+        </div>
+      })}
+      {focus && <div className="active-project">
+        <h3><svg className="fork" viewBox="0 0 42 36" fill="none" stroke="currentColor" strokeWidth="2.3" aria-hidden="true">
+          <rect x="3" y="13" width="10" height="10" rx="2"/><rect x="28" y="3" width="10" height="10" rx="2"/>
+          <rect x="28" y="23" width="10" height="10" rx="2"/><path d="M13 18H21V8H28M21 18V28H28"/>
+        </svg><a href={focus.path}>{focus.title}</a><small>{zh?'V2 重构中':'V2 in redesign'}</small></h3>
+        <p>{zh?'我正在探索怎样让人用自然语言描述工作方法，再让 AI 按照审查过的流程推进任务。':'I’m exploring how people can describe their work in plain language and have AI tools follow a reviewed workflow.'}</p>
+        <div><a className="go" href={focus.path}>{zh?'查看研发方向 →':'Explore the redesign →'}</a></div>
+      </div>}
+    </div>
   </section>
 }
 

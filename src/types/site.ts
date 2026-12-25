@@ -41,20 +41,22 @@ export interface Founder {
   summary: Record<string,string>
 }
 type Bilingual = Record<'en' | 'zh-CN', string>
+type StoryEntry = { title: Bilingual; body: Bilingual }
 export interface FounderStory {
   displayName: string
-  milestones: { year: number; label: Bilingual; target: 'career' | 'story' | 'experiments' | 'framework' }[]
+  milestones: { year: number; label: Bilingual; target: 'career' | 'story' | 'experiments' | 'framework' | 'ai-2026' }[]
   selected: { project: string; summary: Bilingual }[]
   journey: Bilingual[]
   question: Bilingual
   feature: Bilingual
   lead: Bilingual
-  history: { period: Bilingual; body: Bilingual }[]
-  caption: Bilingual
-  topics: { title: Bilingual; body: Bilingual; projects: string[] }[]
-  experiments: { id: 'train-your-own-voice' | 'fooocus'; title: Bilingual; body: Bilingual }[]
-  now: Bilingual[]
-  contact: Bilingual
+  focus: Bilingual[]
+  servicesIntro: Bilingual
+  experiments: { id: 'train-your-own-voice' | 'fooocus'; title: Bilingual; steps: Bilingual[]; body: Bilingual }[]
+  timelineIntro: Bilingual
+  timeline: { project: string; date: Bilingual; body: Bilingual }[]
+  tracks: { period: string; personal: StoryEntry; career: StoryEntry }[]
+  records: { title: Bilingual; note: Bilingual; body: Bilingual; link: Bilingual; url: string }[]
 }
 export interface Portfolio {
   story?: FounderStory

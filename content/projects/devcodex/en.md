@@ -1,8 +1,4 @@
-An intent-driven engineering workflow layer for supported coding hosts.
-
-## Use cases and boundaries
-
-Use DevCodex when a project needs reusable context, task routing, scope confirmation and evidence that survives a session change. Its project Profile starts as a draft and must be grounded in the repository. The coding host still executes the actual tools.
+A shared engineering framework for AI coding tools. It connects the original request to a workflow, the right skills and evidence for each acceptance criterion.
 
 ## Getting started and compatibility
 

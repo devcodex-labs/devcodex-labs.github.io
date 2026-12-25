@@ -28,8 +28,8 @@
     "to": "devcodex",
     "kind": "conceptual",
     "summary": {
-      "en": "A host connection and an engineering workflow address different parts of the same delivery process.",
-      "zh-CN": "宿主连接与工程流程分别覆盖交付过程中的不同环节。"
+      "en": "Codex Bridge connects a task to a device. DevCodex structures the engineering process and its checks. Each can be used independently.",
+      "zh-CN": "Codex Bridge 把任务连接到指定设备，DevCodex 组织研发过程与验收。两个项目可以独立使用。"
     },
     "sources": [
       "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/README.md",

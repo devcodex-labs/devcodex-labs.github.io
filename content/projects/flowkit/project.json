@@ -16,7 +16,7 @@
   "repository": "devcodex-labs/flowkit",
   "links": {
     "repository": "https://github.com/devcodex-labs/flowkit",
-    "docs": "https://github.com/devcodex-labs/flowkit/blob/97321cc9577350d7acdfc634cf9cc255743bd083/README.md"
+    "docs": "https://github.com/devcodex-labs/flowkit/blob/b467cb5f2217de1c9f177f595ee249434b8053b0/docs/refactor/00-refactor-requirements.md"
   },
   "featured": false,
   "order": 7,
@@ -25,7 +25,8 @@
     "zh-CN"
   ],
   "sources": [
-    "https://github.com/devcodex-labs/flowkit/blob/97321cc9577350d7acdfc634cf9cc255743bd083/README.md",
+    "https://github.com/devcodex-labs/flowkit/blob/b467cb5f2217de1c9f177f595ee249434b8053b0/docs/refactor/00-refactor-requirements.md",
+    "https://github.com/devcodex-labs/flowkit/tree/archive/v1",
     "https://github.com/devcodex-labs/flowkit/blob/97321cc9577350d7acdfc634cf9cc255743bd083/LICENSE"
   ]
 }
