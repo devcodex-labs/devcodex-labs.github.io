@@ -5,7 +5,7 @@
 创建项目并启动开发服务。
 
 ```sh
-npx vextjs@2.2.2 create my-app
+npx vextjs@2.2.6 create my-app
 cd my-app
 npm run dev
 ```
@@ -22,7 +22,7 @@ npm run dev
 
 ## 上手与兼容性
 
-在 Node.js 24.22.2 下验证。打开 `http://localhost:3000/` 查看首页。已有项目可执行 `npm install vextjs@2.2.2`。
+在 Node.js 24.22.2 下验证。打开 `http://localhost:3000/` 查看首页。已有项目可执行 `npm install vextjs@2.2.6`。
 
 ## 公开贡献记录
 

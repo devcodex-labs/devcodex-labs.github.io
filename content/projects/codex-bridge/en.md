@@ -5,7 +5,7 @@ Send work from ChatGPT to Codex on your computer or server, track progress and r
 Install the package on Windows or Ubuntu with Node.js 22.13+, npm and a signed-in Codex CLI. Windows also requires PowerShell. macOS is available as a source preview.
 
 ```sh
-npm install -g @devcodex/codex-bridge@1.2.8
+npm install -g @devcodex/codex-bridge@1.2.12
 codex-bridge --version
 ```
 

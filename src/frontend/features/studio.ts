@@ -19,7 +19,7 @@ export const sections = [
   { key: 'components', title: ["Engineering components", "工程基础组件"], subtitle: ["Access control, rate limits and operations", "访问控制、限流与服务治理"],
     ids: ["permission-core", "flex-rate-limit", "nacos", "opentelemetry", "payplex"] },
   { key: 'ai', title: ["AI engineering", "AI 软件工程"], subtitle: ["Development, handoffs and verification", "研发流程、任务交接与验证"],
-    ids: ["devcodex", "codex-bridge", "task-lifecycle"] },
+    ids: ["devcodex", "codex-bridge", "task-lifecycle", "experience-to-skill"] },
   { key: 'agents', title: ["Agent infrastructure", "Agent 基础设施"], subtitle: ["Intent, capabilities and context", "理解请求、发现能力与管理上下文"],
     ids: ["intent-runtime", "capability-graph", "extraction-runtime", "agent-runtime", "runtime-memory"] },
   { key: 'workflows', title: ["Workflows & retrieval", "工作流与知识检索"], subtitle: ["Orchestration and information retrieval", "流程编排、资料组织与检索"],

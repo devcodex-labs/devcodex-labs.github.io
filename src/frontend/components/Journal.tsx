@@ -64,8 +64,8 @@ export function SiteFooter({zh}:{zh:boolean}){
 
 // Curated release highlights. Dates follow Asia/Shanghai. Each link pins the release notes.
 const releases=[
-  ['2026-12-25','codex-bridge','Codex Bridge','v1.2.9','Keep implementation, testing and retesting in one task','让计划、执行和复测在同一任务中连续推进'],
-  ['2026-12-23','vextjs','VextJS','v2.2.2','Avoid an extra worker restart when watching new paths','修复新增监听目录时多余的 Worker 重启'],
+  ['2026-12-28','vextjs','VextJS','v2.2.6','Improve recovery of development sockets on macOS','改进 macOS 开发进程的套接字恢复'],
+  ['2026-12-28','codex-bridge','Codex Bridge','v1.2.12','Refresh task progress when returning after a long absence','长时间离开后返回时刷新原任务进度'],
   ['2026-12-23','opentelemetry','OpenTelemetry','v2.2.0','Simplify telemetry setup and export for VextJS','简化 VextJS 的遥测配置与数据导出']
 ] as const
 

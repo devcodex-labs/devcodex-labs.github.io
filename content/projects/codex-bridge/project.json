@@ -27,7 +27,8 @@
     "zh-CN"
   ],
   "sources": [
-    "https://www.npmjs.com/package/@devcodex/codex-bridge/v/1.2.8",
+    "https://registry.npmjs.org/@devcodex%2Fcodex-bridge/1.2.12",
+    "https://github.com/devcodex-labs/codex-bridge/releases/tag/v1.2.12",
     "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/README.md",
     "https://github.com/devcodex-labs/codex-bridge/blob/2113369bfb87c681b3c18ab853098c8c5f63118f/LICENSE",
     "https://github.com/devcodex-labs/codex-bridge/releases/tag/v1.0.0"
