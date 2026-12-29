@@ -1,5 +1,5 @@
 import type { CatalogItem } from '../../types/site.js'
-import { caption,groupProjects } from '../features/studio.js'
+import { caption,groupProjects,knowkitResearch } from '../features/studio.js'
 import { factLabel } from '../features/labels.js'
 import { Band,arrow,organization } from './Journal.js'
 import { ProjectIcon } from './Studio.js'
@@ -20,8 +20,10 @@ export function ProjectHighlights({items,zh}:Props) {
     'intent-runtime': '/intent-runtime/'+(zh?'zh/':''),
     'codex-bridge': organization+'/codex-bridge#readme',
   }
-  const focus = items.find(p=>p.id==='flowkit' && p.maturity==='in-development')
-  return <section className="leading">
+  const flowkit = items.find(p=>p.id==='flowkit' && p.maturity==='in-development')
+  const knowkit = items.find(p=>p.id==='knowkit' && p.maturity==='planned')
+  const research = knowkitResearch[zh?'zh':'en']
+  return <><section className="leading">
     <div className="headingline"><h2>{zh?'代表作品':'Selected work'}</h2>
       <a className="go" href="#catalog-start">{zh?'查看分类 ↓':'Browse categories ↓'}</a></div>
     <div className="triptych showcase">
@@ -34,16 +36,27 @@ export function ProjectHighlights({items,zh}:Props) {
             <a className="go" href={item.path}>{zh?'项目详情':'Project details'} →</a></div>
         </div>
       })}
-      {focus && <div className="active-project">
-        <h3><svg className="fork" viewBox="0 0 42 36" fill="none" stroke="currentColor" strokeWidth="2.3" aria-hidden="true">
-          <rect x="3" y="13" width="10" height="10" rx="2"/><rect x="28" y="3" width="10" height="10" rx="2"/>
-          <rect x="28" y="23" width="10" height="10" rx="2"/><path d="M13 18H21V8H28M21 18V28H28"/>
-        </svg><a href={focus.path}>{focus.title}</a><small>{zh?'V2 重构中':'V2 in redesign'}</small></h3>
-        <p>{zh?'我正在探索怎样让人用自然语言描述工作方法，再让 AI 按照审查过的流程推进任务。':'I’m exploring how people can describe their work in plain language and have AI tools follow a reviewed workflow.'}</p>
-        <div><a className="go" href={focus.path}>{zh?'查看研发方向 →':'Explore the redesign →'}</a></div>
-      </div>}
     </div>
   </section>
+    {(flowkit || knowkit) && <section className="leading" aria-labelledby="project-research">
+      <h2 id="project-research">{zh?'当前重点研发':'Currently building'}</h2>
+      <div className="triptych showcase">
+        {flowkit && <div className="active-project">
+          <h3><svg className="fork" viewBox="0 0 42 36" fill="none" stroke="currentColor" strokeWidth="2.3" aria-hidden="true">
+            <rect x="3" y="13" width="10" height="10" rx="2"/><rect x="28" y="3" width="10" height="10" rx="2"/>
+            <rect x="28" y="23" width="10" height="10" rx="2"/><path d="M13 18H21V8H28M21 18V28H28"/>
+          </svg><a href={flowkit.path}>{flowkit.title}</a><small>{zh?'V2 重构中':'V2 in redesign'}</small></h3>
+          <p>{zh?'我正在探索怎样让人用自然语言描述工作方法，再让 AI 按照审查过的流程推进任务。':'I’m exploring how people can describe their work in plain language and have AI tools follow a reviewed workflow.'}</p>
+          <div><a className="go" href={flowkit.path}>{zh?'查看研发方向 →':'Explore the redesign →'}</a></div>
+        </div>}
+        {knowkit && <div className="active-project">
+          <h3><ProjectIcon id={knowkit.id}/><a href={knowkit.path}>{knowkit.title}</a><small>{research.stage}</small></h3>
+          <p>{research.title}{zh?'。':'. '}{research.summary}</p>
+          <div><a className="go" href={knowkit.path}>{zh?'了解 Knowkit →':'Explore Knowkit →'}</a></div>
+        </div>}
+      </div>
+    </section>}
+  </>
 }
 
 export function ProjectGroups({items,zh}:Props) {

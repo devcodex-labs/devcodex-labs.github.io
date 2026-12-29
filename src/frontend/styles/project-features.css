@@ -116,6 +116,13 @@
 .research .micro { margin-bottom:12px }
 .research .ideas .go { display:inline-block; margin-top:18px }
 .research .ideas>div p { max-width:32em }
+.journal .research .ideas:has(>div+div) { grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.75fr); align-items:start }
+.research .ideas .art { align-self:center }
+@media(max-width:767px) {
+  .journal .research .ideas { display:block }
+  .research .ideas>div+div { border-top:1px solid var(--line); margin-top:20px; padding-top:20px }
+  .journal .research .ideas .art { width:min(64%,18rem); margin:16px auto 0 }
+}
 .journal .triptych .active-project h3 small, .fk-show h2 small { font:500 14px/1.6 var(--font-ui); letter-spacing:.005em; color:var(--accent2); vertical-align:middle; white-space:nowrap }
 .fk-show h2 small:before, .active-project small:before { content:''; width:6px; height:6px; display:inline-block; background:var(--red); border-radius:50%; vertical-align:middle; margin:0 .5em 2px 0 }
 .journal .triptych .fork { width:42px; text-align:center; color:var(--accent2); font-size:34px; line-height:1 }

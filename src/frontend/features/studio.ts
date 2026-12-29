@@ -4,6 +4,19 @@ export const picks = ["vextjs", "devcodex", "monsqlize", "intent-runtime", "code
 export const opening = [...picks, 'schema-dsl', 'capability-graph']
 export const topics = [['node','Node.js','Node.js'],['database','Databases','数据库'],['ai','AI tools','AI 工具']] as const
 
+export const knowkitResearch = {
+  en: {
+    title: 'Unified knowledge management and retrieval runtime',
+    stage: 'Planning · 0.0.1 docs package',
+    summary: 'Plans include vector, keyword and full-text, graph relationship, and hybrid retrieval, with support for GraphRAG.',
+  },
+  zh: {
+    title: '统一知识管理与检索运行时',
+    stage: '规划阶段 · 0.0.1 文档包',
+    summary: '规划融合向量检索、关键词与全文检索、图关系检索及混合检索，并支持 GraphRAG。',
+  },
+}
+
 export function preferred(items:CatalogItem[],ids=opening) {
   const map = new Map(items.map(item=>[item.id,item]))
   return [...ids.flatMap(id=>map.get(id)??[]), ...items.filter(item=>!ids.includes(item.id??''))]

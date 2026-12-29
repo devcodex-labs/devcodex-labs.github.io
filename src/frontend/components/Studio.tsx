@@ -1,7 +1,7 @@
 import { Band, Glyph, Releases, profile, social } from './Journal.js'
 import type { ReactNode } from 'react'
 import type { CatalogItem } from '../../types/site.js'
-import { selected, caption, opening } from '../features/studio.js'
+import { selected, caption, opening, knowkitResearch } from '../features/studio.js'
 import { factLabel } from '../features/labels.js'
 
 const sizes = { desk:[833,475],tools:[735,368],books:[769,418],drawing:[829,500],watch:[472,494],window:[830,524] } as const
@@ -35,6 +35,9 @@ export function Row({item,zh,home=false,fullDate=false}:{item:CatalogItem;zh:boo
 export function Home({title,zh,projects,posts}:{title:string;zh:boolean;projects:CatalogItem[];posts:CatalogItem[]}) {
   const prefix=zh?'/zh':''
   const [start,end]=title.split('Rocky')
+  const flowkit=projects.find(p=>p.id==='flowkit' && p.maturity==='in-development')
+  const knowkit=projects.find(p=>p.id==='knowkit' && p.maturity==='planned')
+  const research=knowkitResearch[zh?'zh':'en']
   return <>
     <section className="scene home">
       <div className="intro">
@@ -53,16 +56,22 @@ export function Home({title,zh,projects,posts}:{title:string;zh:boolean;projects
         {posts.slice(0,5).map(item=><Row key={item.path} item={item} zh={zh} home/>)}
       </Band>}
       <Releases zh={zh} home/>
-      {projects.some(p=>p.id==='flowkit' && p.maturity==='in-development') &&
+      {(flowkit || knowkit) &&
         <Band title={zh?'当前重点研发':'Currently building'} style="research">
           <div className="ideas">
-            <div>
+            {flowkit && <div>
               <div className="micro">FLOWKIT　/　{zh?'V2 重构中':'V2 in redesign'}</div>
               <h3>{zh?'让工作方法可以复用':'Workflows worth repeating'}</h3>
               <p>{zh?'一次代码发布，一篇文章上线，都有不能跳过的步骤。我正在重构 FlowKit，希望让人能先审查流程，再交给 AI 按照约定执行。':'Releasing software and publishing an article both involve steps that matter. I’m rebuilding FlowKit so people can review a workflow before an AI tool follows it.'}</p>
-              <a className="go" href={prefix+'/projects/flowkit/'}>{zh?'了解 FlowKit →':'Explore FlowKit →'}</a>
-            </div>
-            <Art name="drawing"/>
+              <a className="go" href={flowkit.path}>{zh?'了解 FlowKit →':'Explore FlowKit →'}</a>
+            </div>}
+            {knowkit && <div>
+              <div className="micro">KNOWKIT　/　{research.stage}</div>
+              <h3>{research.title}</h3>
+              <p>{research.summary}</p>
+              <a className="go" href={knowkit.path}>{zh?'了解 Knowkit →':'Explore Knowkit →'}</a>
+            </div>}
+            {flowkit && <Art name="drawing"/>}
           </div>
         </Band>}
       <Band title={zh?'联系我':'Get in touch'} style="contact">

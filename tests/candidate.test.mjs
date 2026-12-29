@@ -141,14 +141,38 @@ test('both About pages include the founder story, experiments and working local 
   }
 })
 
-test('project spotlights keep the redesign separate from published projects', async () => {
+test('both languages link the two research spotlights separately from selected work', async () => {
+  if (manifest.review) return
+  for (const [prefix, heading, flowStage, knowkitStage] of [
+    ['/', 'Currently building', 'V2 in redesign', 'Planning · 0.0.1 docs package'],
+    ['/zh/', '当前重点研发', 'V2 重构中', '规划阶段 · 0.0.1 文档包'],
+  ]) {
+    const paths = ['flowkit','knowkit'].map(id => prefix + 'projects/' + id + '/')
+    const home = await readFile(join(root,fileFor(prefix)),'utf8')
+    const list = await readFile(join(root,fileFor(prefix+'projects/')),'utf8')
+    const homeResearch = home.match(/<section class="band research"[\s\S]*?<\/section>/)?.[0]
+    const projectResearch = list.match(/<section class="leading" aria-labelledby="project-research">[\s\S]*?<\/section>/)?.[0]
+    assert(homeResearch && projectResearch)
+    for (const section of [homeResearch,projectResearch]) {
+      for (const text of [heading,flowStage,knowkitStage,'GraphRAG']) assert(section.includes(text),text)
+      assert.deepEqual([...new Set([...section.matchAll(/href="([^"]+)"/g)].map(link=>link[1]))],paths)
+    }
+    const selected = list.match(/<section class="leading">[\s\S]*?<\/section>/)?.[0]
+    assert(selected)
+    for (const path of paths) {
+      assert(!selected.includes('href="'+path+'"'),path)
+      assert.equal((await get(path)).status,200,path)
+    }
+  }
+})
+
+test('project listings and detail pages retain their existing content', async () => {
   if (manifest.review) return
   for (const prefix of ['', 'zh/']) {
     const read = async slug => readFile(join(root, prefix, 'projects', slug,'index.html'),'utf8')
     const list = await read('')
     assert.equal((list.match(/class="line proj"/g) ?? []).length, manifest.projects.length)
     assert.equal((list.match(/class="band group"/g) ?? []).length,6)
-    assert(list.includes('class="active-project"'))
     const flow = await read('flowkit')
     assert(flow.includes('archive/v1') && flow.includes('00-refactor-requirements.md'))
     assert(flow.includes('Codex CLI') && flow.includes(prefix?'专有许可':'Proprietary'))
