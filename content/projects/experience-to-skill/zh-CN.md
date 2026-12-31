@@ -6,4 +6,4 @@
 
 ## 上手
 
-GitHub 已发布 1.1.1。发布的插件 ZIP 用于支持私有导入的环境，Codex CLI 另有源码安装说明。指南提供首次练习、下载入口和校验方法。 [中文指南](https://github.com/devcodex-labs/experience-to-skill/blob/0e436810262c2abd2bb93f05ccfd1f0997911fd7/docs/guide.zh-CN.md)
+GitHub 已发布 [1.2.5](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5)。可在支持私有导入的环境使用发布的 ZIP，Codex CLI 则按源码安装说明操作。指南提供首次练习、下载入口和校验方法。[中文指南](https://github.com/devcodex-labs/experience-to-skill/blob/1c25e49221828498f9b405e1169a5d54707fe057/docs/guide.zh-CN.md)

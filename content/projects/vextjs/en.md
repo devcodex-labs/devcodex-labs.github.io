@@ -5,7 +5,7 @@ Build HTTP APIs and server-rendered React pages with one routing model.
 Create a project and start the development server.
 
 ```sh
-npx vextjs@2.2.6 create my-app
+npx vextjs@2.6.2 create my-app
 cd my-app
 npm run dev
 ```
@@ -22,7 +22,7 @@ Keep URL registration, validation and reusable services together when a page and
 
 ## Getting started and compatibility
 
-Tested with Node.js 24.22.2. Open `http://localhost:3000/` to view the page. In an existing project, run `npm install vextjs@2.2.6`.
+Tested with Node.js 24.22.2. Open `http://localhost:3000/` to view the page. In an existing project, run `npm install vextjs@2.6.2`.
 
 ## Public contribution record
 

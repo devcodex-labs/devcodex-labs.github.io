@@ -6,4 +6,4 @@ Start from a fictional example or material you choose to provide. Ask for a draf
 
 ## Getting started
 
-Version 1.1.1 is available on GitHub. Its published plugin ZIP is for supported private import. The release source has separate instructions for Codex CLI. The guide includes a first exercise, download links, and checksum verification. [English guide](https://github.com/devcodex-labs/experience-to-skill/blob/0e436810262c2abd2bb93f05ccfd1f0997911fd7/docs/guide.en.md)
+[Version 1.2.5](https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5) is available on GitHub. Use the published ZIP for supported private import or follow the source installation instructions for Codex CLI. The guide includes a first exercise, download links and checksum verification. [English guide](https://github.com/devcodex-labs/experience-to-skill/blob/1c25e49221828498f9b405e1169a5d54707fe057/docs/guide.en.md)

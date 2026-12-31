@@ -26,6 +26,8 @@
     "zh-CN"
   ],
   "sources": [
+    "https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.2.5",
+    "https://github.com/devcodex-labs/experience-to-skill/blob/1c25e49221828498f9b405e1169a5d54707fe057/tests/release-v1.2.5.md",
     "https://github.com/devcodex-labs/experience-to-skill/releases/tag/v1.1.1",
     "https://github.com/devcodex-labs/experience-to-skill/blob/0e436810262c2abd2bb93f05ccfd1f0997911fd7/LICENSE"
   ]

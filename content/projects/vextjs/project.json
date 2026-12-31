@@ -26,6 +26,9 @@
     "zh-CN"
   ],
   "sources": [
+    "https://registry.npmjs.org/vextjs/2.6.2",
+    "https://github.com/devcodex-labs/vextjs/releases/tag/v2.6.2",
+    "https://github.com/devcodex-labs/vextjs/blob/4febea8dcffd98050b0be3c50758e60968ae90e4/changelogs/v2.6.2.md",
     "https://registry.npmjs.org/vextjs/2.2.6",
     "https://github.com/devcodex-labs/vextjs/releases/tag/v2.2.6",
     "https://github.com/devcodex-labs/vextjs/blob/28ec24dfed6ac02da8824e15964a36baddf2acb0/README.md",
