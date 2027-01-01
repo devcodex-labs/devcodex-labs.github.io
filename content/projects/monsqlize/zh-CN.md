@@ -5,10 +5,10 @@
 正式包安装
 
 ```sh
-npm install monsqlize@4.0.1
+npm install monsqlize@4.0.2
 ```
 
-4.0.1 要求 Node.js 20.19+。从 3.6.0 升级前请查阅[驱动迁移说明](https://github.com/devcodex-labs/monSQLize/blob/main/MIGRATION.md)。已核实的运行时是 MongoDB。MySQL、PostgreSQL 属于路线图。可将示例保存为 `.mjs` 并连接已有的本地 MongoDB 测试库。命中时输出 `demo.reports` 中的匹配文档，找不到 `slug: 'weekly'` 时输出 `null`。
+4.0.2 要求 Node.js 20.19+。从 3.6.0 升级前请查阅[驱动迁移说明](https://github.com/devcodex-labs/monSQLize/blob/main/MIGRATION.md)。已核实的运行时是 MongoDB。MySQL、PostgreSQL 属于路线图。可将示例保存为 `.mjs` 并连接已有的本地 MongoDB 测试库。命中时输出 `demo.reports` 中的匹配文档，找不到 `slug: 'weekly'` 时输出 `null`。
 
 ```js
 import MonSQLize from 'monsqlize';

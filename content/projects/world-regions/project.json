@@ -1,0 +1,40 @@
+{
+  "id": "world-regions",
+  "slug": "world-regions",
+  "name": "World Regions",
+  "category": "application-data",
+  "tags": [
+    "data",
+    "validation"
+  ],
+  "visibility": "public",
+  "maturity": "released",
+  "license": {
+    "kind": "open-source",
+    "spdx": "MIT"
+  },
+  "distribution": "public-package",
+  "repository": "devcodex-labs/world-regions",
+  "links": {
+    "repository": "https://github.com/devcodex-labs/world-regions",
+    "docs": "https://github.com/devcodex-labs/world-regions/blob/613a97534995710c91d8fda56ca4966f485cfcdd/README.en.md"
+  },
+  "featured": false,
+  "order": 34,
+  "locales": [
+    "en",
+    "zh-CN"
+  ],
+  "sources": [
+    "https://github.com/devcodex-labs/world-regions/blob/613a97534995710c91d8fda56ca4966f485cfcdd/README.md",
+    "https://github.com/devcodex-labs/world-regions/blob/613a97534995710c91d8fda56ca4966f485cfcdd/README.en.md",
+    "https://github.com/devcodex-labs/world-regions/blob/613a97534995710c91d8fda56ca4966f485cfcdd/LICENSE",
+    "https://www.npmjs.com/package/@devcodex/world-regions/v/1.0.4",
+    "https://github.com/devcodex-labs/world-regions/tree/v1.0.4",
+    "https://github.com/devcodex-labs/world-regions/actions/runs/53140410781"
+  ],
+  "package": {
+    "registry": "npm",
+    "name": "@devcodex/world-regions"
+  }
+}

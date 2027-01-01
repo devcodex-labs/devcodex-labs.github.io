@@ -5,7 +5,7 @@
 在 Windows 或 Ubuntu 上安装发行包。需要 Node.js 22.13+、npm 和已登录的 Codex CLI。Windows 还需要 PowerShell。macOS 暂以源码预览方式提供。
 
 ```sh
-npm install -g @devcodex/codex-bridge@1.3.0
+npm install -g @devcodex/codex-bridge@1.3.3
 codex-bridge --version
 ```
 

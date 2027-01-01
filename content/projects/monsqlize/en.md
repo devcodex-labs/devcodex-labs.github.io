@@ -5,10 +5,10 @@ A Node.js data access layer for MongoDB queries, models and caching.
 Install the released package
 
 ```sh
-npm install monsqlize@4.0.1
+npm install monsqlize@4.0.2
 ```
 
-Version 4.0.1 requires Node.js 20.19+. Review the [driver migration notes](https://github.com/devcodex-labs/monSQLize/blob/main/MIGRATION.md) before upgrading from 3.6.0. The evidenced runtime is MongoDB. MySQL and PostgreSQL adapters are separate roadmap items. Run the example as `.mjs` with an existing local MongoDB test database. It prints the matching document from `demo.reports`, or `null` if `slug: 'weekly'` is absent.
+Version 4.0.2 requires Node.js 20.19+. Review the [driver migration notes](https://github.com/devcodex-labs/monSQLize/blob/main/MIGRATION.md) before upgrading from 3.6.0. The evidenced runtime is MongoDB. MySQL and PostgreSQL adapters are separate roadmap items. Run the example as `.mjs` with an existing local MongoDB test database. It prints the matching document from `demo.reports`, or `null` if `slug: 'weekly'` is absent.
 
 ```js
 import MonSQLize from 'monsqlize';

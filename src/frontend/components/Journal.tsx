@@ -64,9 +64,9 @@ export function SiteFooter({zh}:{zh:boolean}){
 
 // Curated release highlights. Dates follow Asia/Shanghai. Each link pins the release notes.
 const releases=[
-  ['2026-12-31','vextjs','VextJS','v2.6.2','Improve example selection and response inspection in Vext Docs','改进 Vext Docs 的示例选择与响应查看'],
-  ['2026-12-31','codex-bridge','Codex Bridge','v1.3.0','Show read-only status for opted-in Linux browser takeover','提供可选的 Linux 浏览器接管状态查询'],
-  ['2026-12-23','opentelemetry','OpenTelemetry','v2.2.0','Simplify telemetry setup and export for VextJS','简化 VextJS 的遥测配置与数据导出']
+  ['2027-01-01','codex-bridge','Codex Bridge','v1.3.3','Keep Chinese corner quotes in live and historical progress steps','在实时与历史进度步骤中保留中文直角引号'],
+  ['2027-01-01','monSQLize','monSQLize','v4.0.2','Drain MongoDB transaction work before rollback','回滚前等待在途 MongoDB 事务操作结束'],
+  ['2027-01-01','vextjs','VextJS','v2.6.3','Make auxiliary Typegen hints opt-in during development','开发时按需启用 Typegen 辅助提示']
 ] as const
 
 export function Releases({zh,home=false}:{zh:boolean;home?:boolean}){

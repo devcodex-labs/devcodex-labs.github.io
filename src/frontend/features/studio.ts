@@ -28,7 +28,7 @@ export const sections = [
   { key: 'frameworks', title: ["Web frameworks & runtime", "Web 框架与运行时"], subtitle: ["Applications, routing and real-time communication", "应用、路由与实时通信"],
     ids: ["vextjs", "route-core", "ssekify", "commflow"] },
   { key: 'data', title: ["Data infrastructure", "数据基础设施"], subtitle: ["Validation, storage and caching", "数据校验、存储与缓存"],
-    ids: ["monsqlize", "schema-dsl", "cachehub", "response-cache-kit", "queuebit"] },
+    ids: ["monsqlize", "schema-dsl", "cachehub", "response-cache-kit", "queuebit", "world-regions"] },
   { key: 'components', title: ["Engineering components", "工程基础组件"], subtitle: ["Access control, rate limits and operations", "访问控制、限流与服务治理"],
     ids: ["permission-core", "flex-rate-limit", "nacos", "opentelemetry", "payplex"] },
   { key: 'ai', title: ["AI engineering", "AI 软件工程"], subtitle: ["Development, handoffs and verification", "研发流程、任务交接与验证"],
