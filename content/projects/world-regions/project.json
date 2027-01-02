@@ -17,7 +17,7 @@
   "repository": "devcodex-labs/world-regions",
   "links": {
     "repository": "https://github.com/devcodex-labs/world-regions",
-    "docs": "https://github.com/devcodex-labs/world-regions/blob/613a97534995710c91d8fda56ca4966f485cfcdd/README.en.md"
+    "docs": "https://github.com/devcodex-labs/world-regions/blob/20ab7e3ff5d40722558e4a0cdf99f356e05c5a35/README.en.md"
   },
   "featured": false,
   "order": 34,
@@ -31,7 +31,10 @@
     "https://github.com/devcodex-labs/world-regions/blob/613a97534995710c91d8fda56ca4966f485cfcdd/LICENSE",
     "https://www.npmjs.com/package/@devcodex/world-regions/v/1.0.4",
     "https://github.com/devcodex-labs/world-regions/tree/v1.0.4",
-    "https://github.com/devcodex-labs/world-regions/actions/runs/53140410781"
+    "https://github.com/devcodex-labs/world-regions/actions/runs/53140410781",
+    "https://registry.npmjs.org/@devcodex%2fworld-regions/1.0.5",
+    "https://github.com/devcodex-labs/world-regions/tree/v1.0.5",
+    "https://github.com/devcodex-labs/world-regions/actions/runs/53155266450"
   ],
   "package": {
     "registry": "npm",
